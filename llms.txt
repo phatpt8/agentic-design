@@ -5,6 +5,14 @@ Documentation for Agentic Design, a technology- and language-independent concept
 ## Getting Started
 
 - [Project overview](README.md): Foundation Studio, token exports, and framework integration.
+- [Agent start here](docs/agents/README.md): Task routing, current capabilities, minimal context, and completion handoff. Read this before loading the full documentation set.
+
+## Agent Workflow and Harness
+
+- [Context and model-token efficiency](docs/agents/context-efficiency.md): Progressive retrieval, bounded tool output, reusable context identity, summaries, and correctness-aware cost measurement. Distinguishes model tokens from design tokens.
+- [AI harness](docs/agents/ai-harness.md): Proposed provider-independent orchestration, trust boundaries, budgets, revision control, artifact ownership, cancellation, and recovery. No harness implementation is shipped.
+- [Agent evaluations](docs/agents/evaluations.md): Proposed task suite, current versus future scenarios, correctness gates, comparable runs, and evidence records.
+- [Prioritized roadmap](docs/roadmap.md): Research gaps, dependencies, first end-to-end workflow diagrams, milestone acceptance, and deferred expansion. Planned capabilities are identified explicitly.
 
 ## Target Selection
 

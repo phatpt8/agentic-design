@@ -4,6 +4,8 @@
 
 Tokens are named design decisions that connect design files, code, documentation, and agent workflows. A token must communicate its type, meaning, allowed modes, and source or derivation.
 
+These are **design tokens**. AI **model tokens** measure model input/output usage; reducing that usage is covered in the [agent context guide](../agents/context-efficiency.md). Context summaries must preserve relevant token names, units, mode, source revision, and constraints instead of replacing their design meaning with approximate values.
+
 ## Layers
 
 1. **Reference tokens** hold raw values: palette steps, spacing values, font families, durations, blur radii.

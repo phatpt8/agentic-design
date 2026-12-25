@@ -2,6 +2,8 @@
 
 This guide separates the working prototype from the proposed platform. Use the linked implementation and component specifications to decide what can be used today; use the [platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md) to discuss future capabilities.
 
+The [prioritized roadmap](roadmap.md) records the current gap assessment and delivery gates. Agents should start with the [task-oriented guide](agents/README.md); integration owners can use the [proposed harness boundary](agents/ai-harness.md).
+
 ## Conceptual boundary
 
 The shared design language is independent of programming language, UI framework, styling system, and platform. Conversation captures user needs and design intent; a selected target profile determines how that intent becomes artifacts. React/Vue providers and the current JavaScript/TypeScript code are implementation examples. The platform can evolve to other languages or technologies according to user needs.
@@ -19,6 +21,7 @@ Default targets cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and 
 | Box, Container, Grid, Stack | `src/layout/index.ts`, `src/layout/css.ts` | Initial React and standalone HTML/CSS implementations; no Vue or native layout implementation. |
 | Component specifications | [Layout catalog](components/layout/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
 | Conversation, shared project model, generators | [Platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md) | Proposed; no collaborative project persistence or native generators are implemented. |
+| Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | Documented operating guidance and proposed contracts; no harness, registry service, model router, or automated agent benchmark runner is shipped. |
 | Accessibility | [Evaluation process](accessibility/conformance.md) | WCAG 2.2 AA is a target; formal conformance has not been established. |
 
 The declared peer ranges are React `>=18` and Vue `>=3`; a declared range is not evidence that every included version has been tested. The package is private and is currently consumed locally.
@@ -74,3 +77,9 @@ Before describing a capability as available, link its implementation, a copyable
 The existing commands are `npm run build`, `npm run typecheck`, `npm test`, and `npm run test:a11y`. The [Studio and component audit](accessibility/studio-audit.md) records targeted browser and validation regressions and remaining manual evaluation. Their success establishes the checks they actually perform; it does not establish browser compatibility, native support, or WCAG conformance. Define those evaluation matrices before advertising broader support.
 
 For an agent-facing catalog, follow the proposed [component discovery contract](components/agent-usage.md). For action and regeneration boundaries, see the [proposed revision lifecycle](superpowers/specs/2026-12-23-design-system-platform-design.md#proposed-revision-and-generation-lifecycle).
+
+## First complete workflow
+
+The [roadmap workflow](roadmap.md#first-end-to-end-workflow) makes the proposed boundary concrete: a settings-form intent, explicit target capabilities, validation and review, generation to a new directory, artifact checks, and evaluation. Begin with the existing layout primitives for discovery tests; introduce only the controls required by that form. A second adapter must revalidate the same intent before broader portability is claimed.
+
+The harness owns execution policy, context assembly, budgets, revision preconditions, and tool access. Shared intent owns user goals, behavior, content, design-token references, and accessibility requirements. Adapters own target syntax, dependencies, native semantics, and validation tools. Provider APIs, MCP, JSON, JSX, and CSS classes do not define the core design language.

@@ -4,6 +4,8 @@
 
 The goal is to help an agent select an existing component, produce valid composition, and verify the result with a small amount of relevant context. A component name or screenshot alone cannot describe its behavior or consumer responsibilities.
 
+For a task-specific entry point, use the [agent guide](../agents/README.md). [Context efficiency](../agents/context-efficiency.md) explains how to retrieve the minimum relevant contract and retain its revision identity. This page defines component discovery; the [harness guide](../agents/ai-harness.md) defines proposed orchestration and tool boundaries.
+
 ## Retrieval flow
 
 ```mermaid
@@ -37,6 +39,8 @@ Generate a future registry from maintained contracts, exported types, and verifi
 
 Keep proposed components distinct from implemented exports. Publish a small index first and retrieve detailed records on demand. Version the registry alongside the artifacts it describes so an agent cannot accidentally combine an old example with an incompatible API.
 
+The first records should describe the four shipped layout primitives and their actual profiles. Check registry claims against exported entry points, CSS mappings, and executable examples. A framework provider does not establish that the framework has a layout implementation. Prefer one maintained source or consistency checks over manually duplicating allowed values across code, documentation, and records. See the [roadmap](../roadmap.md) for delivery gates.
+
 ## Evaluate whether the library is usable
 
 Use representative tasks such as a responsive results layout, a form with errors, and a review screen. For the current implementation, start with the responsive layout task. Keep the task, library revision, tool access, and model configuration recorded so comparisons are interpretable.
@@ -44,6 +48,8 @@ Use representative tasks such as a responsive results layout, a form with errors
 Evaluate observable outcomes: successful imports and compilation; correct component and token selection; invented props or dependencies; semantic and keyboard defects; and human corrections needed. Track time and model usage alongside correctness. A cheaper or faster attempt is useful only when the resulting interface meets the task's acceptance criteria.
 
 Add regression tasks when real usage exposes an ambiguity. Prefer improving the public contract and examples over adding a prompt-specific exception for each failure. These evaluations complement component tests and complete-product accessibility assessment.
+
+The [evaluation protocol](../agents/evaluations.md) separates tests of existing authored fixtures from proposed evaluations of an agent's generated work. It records capability failures, human corrections, context usage, and comparable run conditions. Current browser results are not a benchmark of agent success.
 
 ## Accessibility handoff
 

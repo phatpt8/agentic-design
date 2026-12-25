@@ -8,6 +8,16 @@ The default delivery portfolio is HTML, CSS, vanilla JavaScript/TypeScript, and 
 
 The [architecture guide](docs/architecture.md) maps current capabilities to their implementation and separates them from proposed generators and shared-model work. For coding agents, use [llms.txt](llms.txt) and the [component discovery guidance](docs/components/agent-usage.md).
 
+The [prioritized roadmap](docs/roadmap.md) turns the research findings into milestones, dependencies, and acceptance criteria. It proposes a first complete settings-form journey after proving discovery and composition with the existing layout primitives. Its workflow diagrams describe planned behavior, not a generator already available in Studio.
+
+## Working with agents
+
+Start with the [agent guide](docs/agents/README.md) for a task-specific reading path and current capabilities. Read [context and model-token efficiency](docs/agents/context-efficiency.md) to retrieve only relevant contracts, reuse versioned evidence, and keep handoffs compact. Here, model tokens measure AI usage; design tokens represent design decisions.
+
+For integration owners, the [proposed AI harness](docs/agents/ai-harness.md) covers orchestration, bounded tools, revision checks, recovery, and artifact ownership. The [agent evaluation guide](docs/agents/evaluations.md) defines how to measure successful task completion alongside cost and latency. These contracts remain independent of model provider, implementation language, framework, and tool transport.
+
+## Conceptual flow
+
 ```mermaid
 flowchart TD
     U["User needs and existing environment"] --> A["Conversation with agent and optional Studio controls"]
