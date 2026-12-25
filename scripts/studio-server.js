@@ -1,0 +1,42 @@
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+import { validateValues, renderNoJsParts } from './no-js.js';
+import { parseTheme, renderThemeParts } from './theme-form.js';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const files = new Map([['/', ['index.html', 'text/html; charset=utf-8']], ['/index.html', ['index.html', 'text/html; charset=utf-8']], ['/app.js', ['app.js', 'text/javascript; charset=utf-8']], ['/styles.css', ['styles.css', 'text/css; charset=utf-8']], ['/src/tokens.js', ['src/tokens.js', 'text/javascript; charset=utf-8']]]);
+const port = Number(process.env.STUDIO_PORT || 4173);
+const server = http.createServer(async (req, res) => {
+  try {
+    const path = new URL(req.url, 'http://localhost').pathname;
+    if (req.method === 'POST' && (path === '/configure' || path === '/theme')) {
+      let body = '';
+      for await (const chunk of req) { body += chunk; if (body.length > 8192) { res.writeHead(413); res.end(); return; } }
+      const params = new URLSearchParams(body);
+      if (path === '/theme') {
+        const result = parseTheme(params);
+        const html = await readFile(resolve(root, 'index.html'), 'utf8');
+        const parts = result.error ? renderThemeParts(undefined, result.error, params, false, result.errors) : renderThemeParts(result.theme, '', undefined, true);
+        let rendered = html.replace(/<!-- theme-start -->[\s\S]*?<!-- theme-end -->/, () => `<!-- theme-start -->${parts.settings}<!-- theme-end -->`).replace(/<!-- theme-output-start -->[\s\S]*?<!-- theme-output-end -->/, () => `<!-- theme-output-start -->${parts.preview}<!-- theme-output-end -->`);
+        rendered=rendered.replace(/<title>[^<]*<\/title>/, `<title>${result.error ? 'Check theme values' : 'Theme updated'} · Foundation Studio</title>`);
+        if(result.error) rendered=rendered.replace(/<a\b[^>]*\bdownload=[^>]*>[\s\S]*?<\/a>/g,'');
+        res.writeHead(result.error ? 422 : 200, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}); res.end(rendered); return;
+      }
+      const result = validateValues(params);
+      const values = result.values;
+      const html = await readFile(resolve(root, 'index.html'), 'utf8');
+      const palette = values ? `--studio-accent:${values.accent};--studio-source-surface:${values.surface};--studio-source-text:${values.text};--studio-source-muted:${values.muted}` : '';
+      const parts = renderNoJsParts(values, values ? 'Values updated.' : '', result.errors, values ? undefined : params);
+      let rendered = html.replace('<html lang="en">', `<html lang="en"${palette?` style="${palette}"`:''}>`).replace(/<!-- no-js-start -->[\s\S]*?<!-- no-js-end -->/, () => `<!-- no-js-start -->${parts.settings}<!-- no-js-end -->`).replace(/<!-- no-js-output-start -->[\s\S]*?<!-- no-js-output-end -->/, () => `<!-- no-js-output-start -->${parts.preview}<!-- no-js-output-end -->`);
+      rendered=rendered.replace(/<title>[^<]*<\/title>/, `<title>${values ? 'Foundation updated' : 'Check foundation values'} · Foundation Studio</title>`);
+      if(!values) rendered=rendered.replace(/<a\b[^>]*\bdownload=[^>]*>[\s\S]*?<\/a>/g,'');
+      res.writeHead(values ? 200 : 422, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}); res.end(rendered); return;
+    }
+    if (req.method !== 'GET' || !files.has(path)) { res.writeHead(404); res.end('Not found'); return; }
+    const [file, type] = files.get(path);
+    res.writeHead(200, {'Content-Type': type}); res.end(await readFile(resolve(root, file)));
+  } catch { if (!res.headersSent) res.writeHead(500); res.end('Unable to serve Studio.'); }
+});
+server.listen(port, '127.0.0.1', () => console.log(`Foundation Studio: http://127.0.0.1:${server.address().port}`));

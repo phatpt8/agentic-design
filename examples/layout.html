@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layout primitives example</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../dist/layout.css">
+</head>
+<body>
+  <main class="ad-container" data-ad-max-width="lg" data-ad-gutter-xs="16" data-ad-gutter-md="24">
+    <h1>Layout primitives</h1>
+    <div class="ad-grid" data-ad-columns-xs="1" data-ad-columns-md="2" data-ad-gap-xs="24">
+      <section class="ad-box" data-ad-padding-xs="16" data-ad-background="surface" aria-labelledby="first-title">
+        <h2 id="first-title">Project summary</h2>
+        <div class="ad-stack" data-ad-gap-xs="8">
+          <p>Layout uses theme tokens and semantic HTML.</p>
+          <a href="#second-title">View next steps</a>
+        </div>
+      </section>
+      <section class="ad-box" data-ad-padding-xs="16" aria-labelledby="second-title">
+        <h2 id="second-title" tabindex="-1">Next steps</h2>
+        <p>This layout works without JavaScript.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

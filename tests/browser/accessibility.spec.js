@@ -1,0 +1,295 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+async function scan(page) {
+  const results = await new AxeBuilder({page}).analyze();
+  expect(results.violations.map(({id,nodes})=>({id,targets:nodes.map(n=>n.target)}))).toEqual([]);
+}
+async function reflow(page) {
+  await page.setViewportSize({width:320,height:800});
+  await page.evaluate(async()=>{await document.fonts.ready;});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+async function selectCustom(page,key) {
+  await page.locator(`#${key}`).selectOption('custom');
+  return page.locator(`#${key}-custom`);
+}
+
+test('Studio skip link, category keys, descriptions and output are usable by keyboard',async({page})=>{
+  const errors=[]; page.on('pageerror',error=>errors.push(error.message));
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link',{name:'Skip to main content'})).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#main')).toBeFocused();
+  await page.getByRole('radio',{name:'Color',exact:true}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.getByRole('radio',{name:'Spacing',exact:true})).toBeChecked();
+  await expect(page.getByRole('radio',{name:'Spacing',exact:true})).toBeFocused();
+  await expect(page.locator('#gap')).toHaveAccessibleName('Content spacing');
+  await expect(page.locator('#gap')).toHaveAccessibleDescription(/Padding inside cards/);
+  await page.getByRole('link',{name:'Typography',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Typography',exact:true})).toBeFocused();
+  await page.getByRole('link',{name:'Token output',exact:true}).click();
+  await page.getByText('Show foundation CSS',{exact:true}).click();
+  await expect(page.locator('pre[aria-label="Generated CSS custom properties"]')).toBeVisible();
+  await scan(page);
+  expect(errors).toEqual([]);
+});
+
+test('invalid drafts have linked feedback, survive category changes and block stale exports',async({page})=>{
+  await page.goto('/#spacing');
+  const input=await selectCustom(page,'gap');
+  await input.fill('');
+  await expect(input).toHaveAttribute('aria-invalid','true');
+  await expect(input).toHaveAccessibleDescription(/Enter content spacing between 8 and 32px/);
+  await expect(page.getByRole('button',{name:'Export tokens JSON'})).toBeDisabled();
+  await expect(page.locator('.status')).toContainText('Invalid edits are not saved');
+  await scan(page);
+  await page.getByRole('radio',{name:'Motion',exact:true}).check();
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
+  await page.getByRole('button',{name:'Fix content spacing'}).click();
+  await expect(page.locator('#gap-custom')).toBeFocused();
+  await expect(page.locator('#gap-custom')).toHaveValue('');
+  await page.locator('#gap-custom').fill('99');
+  await expect(page.locator('#gap-custom')).toHaveAttribute('aria-invalid','true');
+  await page.locator('#gap-custom').fill('18');
+  await expect(page.locator('#gap-custom')).not.toHaveAttribute('aria-invalid');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
+  await expect(page.locator('#token-output')).toContainText('--ad-space-base: 18px');
+  const downloaded=page.waitForEvent('download');
+  await page.getByRole('button',{name:'Export tokens JSON'}).click();
+  expect((await downloaded).suggestedFilename()).toBe('foundation.tokens.json');
+  await scan(page);
+});
+
+test('switching back to a preset clears hidden custom errors; reset keeps focus',async({page})=>{
+  await page.goto('/#effects');
+  await (await selectCustom(page,'elevation')).fill('1.5');
+  await expect(page.locator('#elevation-custom')).toHaveAttribute('aria-invalid','true');
+  await page.locator('#elevation').selectOption('2');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
+  await page.getByRole('button',{name:'Reset defaults'}).click();
+  await expect(page.getByRole('button',{name:'Reset defaults'})).toBeFocused();
+  await expect(page.locator('.status')).toContainText('Defaults restored');
+});
+
+test('authored low-contrast pairs are explained without changing values',async({page})=>{
+  await page.goto('/');
+  await page.locator('#text-custom').fill('#ffffff');
+  await expect(page.locator('#contrast-results')).toContainText('Text on surface: 1.00:1 — below');
+  await expect(page.locator('#token-output')).toContainText('--ad-color-text: #ffffff');
+  // Studio chrome stays readable even when the authored pair fails.
+  await scan(page);
+  await page.getByRole('button',{name:'Reset defaults'}).click();
+  await expect(page.locator('#contrast-results')).not.toContainText('below');
+});
+
+test('Studio reflows with text spacing, enlarged text, forced colors and reduced motion',async({page})=>{
+  await page.goto('/');
+  await page.addStyleTag({content:'html{font-size:200%}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-block-end:2em!important}'});
+  await reflow(page);
+  await page.getByRole('link',{name:'Skip to main content'}).focus();
+  const ring=await page.getByRole('link',{name:'Skip to main content'}).evaluate(el=>({width:getComputedStyle(el).outlineWidth,style:getComputedStyle(el).outlineStyle}));
+  expect(ring.style).not.toBe('none'); expect(parseFloat(ring.width)).toBeGreaterThanOrEqual(2);
+  await page.emulateMedia({forcedColors:'active',reducedMotion:'reduce'});
+  expect(await page.evaluate(()=>matchMedia('(forced-colors:active)').matches)).toBe(true);
+  const style=await page.getByRole('button',{name:'Reset defaults'}).evaluate(el=>({border:getComputedStyle(el).borderTopStyle,motion:getComputedStyle(el).transitionDuration}));
+  expect(style.border).not.toBe('none'); expect(style.motion).toBe('0s');
+});
+
+test('theme server errors identify fields, retain values, focus summary and recover',async({page})=>{
+  await page.goto('/');
+  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
+  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
+  await page.locator('#theme-spacing > summary').click();
+  await page.locator('#spacing-1').selectOption('0');
+  await page.getByRole('button',{name:'Update theme',exact:true}).click();
+  await expect(page).toHaveTitle(/Check.*theme/i);
+  const summary=page.locator('[data-error-summary]');
+  await expect(summary).toBeFocused();
+  await expect(summary).toContainText(/increase/i);
+  await expect(page.locator('#spacing-1')).toHaveValue('0');
+  await expect(page.locator('#spacing-1')).toHaveAttribute('aria-invalid','true');
+  await expect(page.locator('#spacing-1')).toHaveAccessibleDescription(/increase/i);
+  await summary.getByRole('link',{name:/Spacing 8 token/}).click();
+  await expect(page.locator('#spacing-1')).toBeFocused();
+  await scan(page);
+  await page.locator('#spacing-1').selectOption('8');
+  await page.getByRole('button',{name:'Update theme',exact:true}).click();
+  await expect(page.getByRole('status').filter({hasText:'Theme values updated'})).toBeVisible();
+  await expect(page.locator('[data-error-summary]')).toHaveCount(0);
+});
+
+test.describe('JavaScript-disabled Studio',()=>{
+  test.use({javaScriptEnabled:false});
+  test('foundation failures preserve an editable form, identify errors and recover',async({page})=>{
+    await page.goto('/');
+    const group=page.locator('#configuration details').filter({has:page.locator('#gap')});
+    await group.locator('summary').click();
+    await (await selectCustom(page,'gap')).fill('99');
+    await page.getByRole('button',{name:'Update values',exact:true}).click();
+    await expect(page).toHaveTitle(/Check.*foundation/i);
+    await expect(page.locator('[data-error-summary]')).toContainText(/spacing/i);
+    await expect(page.locator('#gap-custom')).toBeVisible();
+    await expect(page.locator('#gap-custom')).toHaveValue('99');
+    await expect(page.locator('#gap-custom')).toHaveAttribute('aria-invalid','true');
+    await expect(page.locator('#gap-custom')).toHaveAccessibleDescription(/8.*32/);
+    await page.locator('#gap-custom').fill('18');
+    await page.getByRole('button',{name:'Update values',exact:true}).click();
+    await expect(page.getByRole('status').filter({hasText:'Values updated'})).toBeVisible();
+    await page.locator('#preview summary:visible').filter({hasText:'Show foundation CSS'}).click();
+    await expect(page.locator('pre[aria-label="Generated foundation CSS"]')).toHaveAttribute('tabindex','0');
+    await expect(page.locator('pre[aria-label="Generated foundation CSS"]')).toContainText('18px');
+    await reflow(page);
+  });
+  test('theme errors are discoverable without scripts and all controls keep labels',async({page})=>{
+    await page.goto('/');
+    await page.locator('#theme-spacing > summary').click();
+    await page.locator('#spacing-1').selectOption('0');
+    await page.getByRole('button',{name:'Update theme',exact:true}).click();
+    await expect(page.locator('[data-error-summary]')).toBeVisible();
+    await expect(page.locator('#spacing-1')).toHaveAccessibleDescription(/increase/i);
+    await expect(page.locator('#spacing-1')).toBeVisible();
+    await reflow(page);
+  });
+});
+
+test('React and Vue output preserve names, events, disabled behavior and forwarded focus refs',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`);
+  await expect(page.getByRole('region',{name:'React foundation'})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Vue foundation'})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:'Display name'})).toHaveAccessibleDescription('Use the name your teammates recognize.');
+  await page.getByRole('textbox',{name:'Display name'}).focus();
+  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Focus save'})).toBeFocused();
+  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
+  await page.keyboard.press('Enter'); await expect(page.getByRole('status')).toHaveText('Profile saved.');
+  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Enable preview'})).toBeFocused();
+  await page.keyboard.press('Space'); await expect(page.getByRole('button',{name:'Enable preview'})).toHaveAttribute('aria-pressed','true');
+  await page.getByRole('button',{name:'Focus save'}).click(); await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
+  await expect(page.getByRole('button',{name:'Unavailable action'})).toBeDisabled();
+  await scan(page);
+  await reflow(page);
+  await page.evaluate(()=>{document.documentElement.dir='rtl';});
+  await page.addStyleTag({content:'html{font-size:200%}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}'});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  await page.emulateMedia({forcedColors:'active'});
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
+  expect(await page.getByRole('button',{name:'Save profile'}).evaluate(el=>getComputedStyle(el).outlineStyle)).not.toBe('none');
+  expect(errors).toEqual([]);
+});
+
+test('standalone layout example has an operable destination and no scan violations',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/example`);
+  await page.getByRole('link',{name:'View next steps'}).click();
+  await expect(page.getByRole('heading',{name:'Next steps'})).toBeFocused();
+  await scan(page); await reflow(page);
+});
+
+
+test('expanded controls retain names, sufficient boundaries and narrow-screen reflow',async({page})=>{
+  await page.goto('/');
+  for (const category of ['Spacing','Layout','Layers','Effects']) {
+    await page.getByRole('radio',{name:category,exact:true}).check();
+    for (const summary of await page.locator('#theme > form > details:not([hidden]) > summary').all()) { if (!(await summary.locator('..').evaluate(el=>el.open))) await summary.click(); }
+  }
+  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
+  await scan(page);
+  const colors=await page.locator('#spacing-0').evaluate(el=>({border:getComputedStyle(el).borderTopColor,background:getComputedStyle(el).backgroundColor}));
+  function luminance(color){const c=color.match(/[\d.]+/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;});return c[0]*.2126+c[1]*.7152+c[2]*.0722;}
+  const a=luminance(colors.border),b=luminance(colors.background);
+  expect((Math.max(a,b)+.05)/(Math.min(a,b)+.05)).toBeGreaterThanOrEqual(3);
+  await reflow(page);
+  await page.addStyleTag({content:'html{font-size:200%}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-block-end:2em!important}'});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});
+
+
+test('color picker, hex editing and copy stay synchronized',async({page,context})=>{
+  await context.grantPermissions(['clipboard-read','clipboard-write']);
+  await page.goto('/#color');
+  const hex=page.locator('#accent-custom');
+  await hex.fill('#d72d52');
+  await expect(page.locator('#accent-picker')).toHaveValue('#d72d52');
+  await expect(page.locator('#token-output')).toContainText('--ad-color-primary: #d72d52');
+  await page.getByRole('button',{name:'Copy Primary color hex value'}).click();
+  await expect(page.locator('#accent-copy-status')).toHaveText('Hex value copied.');
+  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('#d72d52');
+  await hex.fill('#bad');
+  await expect(hex).toHaveAttribute('aria-invalid','true');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
+  await page.locator('#accent-picker').fill('#596e53');
+  await expect(hex).toHaveValue('#596e53');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
+  await scan(page);
+});
+
+test('color picker submits without JavaScript and provides selectable hex',async({browser})=>{
+  const context=await browser.newContext({javaScriptEnabled:false});
+  const page=await context.newPage();
+  await page.goto('/');
+  await page.getByText('Color',{exact:true}).last().click();
+  await page.locator('#accent').fill('#d72d52');
+  await page.getByRole('button',{name:'Update values'}).click();
+  await expect(page).toHaveURL(/\/configure/);
+  await page.getByText('Color',{exact:true}).last().click();
+  await expect(page.locator('#accent-hex')).toHaveValue('#d72d52');
+  await expect(page.locator('#accent-hex')).toHaveAttribute('readonly','');
+  await context.close();
+});
+
+
+test('color hex drafts keep labels and error feedback without corrupting exports',async({page})=>{
+  await page.goto('/');
+  await expect(page.locator('#text-picker')).toHaveAccessibleName('Text color');
+  const hex=page.getByRole('textbox',{name:'Text color hex value',exact:true});
+  await hex.fill('#no');
+  await expect(hex).toHaveAttribute('aria-invalid','true');
+  await expect(hex).toHaveAccessibleDescription(/six digits/);
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
+  await page.getByRole('radio',{name:'Motion',exact:true}).check();
+  await page.getByRole('button',{name:'Fix text color',exact:true}).click();
+  await expect(hex).toBeFocused();
+  await expect(hex).toHaveValue('#no');
+  await hex.fill('#202a24');
+  await expect(hex).not.toHaveAttribute('aria-invalid');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
+  await expect(page.getByRole('button',{name:'Copy Text color hex value'})).toBeVisible();
+  await scan(page);
+});
+
+
+test('non-color edits do not recreate or reannounce unchanged contrast results',async({page})=>{
+  await page.goto('/#spacing');
+  await page.locator('#contrast-results').evaluate(el=>{
+    globalThis.contrastMutations=0;
+    new MutationObserver(records=>{globalThis.contrastMutations+=records.length;}).observe(el,{childList:true,subtree:true,characterData:true});
+  });
+  await (await selectCustom(page,'gap')).fill('18');
+  await expect(page.locator('#token-output')).toContainText('--ad-space-base: 18px');
+  expect(await page.evaluate(()=>globalThis.contrastMutations)).toBe(0);
+});
+
+
+test('foundation categories keep theme controls in the main panel and output in the preview',async({page})=>{
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Default theme',exact:true})).toHaveCount(0);
+  await expect(page.locator('#configuration #theme')).toHaveCount(1);
+  await expect(page.locator('#preview #theme-output-title')).toHaveCount(1);
+  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
+  await expect(page.locator('#theme-spacing')).toBeVisible();
+  await expect(page.locator('#theme-breakpoints')).toBeHidden();
+  await page.getByRole('radio',{name:'Layout',exact:true}).check();
+  await expect(page.locator('#theme-breakpoints')).toBeVisible();
+  await page.getByRole('radio',{name:'Layers',exact:true}).check();
+  await expect(page.locator('#theme-layer-order')).toBeVisible();
+  await page.getByRole('radio',{name:'Effects',exact:true}).check();
+  await expect(page.locator('#theme-hover-and-focus-effects')).toBeVisible();
+  await page.getByRole('radio',{name:'Color',exact:true}).check();
+  await page.locator('#accent-custom').fill('#d72d52');
+  expect(await page.locator('.swatch-primary').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(215, 45, 82)');
+  await scan(page);
+});

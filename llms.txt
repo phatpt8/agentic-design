@@ -1,0 +1,74 @@
+# Agentic Design
+
+Documentation for Agentic Design, a technology- and language-independent concept for discussing interface intent with an agent. Default delivery profiles cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind, with other technologies selected around user needs. The current prototype includes foundation tokens and limited framework/layout integration. Documents describe draft decisions and targets; they do not establish accessibility conformance.
+
+## Getting Started
+
+- [Project overview](README.md): Foundation Studio, token exports, and framework integration.
+
+## Target Selection
+
+- [Technology independence and target profiles](docs/target-profiles.md): Default delivery portfolio, independent language/framework/styling choices, and changing targets according to user needs.
+
+## Architecture and Agent Use
+
+- [Architecture and status](docs/architecture.md): Implemented versus proposed capabilities, runtime flow, and acceptance gates.
+- [Agent discovery and evaluation](docs/components/agent-usage.md): Proposed component registry, retrieval workflow, and coding-agent evaluation criteria.
+
+## Platform Concept
+
+- [Platform concept and roadmap](docs/superpowers/specs/2026-12-23-design-system-platform-design.md): Proposed shared model, Studio workflow, generators, and staged roadmap.
+
+## Foundations
+
+- [Foundation overview](docs/foundation/README.md): Scope, draft decisions, and open questions.
+- [Principles and platforms](docs/foundation/principles-and-platforms.md): Shared principles and platform-specific responsibilities.
+- [Platform adaptation](docs/foundation/platform-adaptation.md): Shared intent and implementation responsibilities for web, iOS, and Android.
+- [Default theme](docs/foundation/default-theme.md): Initial theme scales, layers, interactions, and MUI references.
+- [Tokens](docs/foundation/tokens.md): Token layers, naming, themes, and the initial implementation.
+- [Color](docs/foundation/color.md): Color roles, contrast, and themes.
+- [Shape and borders](docs/foundation/shape-and-borders.md): Shape roles, boundaries, dividers, and focus treatment.
+- [Interaction states](docs/foundation/interaction-states.md): Shared state vocabulary, behavior, and accessibility.
+- [Component contracts](docs/foundation/component-contracts.md): Requirements for specifying component intent and platform behavior.
+- [Elevation and gradients](docs/foundation/depth-and-gradients.md): Depth and gradient guidance.
+- [Motion](docs/foundation/motion.md): Motion purpose, tokens, and accessibility.
+- [Spacing](docs/foundation/spacing.md): Spacing scale and platform mapping.
+- [Responsive layout and density](docs/foundation/responsive-layout-and-density.md): Adaptive layout, density, and platform considerations.
+- [Theming and modes](docs/foundation/theming-and-modes.md): Theme resolution, appearance modes, and user preferences.
+- [Content and language](docs/foundation/content-and-language.md): Interface writing, localization, and content responsibilities.
+- [Blur and materials](docs/foundation/blur-and-materials.md): Translucency, fallbacks, and platform materials.
+- [Typography](docs/foundation/typography.md): Type roles, scaling, and readability.
+- [Iconography](docs/foundation/iconography.md): Icon usage, naming, and accessibility.
+- [Foundation references](docs/foundation/references.md): Reference systems and standards.
+
+## Accessibility
+
+- [Accessibility standard](docs/accessibility/README.md): Scope, principles, and WCAG 2.2 AA target.
+- [Accessibility requirements](docs/accessibility/requirements.md): Requirements for foundations, components, and authoring.
+- [Practical accessibility patterns](docs/accessibility/practical-patterns.md): Semantic controls, forms, focus lifecycle, themes, zoom, live updates, tables, and WCAG 2.2 pitfalls.
+- [Accessibility maintenance](docs/accessibility/maintenance.md): Change checklist, proposed testing layers, candidate support matrix, retest triggers, and evidence records.
+- [Conformance and evaluation](docs/accessibility/conformance.md): Responsibilities, evaluation, and current evidence.
+- [Studio and component audit](docs/accessibility/studio-audit.md): Implemented accessibility fixes, regression commands, measured scope, and pending manual evaluation.
+- [W3C references](docs/accessibility/references.md): Standards and supporting guidance.
+
+## Design Patterns
+
+- [Design patterns](docs/design-patterns/README.md): Purpose, principles, usage, and documentation expectations. The pattern catalog is empty.
+
+## Components
+
+- [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
+- [Layout components](docs/components/layout.md): Box, Container, Grid, and Stack web primitives.
+- [Layout shared rules](docs/components/layout/README.md): Token keys, responsive values, and common behavior.
+- [Box](docs/components/layout/box.md): Semantic wrapper and theme utilities.
+- [Container](docs/components/layout/container.md): Responsive content boundary.
+- [Grid](docs/components/layout/grid.md): Equal-column layout primitive.
+- [Stack](docs/components/layout/stack.md): Row and column layout primitive.
+- [Component principles](docs/components/principles.md): Semantics, accessibility, theming, and quality requirements.
+- [Component implementation](docs/components/implementation.md): Native APIs, strict typing, and target deliverables.
+- [Component documentation template](docs/components/template.md): Required contract, usage, and evaluation information.
+
+## Integrations
+
+- [React and Vue integration](README.md#react-and-vue-integration): Shared foundation variables and framework providers.
+

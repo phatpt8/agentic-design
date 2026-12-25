@@ -1,0 +1,34 @@
+# Components
+
+**Status:** Draft component standards. Initial layout primitives are implemented; accessibility conformance is not claimed.
+
+Components are reusable interface elements defined by their purpose, semantics, appearance, and behavior. Agentic Design starts with small **atoms**: focused building blocks that can be understood, used, and validated independently, then composed into more complex interfaces and patterns.
+
+An atom should have one clear responsibility, a small and intuitive API, minimal runtime and dependencies, and behavior that follows the platform. Define it through a shared [component contract](../foundation/component-contracts.md), then provide target-specific implementation and evidence. Small does not mean stripping away accessible behavior or required states.
+
+## Documentation
+
+- [Component principles and requirements](principles.md) — semantics, accessibility, portability, theming, and quality requirements.
+- [API and implementation guidance](implementation.md) — target-specific APIs, language checks, default web profiles, and extensible deliverables.
+- [Component documentation template](template.md) — the information each future component specification must provide.
+
+- [Agent discovery and evaluation](agent-usage.md) — proposed registry requirements and tasks for evaluating coding-agent use.
+
+## Targets and scope
+
+The component concept is technology- and language-independent. The default output portfolio covers HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind, with other technologies selected according to user needs. See [target profiles](../target-profiles.md). The following describes current implementation availability rather than the limit of the concept.
+
+The first implementation targets are modern desktop and mobile web. Provide copyable native HTML and CSS, vanilla JavaScript where behavior requires it, and React implementations where requested. Vue foundation providers already exist; Vue component implementations remain a planned web target. iOS and Android require separately designed native implementations using platform accessibility and interaction APIs; browser markup or React DOM does not by itself provide native app support. See [platform adaptation](../foundation/platform-adaptation.md).
+
+The system targets WCAG 2.2 Level AA for complete web experiences. Every component must be designed and evaluated to support applicable requirements, but a component or library alone cannot establish page or application conformance. See the [accessibility standard](../accessibility/README.md).
+
+## Component families
+
+- [Layout components](layout.md) — Box, Container, Grid, and Stack primitives, with [individual specifications](layout/README.md).
+
+## Component catalog
+
+- [Box](layout/box.md)
+- [Container](layout/container.md)
+- [Grid](layout/grid.md)
+- [Stack](layout/stack.md)
