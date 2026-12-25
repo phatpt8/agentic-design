@@ -1,6 +1,8 @@
 # Evaluate agents using the design system
 
-**Status:** Proposed evaluation program. The repository has component, server, type, HTML-validation, and browser tests. It does not yet have an automated agent benchmark runner or published agent-task results.
+**Status:** Proposed evaluation program with exploratory agent tasks. The repository has component, server, type, HTML-validation, and browser tests. It does not yet have an automated agent benchmark runner or comparative model benchmark results.
+
+The [initial documentation-only React Box attempt](evidence/box-doc-evaluation/README.md) and [three-attempt follow-up](evidence/box-doc-evaluation-followup/README.md) record generated artifacts, checks, and gaps. The exploratory results do not establish a model success rate.
 
 Use this guide to determine whether an agent can discover, compose, verify, and revise interfaces with Agentic Design. An agent's success is an observable task outcome. Passing an existing component test suite provides supporting evidence; it does not establish that an agent can use the library correctly.
 

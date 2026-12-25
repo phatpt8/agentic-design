@@ -16,6 +16,8 @@ The shared design intent is independent of platform, language, framework, and st
 
 Ask about consequential missing decisions. Resolve routine implementation choices from the existing project and state material assumptions. If a target is unsupported, explain the missing capability and offer a concrete adaptation for review instead of inventing an API.
 
+When asked to create a component, first acknowledge its confirmed consumer context: role, target/runtime, host folder conventions, build/resolver, data/state ownership, and loading/error requirements. Inspect existing files before asking; ask before dependent implementation when those facts are missing and would change the architecture. Follow [component context, structure, and bundling](../foundation/component-structure.md), then load only the applicable technology branch. A simple component does not need a connected wrapper, store, or file per state by default.
+
 ## Retrieve by need
 
 | Task | Start here | Read next only as needed |
@@ -24,6 +26,7 @@ Ask about consequential missing decisions. Resolve routine implementation choice
 | Compose responsive layout | [Layout shared contract](../components/layout/README.md) | Only the selected [Box](../components/layout/box.md), [Container](../components/layout/container.md), [Grid](../components/layout/grid.md), or [Stack](../components/layout/stack.md) records and the [HTML example](../../examples/layout.html). |
 | Configure or reuse foundation values | [Default theme](../foundation/default-theme.md) | [Token architecture](../foundation/tokens.md) and provider setup in the [project overview](../../README.md#react-and-vue-integration). |
 | Specify a new component | [Component template](../components/template.md) | [Component contracts](../foundation/component-contracts.md), [implementation guidance](../components/implementation.md), and relevant accessibility patterns. |
+| Choose folders, runtime boundaries, or loading/state ownership | [Component structure](../foundation/component-structure.md) | Only the matching web/package, React/Next.js, React Native/Expo, or Vue/Nuxt branch. |
 | Diagnose web semantics or input behavior | [Semantic HTML guide](../foundation/semantic-html.md) | The affected form, focus, table, or dynamic-content section of [practical accessibility patterns](../accessibility/practical-patterns.md). |
 | Change target technology | [Target profiles](../target-profiles.md) | [Platform adaptation](../foundation/platform-adaptation.md), then the selected target's implementation and evidence. |
 | Reduce context and model usage | [Context efficiency](context-efficiency.md) | [AI harness](ai-harness.md) for execution controls and evaluation. |

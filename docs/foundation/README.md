@@ -17,6 +17,7 @@ This folder sketches the shared visual foundation for an agent-ready design syst
 - [Shape and borders](shape-and-borders.md)
 - [Interaction states](interaction-states.md)
 - [Component contracts](component-contracts.md)
+- [Component context, structure, and bundling](component-structure.md) — a concise core checklist with technology branches for runtime boundaries, platform files, lazy loading, and state ownership.
 - [Elevation and gradients](depth-and-gradients.md)
 - [Motion](motion.md)
 - [Spacing and layout](spacing.md)
@@ -35,6 +36,7 @@ This folder sketches the shared visual foundation for an agent-ready design syst
 3. Accessibility requirements are part of token and component definitions, not an after-the-fact audit.
 4. Motion, gradients, shadows, and blur are optional visual tools. They must not carry essential meaning on their own.
 5. Every token and component needs machine-readable names, descriptions, supported modes, and examples so agents can retrieve and apply it reliably.
+6. Component structure follows confirmed consumer context. Inspect the host project, ask about consequential unknowns, and choose target-specific file, runtime, loading, and state boundaries; folder names alone do not establish portability or bundle savings.
 
 ## Open decisions
 

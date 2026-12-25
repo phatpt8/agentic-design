@@ -26,6 +26,8 @@ Precedence: axis-specific padding overrides `padding` on that axis at the same b
 
 ## Theme and responsive behavior
 
+For standalone React generation, use the [token fallback table, breakpoint generation, setup, and verification guide](standalone-generation.md).
+
 Spacing and radius keys use `--ad-space-*` and `--ad-radius-*`; `surface` maps to the currently available `--ad-color-surface`. A consuming implementation must document CSS fallback values and behavior when a token or theme is unavailable. Breakpoint values follow the shared viewport rules. Avoid fixed heights and permit children to wrap or grow.
 
 ## Accessibility

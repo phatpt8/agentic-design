@@ -4,6 +4,7 @@
 
 ## API design
 
+- Establish consumer context before choosing a folder tree or runtime split. Follow the [component structure and bundling guide](../foundation/component-structure.md): inspect existing conventions, acknowledge data/state and execution ownership, ask about consequential unknowns, then read the selected technology branch. Extract files and lazy boundaries for an observable reason, and verify production behavior.
 - Model the component around its native element or platform control. Preserve familiar attributes, events, form participation, ref access, and browser semantics when applicable; document deliberate exceptions.
 - Use clear names and a small set of explicit props. Prefer native terminology and behavior over inventing equivalent props. Avoid duplicate sources of truth and ambiguous combinations.
 - Define required inputs, defaults, variants, states, events, controlled and uncontrolled behavior where applicable, and what happens for invalid combinations. Expose accessible labeling and description using the target's normal APIs.

@@ -2,6 +2,10 @@
 
 Use this structure when a component is proposed. Do not mark a component as available until its implementation and evidence exist.
 
+## At a glance
+
+Start with a short table: purpose, when to use a different control, platform element or control, implementation status, supported targets, and known gaps. Make proposed APIs and tokens visibly distinct from shipped artifacts.
+
 ## Identity
 
 - Name and status; owner and version.
@@ -19,6 +23,7 @@ Use this structure when a component is proposed. Do not mark a component as avai
 
 ## Implementation and usage
 
+- Confirmed consumer context and supporting project files; unresolved architecture questions; folder/public-entry and runtime/platform boundaries; data/cache versus interaction-state ownership; lazy-loading, cleanup, and failure behavior. Use the [core structure guide](../foundation/component-structure.md) and only the applicable technology branch. State which production bundle or startup checks were actually performed.
 - Implementation and copyable usage for the selected target profiles; state platform, language, framework or no-framework choice, styling, and versions.
 - For default web profiles, provide semantic HTML with CSS or Tailwind, vanilla JavaScript/TypeScript where needed, or React/Vue integration as selected. Document setup, cleanup, native attributes and refs where relevant.
 - Progressive enhancement and no-JavaScript behavior for applicable web outputs; equivalent lifecycle and fallback behavior for other targets.

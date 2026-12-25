@@ -39,6 +39,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Shape and borders](docs/foundation/shape-and-borders.md): Shape roles, boundaries, dividers, and focus treatment.
 - [Interaction states](docs/foundation/interaction-states.md): Shared state vocabulary, behavior, and accessibility.
 - [Component contracts](docs/foundation/component-contracts.md): Requirements for specifying component intent and platform behavior.
+- [Component context, structure, and bundling](docs/foundation/component-structure.md): Inspect and acknowledge consumer context; ask about consequential unknowns; choose minimal folders, runtime/platform boundaries, loading, and state ownership. Retrieve only the technology branch linked from this guide.
 - [Elevation and gradients](docs/foundation/depth-and-gradients.md): Depth and gradient guidance.
 - [Motion](docs/foundation/motion.md): Motion purpose, tokens, and accessibility.
 - [Spacing](docs/foundation/spacing.md): Spacing scale and platform mapping.
@@ -67,6 +68,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 ## Components
 
 - [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
+- [Button](docs/components/button.md): Proposed native-first action control contract; no implementation yet.
 - [Layout components](docs/components/layout.md): Box, Container, Grid, and Stack web primitives.
 - [Layout shared rules](docs/components/layout/README.md): Token keys, responsive values, and common behavior.
 - [Box](docs/components/layout/box.md): Semantic wrapper and theme utilities.

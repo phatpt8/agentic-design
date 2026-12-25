@@ -28,6 +28,7 @@ The system targets WCAG 2.2 Level AA for complete web experiences. Every compone
 
 ## Component catalog
 
+- [Button](button.md) — proposed native-first action control; implementation not yet available.
 - [Box](layout/box.md)
 - [Container](layout/container.md)
 - [Grid](layout/grid.md)

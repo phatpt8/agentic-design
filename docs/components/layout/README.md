@@ -24,6 +24,8 @@ A scalar applies at all viewport widths. An object uses `xs` as its required bas
 
 Each component defaults to a `div`; `as` chooses an appropriate semantic HTML element. A React implementation should type native props and refs for the selected element under `strict: true`, reject incompatible props, and forward supported native attributes. Component utility props take precedence over similarly named native props. Other native attributes and refs are forwarded for the selected element. Import `agentic-design/layout.css` to provide the required layout styles.
 
+For generated standalone React code, follow the [standalone generation guide](standalone-generation.md) for fallbacks, custom breakpoints, strict TypeScript setup, and evidence.
+
 ## Composition and validation
 
 Use theme utilities for common layouts, with semantic HTML and native behavior. Default layout should work without JavaScript once the needed CSS is present. JSX examples use exports from `agentic-design/layout`. The [standalone HTML example](../../../examples/layout.html) uses the same CSS and requires no JavaScript. Run `npm run build` first to generate `dist/layout.css`.

@@ -39,6 +39,8 @@ For web implementations, document the native element, accessible-name source, cu
 
 ## Agent and generator requirements
 
+Before selecting implementation files, acknowledge the consuming component's role, runtime/platform, build/resolver, data/state owner, and required states. Infer these from the project, ask when consequential context is missing, and preserve the technology-independent behavior contract. The [structure and bundling guide](component-structure.md) maps those decisions to target-specific conventions without requiring one folder tree across languages.
+
 A future shared model should represent contracts in a versioned, machine-readable form with stable identifiers and references to foundation tokens. An agent should surface ambiguity, explain proposed changes, and preserve the relationship between a requirement and its generated output. Generators must declare target and capability limitations. Exact schema, serialization, provenance, migration, and regeneration behavior remain open decisions.
 
 A component satisfying its contract does not by itself establish accessibility or WCAG conformance for a complete page or product. Consumers remain responsible for composition, content, and end-to-end evaluation. See [interaction states](interaction-states.md), [design patterns](../design-patterns/README.md), and [conformance and evaluation](../accessibility/conformance.md).

@@ -1,87 +1,223 @@
 # Agentic Design
 
-Agentic Design is a technology- and language-independent concept for discussing interface intent with an agent, refining design decisions, and producing artifacts suited to the user's needs. The shared model describes goals, content, behavior, accessibility, and design intent; selected adapters translate that intent into a technology stack. The current implementation is a starting point, not the boundary of the concept.
+Describe the interface you need, refine its design decisions with an agent, and carry those decisions into your product. Agentic Design brings together design foundations, component contracts, and practical guidance for building consistent, accessible interfaces.
 
-The default delivery portfolio is HTML, CSS, vanilla JavaScript/TypeScript, and common technologies React, Vue, and Tailwind. Other languages and technologies can be selected as needs evolve. See [target profiles](docs/target-profiles.md) for selection and change rules, and the [foundation documentation](docs/foundation/README.md) for shared design principles.
+The core describes **intent**: user goals, content, behavior, accessibility, and design decisions. A separate target profile selects the platform, language, framework, and styling. HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default delivery direction; other technologies can be selected as needs evolve.
 
-## Architecture and availability
+**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. The shared intent model, structured registry, integrated agent harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
 
-The [architecture guide](docs/architecture.md) maps current capabilities to their implementation and separates them from proposed generators and shared-model work. For coding agents, use [llms.txt](llms.txt) and the [component discovery guidance](docs/components/agent-usage.md).
+## Get started
 
-The [prioritized roadmap](docs/roadmap.md) turns the research findings into milestones, dependencies, and acceptance criteria. It proposes a first complete settings-form journey after proving discovery and composition with the existing layout primitives. Its workflow diagrams describe planned behavior, not a generator already available in Studio.
+You need a local checkout, **Node.js 24.8 or newer within Node 24**, and npm. Recorded validation used Node **24.22.2**; a broader supported-version matrix remains to be established.
+
+From the repository root:
+
+```sh
+npm ci
+npm start
+```
+
+The server prints:
+
+```text
+Foundation Studio: http://127.0.0.1:4173
+```
+
+Open [Foundation Studio](http://127.0.0.1:4173) in your browser. To make your first export:
+
+1. Choose a foundation category, such as **Color palette** or **Spacing & shape**.
+2. Select a preset, or choose **Custom** and enter a value. Review the preview and any validation feedback.
+3. Download **Tokens JSON** for the editable foundation values, or **CSS** for generated `--ad-*` custom properties.
+4. Save the export in your consuming project. It is a snapshot you can review and version alongside your application.
+
+You now have a foundation export you can inspect and reuse. Continue with [an agent](#working-with-agents), [plain HTML/CSS](#use-the-layout-primitives), or [React/Vue](#react-and-vue-integration). Stop the local server with **Ctrl+C** when finished.
 
 ## Working with agents
 
-Start with the [agent guide](docs/agents/README.md) for a task-specific reading path and current capabilities. Read [context and model-token efficiency](docs/agents/context-efficiency.md) to retrieve only relevant contracts, reuse versioned evidence, and keep handoffs compact. Here, model tokens measure AI usage; design tokens represent design decisions.
+Use your existing coding agent with access to this repository and the consuming project. Start with [llms.txt](llms.txt) and the [agent guide](docs/agents/README.md), then retrieve only the contracts relevant to the task. Studio currently provides controls and exports; conversation happens in your chosen agent tool.
 
-For integration owners, the [proposed AI harness](docs/agents/ai-harness.md) covers orchestration, bounded tools, revision checks, recovery, and artifact ownership. The [agent evaluation guide](docs/agents/evaluations.md) defines how to measure successful task completion alongside cost and latency. These contracts remain independent of model provider, implementation language, framework, and tool transport.
+Here is a starting prompt you can adapt:
 
-## Conceptual flow
+```text
+Use Agentic Design to build a responsive project summary in my existing app.
 
-```mermaid
-flowchart TD
-    U["User needs and existing environment"] --> A["Conversation with agent and optional Studio controls"]
-    A --> I["Technology-independent design intent"]
-    A --> P
-    I --> V["Review intent and target capabilities"]
-    P["Selected platform, language, framework and styling"] --> V
-    V --> G["Adapter or generator"]
-    G --> D["Default web targets: HTML, CSS, JS or TS, React, Vue, Tailwind"]
-    G --> O["Other user-selected technologies"]
-    D --> E["Review and integrate artifacts"]
-    O --> E
+Start with llms.txt and docs/agents/README.md in the design-system repository.
+Check which implementations support my current stack before choosing components.
+Read only the relevant layout contracts and examples.
+
+Keep the existing language, framework, styling approach, and content.
+Reuse Box, Container, Grid, and Stack where supported. Preserve semantic
+headings, links, source order, keyboard behavior, and responsive readability.
+Use my exported foundation values if provided; otherwise state the defaults.
+
+Make changes within the task's authorized scope and preserve existing edits.
+Explain unsupported requirements before changing the target or dependencies.
+Run the relevant checks and report changed files, results, and remaining gaps.
 ```
 
-This graph describes the high-level concept. The shared model, conversation-driven editing, registry, and generators remain proposed. The [current runtime diagram](docs/architecture.md#current-runtime-and-artifact-flow) records the implemented prototype separately; default target support is a product direction rather than a blanket availability claim.
+Describe the outcome and constraints before prescribing implementation details. For a useful handoff, ask for the selected target, component/token references, checks actually run, and unresolved decisions. A default target is a starting choice; it does not mean every component exists for that target.
 
-## Platform concept
+For lower model usage, follow [context efficiency](docs/agents/context-efficiency.md): retrieve a small index, selected contracts, one relevant example, and affected validation guidance. Keep a compact working brief with source identities so decisions and evidence can be reused safely. **Design tokens** name design decisions; **model tokens** measure AI input/output usage.
 
-The [platform concept and roadmap](docs/superpowers/specs/2026-12-23-design-system-platform-design.md) describes the shared design model, Studio workflow, and planned platform generators.
+## Use the layout primitives
 
-## Components
+The initial catalog contains four primitives for **React and standalone HTML/CSS**:
 
-The [component standards](docs/components/README.md) describe accessible, theme-aware atoms and target implementations. Box, Container, Grid, and Stack are available as initial web primitives; see the [layout guide](docs/components/layout/README.md).
+| Primitive | Use it for |
+| --- | --- |
+| [Box](docs/components/layout/box.md) | A semantic wrapper with spacing, surface, and shape utilities. |
+| [Container](docs/components/layout/container.md) | Content width and responsive gutters. |
+| [Grid](docs/components/layout/grid.md) | Equal-column responsive layouts. |
+| [Stack](docs/components/layout/stack.md) | One-dimensional rows or columns. |
 
-## Semantic web output
+Build the stylesheet before trying the standalone example:
 
-The [semantic HTML and browser-tree guide](docs/foundation/semantic-html.md) explains how DOM, CSSOM, rendering, and accessibility representations differ. Use its examples and review checklist to preserve meaning for people, agents, and other machine consumers across browsers and target platforms.
+```sh
+npm run build
+```
 
-## Design patterns
+Open [examples/layout.html](examples/layout.html) in your browser, then resize the viewport: the two content sections stack at narrow widths and form two columns at the default medium breakpoint. This example uses generated `dist/layout.css` and requires no runtime JavaScript. The Studio server serves its own files; it does not serve this example route.
 
-The [design patterns guide](docs/design-patterns/README.md) describes how reusable solutions shape enterprise interfaces. Its catalog will be populated as patterns are developed.
-
-## Accessibility
-
-The [accessibility standard](docs/accessibility/README.md) defines the WCAG 2.2 AA target, requirements, evaluation responsibilities, and W3C references. Use the [practical patterns](docs/accessibility/practical-patterns.md) for forms, focus, themes, and dynamic content, and the [maintenance playbook](docs/accessibility/maintenance.md) for review checklists, testing, and evidence. It is a draft target and does not claim current conformance.
-
-## Foundation Studio
-
-Run `npm start` and open `http://127.0.0.1:4173` in a browser. Choose a preset for each setting, or choose **Custom** to enter a value, then export either:
-
-- **Tokens JSON:** the editable foundation values consumed by the React and Vue adapters.
-- **CSS:** generated `--ad-*` custom properties that can be used by any CSS-based UI library.
-
-With JavaScript enabled, changes are stored in the current browser and the Studio palette updates when foundation colors change. With JavaScript disabled, submitting the foundation form updates the Studio palette in the server response. Without JavaScript, the form submits to the local Studio server and renders updated values and downloads; changes last for the current response and are not saved between visits. Opening `index.html` directly still shows the defaults and download links without JavaScript, but editing requires the local server. Export the JSON and commit it in the consuming project to share it with a team. Reset restores the initial values. Exports represent the current values, not a live connection to the browser. The current controls cover a small initial set of tokens; additional foundation categories and themes remain future work.
-
-## Configuring the default theme
-
-Theme settings appear in the relevant foundation categories and are submitted through the local Studio server with or without JavaScript. Choose presets or custom values for spacing, radius, layer order, breakpoints, and hover and focus effects, then submit to review and download theme JSON or CSS. Values remain in the current response and are not saved between visits. Scale values and breakpoints must increase; layer order must remain surface, modal, notification. Shadow fields accept one CSS shadow each; focus outline must use a CSS outline.
-
-Theme CSS contains the default base foundation values and the configured theme; the separate foundation editor exports its current flat values. To use both sets together, pass the foundation JSON as `tokens` and the theme JSON as `theme` to either framework's `FoundationProvider`, or call `foundationVariables(tokens, theme)`. Token names such as `--ad-space-4` remain stable when their values change. Breakpoint custom properties describe reference values; CSS media queries need actual breakpoint values or build-time substitution.
-
-A conforming experience depends on how generated values are used. Test focus visibility, contrast, keyboard behavior and user preferences in the consuming product.
+For a plain HTML project, copy the example and generated stylesheet, adjusting the stylesheet path. For React, import from `agentic-design/layout` and include `agentic-design/layout.css`. The [layout guide](docs/components/layout/README.md) documents setup, supported values, semantics, and custom breakpoints. Vue layout components and dedicated Tailwind integration remain future work.
 
 ## React and Vue integration
 
-The package exposes `agentic-design/react` and `agentic-design/vue`. Each exports `FoundationProvider`, `foundationVariables`, and `defaultTheme`. The [default theme](docs/foundation/default-theme.md) describes the initial scales and layers. Install or link this project as a dependency and install the relevant framework as a peer dependency. Import the exported JSON in your application and pass it to the provider's `tokens` prop. The provider renders a `div` by default; its `as` prop changes the wrapper element. CSS custom properties inherit through that subtree, so a UI library can reference them, for example `color: var(--ad-color-text)`.
+The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.
 
-`foundationVariables(tokens)` returns the same CSS custom properties as a JavaScript object for frameworks or components that need to apply them directly. The adapters normalize missing or invalid values to defaults. The JSON is this project's initial contract, not a DTCG-format export. CSS variables are a foundation interface; integrating a particular library's theme API or semantic token names requires a mapping layer.
+For example, if your application and this checkout are sibling directories, run this from your application root:
 
+```sh
+npm install ../agentic-design
+```
+
+Adjust the path for your checkout. The command adds a local dependency; keep that checkout and its generated layout files available while developing.
+
+Both `agentic-design/react` and `agentic-design/vue` export `FoundationProvider`, `foundationVariables`, and `defaultTheme`. The provider applies CSS custom properties to a subtree; your styles or components consume those variables.
+
+For a React application with JSON imports enabled, place the exported `foundation.tokens.json` beside this component:
+
+```jsx
+import { FoundationProvider } from 'agentic-design/react';
+import tokens from './foundation.tokens.json';
+
+export function ProjectSummary() {
+  return (
+    <FoundationProvider tokens={tokens} as="section" aria-labelledby="summary-title">
+      <h2 id="summary-title" style={{ color: 'var(--ad-color-text)' }}>
+        Project summary
+      </h2>
+    </FoundationProvider>
+  );
+}
+```
+
+The heading uses the exported text color. In Vue, the same data works with the Vue provider in a single-file-component setup that supports JSON imports:
+
+```vue
+<script setup>
+import { FoundationProvider } from 'agentic-design/vue';
+import tokens from './foundation.tokens.json';
+</script>
+
+<template>
+  <FoundationProvider :tokens="tokens" as="section" aria-labelledby="summary-title">
+    <h2 id="summary-title" style="color: var(--ad-color-text)">Project summary</h2>
+  </FoundationProvider>
+</template>
+```
+
+Each provider defaults to a `div`; `as` changes its wrapper element. Choose heading levels appropriate to the surrounding page and unique IDs when repeating the example. CSS variables inherit through the provider subtree. Mapping those variables to another library's theme API or semantic token names requires an integration layer.
+
+If you also export theme JSON, pass it through the provider's `theme` prop. `foundationVariables(tokens, theme)` returns the same variables as a JavaScript object for direct integration. Missing or invalid values normalize to defaults; inspect submitted values and validation feedback when a result differs from your intent. The current JSON contract is project-specific and is not a DTCG-format export.
+
+## Foundation Studio
+
+Foundation values and theme settings have different persistence behavior:
+
+| Editor | With JavaScript | Without JavaScript |
+| --- | --- | --- |
+| Foundation values | Valid changes are stored in the current browser when storage is available; foundation colors update the Studio palette. | Submit to the local server to update the palette and downloads for the current response. Values are not saved between visits. |
+| Theme settings | Submit to the local server; configured values last for the current response. | The same server-rendered submission and response behavior. |
+
+Export JSON to share values with a team; browser storage is local to that browser. Reset restores the initial foundation values. Exports are snapshots, and the controls cover a small initial token set. Opening `index.html` directly still exposes default content and downloads without JavaScript; use the local server for editing.
+
+Studio reports text/surface and muted/surface contrast ratios for review. The default muted text color changed from `#758078` to `#68746b`; previously saved or custom colors are not silently migrated. Check actual foreground/background pairs in the finished interface.
+
+## Configuring the default theme
+
+Theme settings appear in the relevant foundation categories. Choose presets or custom spacing, radius, layer order, breakpoints, and hover/focus effects, then submit to review and download theme JSON or CSS. Scale values and breakpoints must increase; layer order must remain surface, modal, notification. Shadow fields accept one CSS shadow each; focus outline uses a CSS outline.
+
+Theme CSS contains the **default base foundation values plus the configured theme**. The separate foundation editor exports its current flat values. To combine both configurations in code, pass foundation JSON as `tokens` and theme JSON as `theme`, or call `foundationVariables(tokens, theme)`.
+
+Token keys such as `--ad-space-4` remain stable when their values change. Breakpoint variables are reference values: they cannot change media-query thresholds on their own. Custom layouts must generate CSS with actual breakpoint values and use the same configuration in the provider. See [default theme](docs/foundation/default-theme.md) and [layout theming](docs/components/layout/README.md#installation-and-theming).
+
+## How the project fits together
+
+The shared concept keeps interface intent separate from implementation choices:
+
+```mermaid
+flowchart LR
+    U["User goal, content and constraints"] --> I["Shared design intent"]
+    U --> T["Selected target profile"]
+    I --> V["Validate and review"]
+    T --> V
+    V --> A["Selected adapter or generator"]
+    A --> O["Artifacts, checks and integration"]
+```
+
+This diagram describes the proposed platform. Today's runtime consists of Studio, token exports, providers, and initial layout implementations. The [architecture](docs/architecture.md) separates implemented and proposed capabilities; the [prioritized roadmap](docs/roadmap.md) defines the first complete workflow and its acceptance gates. The broader [platform concept](docs/superpowers/specs/2026-12-23-design-system-platform-design.md) explains the model and generation lifecycle.
 
 ## Accessibility regression checks
 
-Run `npm test` for build/type checks and Node regressions, then `npm run test:a11y` for isolated browser checks of Studio and representative component compositions. Install the browser engines with `npx playwright install chromium firefox webkit` (CI may need `npx playwright install --with-deps chromium firefox webkit`). To use installed Chrome for the desktop Chromium project, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y -- --project=desktop-chromium`. The full suite includes Chromium, Firefox, WebKit, and portrait/landscape touch profiles. See the audit report for the optional macOS Firefox application-data isolation setting.
+The project targets WCAG 2.2 AA and records current evaluation limits. Generated values and layout primitives still need assessment in the consuming product. Review the [accessibility standard](docs/accessibility/README.md), [practical patterns](docs/accessibility/practical-patterns.md), and [semantic HTML guide](docs/foundation/semantic-html.md) when composing interfaces.
 
-The browser suite starts its own local servers on ports 4381 and 4382; keep those ports free. Concurrent runs can override `A11Y_STUDIO_PORT`, `A11Y_FIXTURE_PORT`, `A11Y_OUTPUT_DIR`, and `A11Y_REPORT_DIR`. Run `npm run sync:studio` after changing token defaults or server renderers to refresh embedded fallback exports. It covers keyboard focus, invalid edits and export recovery, JavaScript-disabled forms, error associations, default control boundaries, narrow layouts and visual preferences, plus axe scans of selected rendered states. Semantic checks add DOM/ARIA relationship invariants, named landmarks and scroll regions, native form properties, hidden/inert behavior, and logical layout axes. Node checks also validate authored/server-rendered HTML structure. React/Vue fixtures check semantic output, events, disabled behavior and forwarded focus refs. Browser reports and failure traces are local ignored outputs in `playwright-report/` and `test-results/`.
+For repository changes, run the checks relevant to the affected behavior:
 
-See the [Studio and component audit](docs/accessibility/studio-audit.md) for scope, fixes, evidence, and remaining manual evaluation. These checks do not establish full WCAG conformance or screen-reader compatibility. The default muted text color changed from `#758078` to `#68746b`; existing saved/custom values remain explicit author choices and are not silently migrated. Studio reports the text/surface and muted/surface ratios for review.
+```sh
+npm run typecheck
+npm test
+```
+
+These check configured TypeScript source, build output, and Node regressions, including authored/server HTML validation. Install Playwright engines before the browser suite:
+
+```sh
+npx playwright install chromium firefox webkit
+npm run test:a11y
+```
+
+The browser suite covers selected Studio and component states in Chromium, Firefox, WebKit, and portrait/landscape touch profiles. Checks include focus, forms, export recovery, JavaScript-disabled behavior, DOM/ARIA relationships, hidden/inert behavior, logical layout axes, and axe scans. React/Vue fixtures also check native semantics, events, disabled behavior, and focus refs where supported. Passing these checks does not establish full WCAG conformance or screen-reader compatibility.
+
+<details>
+<summary>Browser setup and contributor details</summary>
+
+CI hosts may need `npx playwright install --with-deps chromium firefox webkit`. To use installed Chrome for desktop Chromium, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y -- --project=desktop-chromium`. The [audit report](docs/accessibility/studio-audit.md) records the optional macOS Firefox application-data isolation setting, evidence, and remaining manual evaluation.
+
+The suite starts local servers on ports **4381** and **4382**. Concurrent runs can override `A11Y_STUDIO_PORT`, `A11Y_FIXTURE_PORT`, `A11Y_OUTPUT_DIR`, and `A11Y_REPORT_DIR`. Reports and failure traces are ignored local outputs in `playwright-report/` and `test-results/`.
+
+Run `npm run sync:studio` after changing token defaults or server renderers, then review the refreshed embedded fallback exports. Use the [maintenance playbook](docs/accessibility/maintenance.md) to record affected checks and manual evaluation.
+
+</details>
+
+## Troubleshooting
+
+| Symptom | Check or next step |
+| --- | --- |
+| Studio cannot start because its port is busy | Stop the other process or run `STUDIO_PORT=4174 npm start` in a POSIX-compatible shell, then use the printed address. |
+| The standalone layout example has no layout styles | Run `npm run build` and confirm its stylesheet resolves to `dist/layout.css`. |
+| A custom breakpoint variable has no effect | Generate replacement layout CSS with actual breakpoint values; changing CSS variables alone does not rewrite media queries. |
+| A value is missing after reopening Studio | Check the persistence table above and browser storage availability. Export values you need to retain. |
+| An agent suggests an unavailable component or target | Verify the availability inventory and actual exports; revise the approach without assuming that default portfolio means implemented support. |
+| Browser tests fail before a page opens | Install the engines and inspect the environment failure. Check the audit's Firefox guidance when applicable; report unavailable coverage accurately. |
+
+## Find the next guide
+
+| Your task | Guide |
+| --- | --- |
+| Choose or change technology | [Target profiles](docs/target-profiles.md) |
+| Understand design decisions and token roles | [Foundations](docs/foundation/README.md) |
+| Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |
+| Compose a complete task | [Design patterns](docs/design-patterns/README.md), whose published catalog is currently empty |
+| Make agents use less context | [Context and model-token efficiency](docs/agents/context-efficiency.md) |
+| Build agent orchestration | [Proposed AI harness](docs/agents/ai-harness.md) |
+| Measure agent success and cost | [Agent evaluations](docs/agents/evaluations.md) |
+| Plan the next platform milestone | [Prioritized roadmap](docs/roadmap.md) |
