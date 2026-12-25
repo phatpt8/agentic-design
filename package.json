@@ -5,6 +5,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
+    "html-validate": "^11.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shadcn": "^4.24.1",

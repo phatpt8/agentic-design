@@ -10,6 +10,8 @@
 
 ## Native semantics and behavior
 
+Use the [semantic HTML and browser-tree guide](../foundation/semantic-html.md) for web implementation and inspection. Component source, rendered DOM, computed styles, and accessibility exposure are separate evidence; evaluate their agreement in supported states and environments.
+
 - Start with the semantic HTML element or native platform control that best matches the user's action and content. Preserve its built-in semantics, keyboard behavior, form behavior, and accessibility where applicable.
 - Prefer native attributes, events, and browser behavior. Add ARIA only when needed and implement the associated behavior; ARIA does not supply interaction by itself.
 - Preserve progressive enhancement: content and essential native behavior should work without JavaScript when the component can support it. Document when JavaScript is essential, the fallback, and any limits.

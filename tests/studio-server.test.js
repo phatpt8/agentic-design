@@ -1,3 +1,5 @@
+import {assertValidHtml} from './html-validation.js';
+import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import { before, after, test } from 'node:test';
 import { spawn } from 'node:child_process';
@@ -40,7 +42,12 @@ function theme(){
     ...Object.entries(t.interaction),
   ]);
 }
-async function post(path,params){const response=await fetch(`${base}${path}`,{method:'POST',body:params});return {response,html:await response.text()};}
+async function post(path,params){
+  const response=await fetch(`${base}${path}`,{method:'POST',body:params});
+  const html=await response.text();
+  await assertValidHtml(html,`response-${path.slice(1)}.html`);
+  return {response,html};
+}
 
 test('foundation errors retain submitted colors and editable values with linked feedback',async()=>{
   const params=foundation();params.set('accent','#d72d52');params.set('gap','custom');params.set('gap-custom','99');
@@ -113,7 +120,7 @@ test('rendered no-JS defaults expose contrast results and keyboard-reachable out
   const html=renderNoJs();
   assert.match(html,/Color contrast/);
   assert.match(html,/4\.5:1 for normal text/);
-  assert.match(html,/<pre tabindex="0" aria-label="Generated foundation CSS"/);
+  assert.match(html,/<pre role="region" tabindex="0" aria-label="Generated foundation CSS"/);
 });
 
 
@@ -128,4 +135,9 @@ test('submitted replacement tokens are echoed literally without duplicating mark
   assert.equal(result.response.status,422);
   assert.match(result.html,/id="text"[^>]*value="\$&amp;"/);
   assert.equal((result.html.match(/<!-- no-js-start -->/g)??[]).length,1);
+});
+
+
+test('authored Studio and standalone example have valid source structure',async()=>{
+  for(const name of ['index.html','examples/layout.html']) await assertValidHtml(await readFile(new URL(`../${name}`,import.meta.url),'utf8'),name);
 });

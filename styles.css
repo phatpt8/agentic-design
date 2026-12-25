@@ -78,7 +78,7 @@ footer { color: var(--muted); padding-top: .5rem; font-size: .875rem; }
 @media (max-width: 38rem) { header { align-items: flex-start; flex-direction: column; } header .status { text-align: left; } .heading { align-items: flex-start; flex-direction: column; padding-top: 2rem; } #theme, #configuration, #preview { padding: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }
 @media (forced-colors: active) { button, a[download], input { border: 1px solid ButtonText; } pre { border: 1px solid CanvasText; } }
-select { font: inherit; max-width: 100%; min-height: 2.75rem; padding: .5rem .65rem; border: 1px solid #708485; border-radius: .45rem; color: #17252a; background: #fff; }
+select { -webkit-appearance: none; appearance: none; font: inherit; max-width: 100%; min-height: 2.75rem; padding: .5rem 2rem .5rem .65rem; border: 1px solid #708485; border-radius: .45rem; color: #17252a; background: #fff; background-image: linear-gradient(45deg, transparent 50%, #17252a 50%), linear-gradient(135deg, #17252a 50%, transparent 50%); background-position: right 1rem center, right .65rem center; background-size: .35rem .35rem; background-repeat: no-repeat; }
 .select-field .custom-value { display: none; }
 .select-field:has(select option[value="custom"]:checked) .custom-value { display: inline; }
 @supports not selector(:has(*)) { .select-field .custom-value { display: inline; } }
@@ -129,4 +129,16 @@ label, summary, p, li { overflow-wrap: anywhere; }
 .swatch-surface { background: var(--studio-source-surface); }
 .swatch-text { background: var(--studio-source-text); }
 .swatch-muted { background: var(--studio-source-muted); }
+.preview-section { border-top: 1px solid var(--line); padding-block: 1rem; }
+.preview-section > h3 { margin-top: 0; }
+.preview-section .copy-status { display: inline-block; margin-inline-start: .5rem; }
+.output-panel .copy-preview { margin: 0 var(--ad-space-16, 1rem) var(--ad-space-16, 1rem); }
 @media (forced-colors: active) { .swatch { forced-color-adjust: none; } }
+
+/* Let the platform draw its select affordance in system color modes. */
+@media (forced-colors: active) {
+  select { -webkit-appearance: auto; appearance: auto; height: 2.75rem; background-image: none; padding-inline: .65rem; }
+}
+
+/* The page footer is a document landmark, outside the main content region. */
+.studio-footer { max-width: 90.5rem; margin-inline: auto; padding: .5rem 1.25rem 3rem; }

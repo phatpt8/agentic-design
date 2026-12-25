@@ -32,6 +32,7 @@ function showContrast() {
 function updateExportState() {
   const errors = [...drafts.entries()].filter(([,draft]) => draft.error);
   document.querySelectorAll('#export-json, #export-css').forEach(button => { button.disabled = errors.length > 0; });
+  document.querySelector('[data-copy-target="token-output"]').disabled = errors.length > 0;
   document.querySelector('#export-help').textContent = errors.length
     ? 'Exports are unavailable until invalid edits are corrected. The preview still shows the last valid values.'
     : 'Exports contain the valid values shown in the preview.';
@@ -70,6 +71,30 @@ function download(name, content, type) {
 }
 document.querySelector('#export-json').addEventListener('click', () => download('foundation.tokens.json', JSON.stringify(normalize(values),null,2)+'\n', 'application/json'));
 document.querySelector('#export-css').addEventListener('click', () => download('foundation.css', css(values), 'text/css'));
+const componentSelect = document.querySelector('#agent-component');
+const agentMessage = document.querySelector('#agent-message');
+const agentTemplate = agentMessage.textContent;
+componentSelect.addEventListener('change', () => {
+  const component = componentSelect.value;
+  agentMessage.textContent = agentTemplate.replace('Box', component[0].toUpperCase() + component.slice(1)).replace('/box.md', `/${component}.md`);
+});
+document.querySelector('#agent-controls').hidden = false;
+document.querySelectorAll('.copy-preview').forEach(button => {
+  button.hidden = false;
+  button.addEventListener('click', async () => {
+    const target = document.getElementById(button.dataset.copyTarget);
+    const status = button.nextElementSibling;
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+      await navigator.clipboard.writeText(target.textContent);
+      status.textContent = 'Copied.';
+    } catch {
+      const range = document.createRange(); range.selectNodeContents(target);
+      const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
+      status.textContent = 'Copy unavailable. The text is selected; use your browser copy command.';
+    }
+  });
+});
 function fieldPresets(key,type,min,max) {
   const common = type === 'color' ? ['#596e53','#ffffff','#202a24',defaults.muted,'#1976d2','#000000'] : key === 'duration' ? [0,150,200,250,300,375,600] : key === 'elevation' ? [0,1,2,3] : [0,4,8,12,16,24,32,40,48,64];
   const choices = [...new Set([String(defaults[key]),...common.map(String)])].filter(v => type === 'color' || (Number(v) >= min && Number(v) <= max));
@@ -176,3 +201,17 @@ if (summary) {
   // Wait until fragment navigation has settled before choosing the error focus.
   window.addEventListener('load', () => requestAnimationFrame(() => summary.focus()), {once:true});
 }
+
+// WebKit scrolls these regions with PageDown but can ignore unmodified arrows.
+// Keep precise scrolling available without intercepting shortcuts or Tab.
+document.querySelectorAll('pre[tabindex="0"]').forEach(output => {
+  output.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.target !== output || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const directions = {ArrowDown:[0,40],ArrowUp:[0,-40],ArrowRight:[40,0],ArrowLeft:[-40,0]};
+    const delta = directions[event.key];
+    if (!delta) return;
+    const before = [output.scrollLeft,output.scrollTop];
+    output.scrollBy({left:delta[0],top:delta[1],behavior:'instant'});
+    if (output.scrollLeft !== before[0] || output.scrollTop !== before[1]) event.preventDefault();
+  });
+});

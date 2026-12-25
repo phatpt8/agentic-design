@@ -2,6 +2,8 @@
 
 **Status:** Implementation guidance and illustrative examples, not evaluated components or conformance evidence. Apply the [requirements](requirements.md) and evaluate the rendered experience under the selected [target profile](../target-profiles.md). Examples use web standards so the same behavior can be implemented with vanilla JavaScript/TypeScript, React, Vue, or another technology. Native targets need their own semantics and tests.
 
+For the underlying browser model, see [semantic HTML, DOM, CSSOM, and accessibility representations](../foundation/semantic-html.md). Its hiding/state matrix explains why visual disappearance, keyboard availability, and accessibility exposure need separate checks.
+
 ## Start with the accessibility contract
 
 Before choosing syntax, describe what a person can perceive and do: the control's purpose, name, state, available actions, feedback, and focus destination. Record these in the [component contract](../foundation/component-contracts.md). A screenshot cannot capture this contract.

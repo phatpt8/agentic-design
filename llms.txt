@@ -23,6 +23,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 - [Foundation overview](docs/foundation/README.md): Scope, draft decisions, and open questions.
 - [Principles and platforms](docs/foundation/principles-and-platforms.md): Shared principles and platform-specific responsibilities.
+- [Semantic HTML and browser trees](docs/foundation/semantic-html.md): Practical HTML/CSS examples, DOM/CSSOM and accessibility diagrams, live state, hiding, Shadow DOM, machine inspection, and cross-platform contracts.
 - [Platform adaptation](docs/foundation/platform-adaptation.md): Shared intent and implementation responsibilities for web, iOS, and Android.
 - [Default theme](docs/foundation/default-theme.md): Initial theme scales, layers, interactions, and MUI references.
 - [Tokens](docs/foundation/tokens.md): Token layers, naming, themes, and the initial implementation.

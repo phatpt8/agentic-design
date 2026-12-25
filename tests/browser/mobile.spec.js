@@ -1,0 +1,131 @@
+import {test,expect} from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+async function noOverflow(page) {
+  // Animation callbacks do not run in JavaScript-disabled documents.
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+async function scan(page) {
+  const result=await new AxeBuilder({page}).analyze();
+  expect(result.violations.map(({id,nodes})=>({id,targets:nodes.map(n=>n.target)}))).toEqual([]);
+}
+
+test('touch category navigation and invalid drafts stay recoverable',async({page})=>{
+  await page.goto('/');
+  // Verify actual delivered input instead of engine-specific maxTouchPoints.
+  await page.evaluate(()=>{globalThis.touchInputs=0;document.addEventListener('touchstart',()=>{globalThis.touchInputs++;},{passive:true});});
+  for(const name of ['Color','Spacing','Typography','Effects','Layout','Layers','Motion']) {
+    await page.getByRole('radio',{name,exact:true}).tap();
+    await expect(page.getByRole('radio',{name,exact:true})).toBeChecked();
+    await noOverflow(page);
+  }
+  expect(await page.evaluate(()=>globalThis.touchInputs)).toBeGreaterThan(0);
+  await page.getByRole('radio',{name:'Spacing',exact:true}).tap();
+  await page.locator('#gap').selectOption('custom');
+  await page.locator('#gap-custom').fill('');
+  await expect(page.locator('#gap-custom')).toHaveAccessibleDescription(/between 8 and 32/);
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
+  await page.getByRole('radio',{name:'Motion',exact:true}).tap();
+  await page.getByRole('button',{name:'Fix content spacing'}).tap();
+  await expect(page.locator('#gap-custom')).toBeFocused();
+  await page.locator('#gap-custom').fill('18');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
+  await scan(page);
+});
+
+test('touch controls have adequate hit areas and reflow with expanded text',async({page})=>{
+  await page.goto('/');
+  for(const name of ['Color','Spacing','Layout','Layers','Effects']) {
+    await page.getByRole('radio',{name,exact:true}).tap();
+    for(const summary of await page.locator('#theme details:not([hidden]) > summary').all()) {
+      if(!await summary.locator('..').evaluate(el=>el.open)) await summary.tap();
+    }
+    const undersized=await page.locator('button,a,input,select,summary').evaluateAll(nodes=>nodes.flatMap(node=>{
+      if(node.matches(':disabled') || !node.getClientRects().length || getComputedStyle(node).visibility==='hidden') return [];
+      // A labelled radio's clickable label is part of its target area.
+      const target=node.matches('input[type="radio"]') ? node.closest('label') : node;
+      const box=target.getBoundingClientRect();
+      return box.width>=24 && box.height>=24 ? [] : [{tag:node.tagName,id:node.id,text:node.textContent.slice(0,40),width:box.width,height:box.height}];
+    }));
+    expect(undersized).toEqual([]);
+    await scan(page);
+  }
+  await noOverflow(page);
+  await page.emulateMedia({forcedColors:'active'});
+  await expect(page.locator('#agent-component')).toHaveCSS('appearance','auto');
+  expect((await page.locator('#agent-component').boundingBox()).height).toBeGreaterThanOrEqual(24);
+  await page.emulateMedia({forcedColors:'none'});
+  await page.setViewportSize({width:320,height:800});
+  await page.addStyleTag({content:'html{font-size:200%}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-block-end:2em!important}'});
+  await noOverflow(page);
+});
+
+test('touch theme errors expose a usable summary and recover after correction',async({page},testInfo)=>{
+  await page.goto('/');
+  await page.getByRole('radio',{name:'Spacing',exact:true}).tap();
+  await page.locator('#theme-spacing > summary').tap();
+  await page.locator('#spacing-1').selectOption('0');
+  await page.getByRole('button',{name:'Update theme',exact:true}).tap();
+  await expect(page).toHaveTitle(/Check theme/);
+  const summary=page.locator('[data-error-summary]');
+  await expect(summary).toBeFocused();
+  await summary.getByRole('link',{name:/Spacing 8 token/}).tap();
+  await expect(page.locator('#spacing-1')).toBeFocused();
+  await expect(page.locator('#spacing-1')).toHaveAccessibleDescription(/increase/);
+  await noOverflow(page);
+  await scan(page);
+  await testInfo.attach('theme-error-touch',{body:await page.screenshot(),contentType:'image/png'});
+  await page.locator('#spacing-1').selectOption('8');
+  await page.getByRole('button',{name:'Update theme',exact:true}).tap();
+  await expect(page.getByRole('status').filter({hasText:'Theme values updated'})).toBeVisible();
+});
+
+test('React and Vue composition remains operable by touch',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`);
+  await page.getByRole('textbox',{name:'Display name'}).tap();
+  await expect(page.getByRole('textbox',{name:'Display name'})).toHaveAccessibleDescription('Use the name your teammates recognize.');
+  await page.getByRole('textbox',{name:'Display name'}).fill('Mobile editor');
+  await page.getByRole('button',{name:'Save profile'}).tap();
+  await expect(page.getByRole('status')).toHaveText('Profile saved.');
+  await page.getByRole('button',{name:'Focus save'}).tap();
+  await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
+  await page.getByRole('button',{name:'Enable preview'}).tap();
+  await expect(page.getByRole('button',{name:'Enable preview'})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('button',{name:'Unavailable action'})).toBeDisabled();
+  await noOverflow(page);await scan(page);
+});
+
+test.describe('JavaScript-disabled touch forms',()=>{
+  test.use({javaScriptEnabled:false});
+  test('foundation errors retain editable input on touch profiles',async({page})=>{
+    await page.goto('/');
+    await page.locator('#configuration details').filter({has:page.locator('#gap')}).locator('summary').tap();
+    await page.locator('#gap').selectOption('custom');
+    await page.locator('#gap-custom').fill('99');
+    await page.getByRole('button',{name:'Update values',exact:true}).tap();
+    await expect(page).toHaveTitle(/Check foundation/);
+    await page.locator('[data-error-summary]').getByRole('link',{name:/Content spacing/}).tap();
+    await expect(page.locator('#gap-custom')).toBeFocused();
+    await expect(page.locator('#gap-custom')).toHaveValue('99');
+    await expect(page.locator('#gap-custom')).toHaveAccessibleDescription(/8.*32/);
+    await noOverflow(page);
+    await page.locator('#gap-custom').fill('18');
+    await page.getByRole('button',{name:'Update values',exact:true}).tap();
+    await expect(page.getByRole('status').filter({hasText:'Values updated'})).toBeVisible();
+    await expect(page.getByRole('link',{name:'Download tokens JSON',exact:true})).toBeVisible();
+  });
+  test('theme errors open their controls and link to correction without scripts',async({page})=>{
+    await page.goto('/');
+    await page.locator('#theme-spacing > summary').tap();
+    await page.locator('#spacing-1').selectOption('0');
+    await page.getByRole('button',{name:'Update theme',exact:true}).tap();
+    await expect(page).toHaveTitle(/Check theme/);
+    await page.locator('[data-error-summary]').getByRole('link',{name:/Spacing 8 token/}).tap();
+    await expect(page.locator('#spacing-1')).toBeFocused();
+    await expect(page.locator('#spacing-1')).toHaveAccessibleDescription(/increase/);
+    await noOverflow(page);
+    await page.locator('#spacing-1').selectOption('8');
+    await page.getByRole('button',{name:'Update theme',exact:true}).tap();
+    await expect(page.getByRole('status').filter({hasText:'Theme values updated'})).toBeVisible();
+  });
+});

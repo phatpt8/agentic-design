@@ -44,3 +44,10 @@ The repository is currently private; consume it through a local workspace or loc
 The distributed stylesheet uses the default breakpoint values. For customized breakpoints, call `createLayoutCss({ xs, sm, md, lg, xl })` during the consuming application's build and serve its returned CSS in place of `layout.css`. Pass the same breakpoint values to the provider's theme. CSS variables alone cannot change media-query thresholds. `maxWidth` uses those generated stylesheet breakpoints as well.
 
 For plain HTML, copy the [standalone example](../../../examples/layout.html) and generated `dist/layout.css`; use the documented `ad-*` classes and `data-ad-*` attributes. No runtime JavaScript is needed for the layout.
+
+
+## Native state and logical axes
+
+Ordinary `hidden` must keep a primitive and its descendants out of layout and normal interaction even when its layout utilities set `display`. The shared stylesheet scopes that protection to the four primitives and leaves `hidden="until-found"` to native browser behavior; it does not polyfill unsupported browsers. `inert`, native disabled controls/fieldsets, and ARIA retain their distinct meanings.
+
+Box applies `paddingInline` and `paddingBlock` along the CSS writing axes. Test writing mode and direction when composing non-horizontal content; source order stays the responsibility of the composition. See the [semantic audit](../../accessibility/studio-audit.md#semantic-html-audit) for evaluated cases and inspection-tool limitations.

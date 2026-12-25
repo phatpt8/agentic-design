@@ -11,7 +11,7 @@ Use this structure when a component is proposed. Do not mark a component as avai
 ## Contract
 
 - Anatomy, required and optional content, and labeling requirements.
-- Native element or platform control and rationale.
+- Native element or platform control and rationale. For web targets, describe live state properties, meaningful source order, naming/description relationships, and hidden/disabled behavior; follow [semantic HTML guidance](../foundation/semantic-html.md).
 - Props or attributes, types, defaults, events, refs, state ownership, and valid combinations.
 - Variants, interaction and validation states, transitions, and expected behavior for each supported input.
 - Required theme tokens and fallbacks; mode and platform differences.

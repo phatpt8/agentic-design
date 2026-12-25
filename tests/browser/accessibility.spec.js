@@ -7,18 +7,28 @@ async function scan(page) {
 }
 async function reflow(page) {
   await page.setViewportSize({width:320,height:800});
-  await page.evaluate(async()=>{await document.fonts.ready;});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  // Synchronous layout reads also work in script-disabled Firefox documents.
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+}
+// macOS WebKit follows Safari's default Option-Tab policy for all controls.
+const tabKey = (browserName, reverse=false) => `${process.platform==='darwin' && browserName==='webkit' ? 'Alt+' : ''}${reverse ? 'Shift+' : ''}Tab`;
+async function prepareClipboard(page,context,browserName) {
+  if(browserName==='chromium') {
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    return true;
+  }
+  await page.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new DOMException('Denied for fallback test','NotAllowedError');}}}));
+  return false;
 }
 async function selectCustom(page,key) {
   await page.locator(`#${key}`).selectOption('custom');
   return page.locator(`#${key}-custom`);
 }
 
-test('Studio skip link, category keys, descriptions and output are usable by keyboard',async({page})=>{
+test('Studio skip link, category keys, descriptions and output are usable by keyboard',async({page,browserName})=>{
   const errors=[]; page.on('pageerror',error=>errors.push(error.message));
   await page.goto('/');
-  await page.keyboard.press('Tab');
+  await page.keyboard.press(tabKey(browserName));
   await expect(page.getByRole('link',{name:'Skip to main content'})).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page.locator('#main')).toBeFocused();
@@ -69,7 +79,8 @@ test('switching back to a preset clears hidden custom errors; reset keeps focus'
   await expect(page.locator('#elevation-custom')).toHaveAttribute('aria-invalid','true');
   await page.locator('#elevation').selectOption('2');
   await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeEnabled();
-  await page.getByRole('button',{name:'Reset defaults'}).click();
+  await page.getByRole('button',{name:'Reset defaults'}).focus();
+  await page.keyboard.press('Enter');
   await expect(page.getByRole('button',{name:'Reset defaults'})).toBeFocused();
   await expect(page.locator('.status')).toContainText('Defaults restored');
 });
@@ -100,7 +111,6 @@ test('Studio reflows with text spacing, enlarged text, forced colors and reduced
 
 test('theme server errors identify fields, retain values, focus summary and recover',async({page})=>{
   await page.goto('/');
-  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
   await page.getByRole('radio',{name:'Spacing',exact:true}).check();
   await page.locator('#theme-spacing > summary').click();
   await page.locator('#spacing-1').selectOption('0');
@@ -155,17 +165,17 @@ test.describe('JavaScript-disabled Studio',()=>{
   });
 });
 
-test('React and Vue output preserve names, events, disabled behavior and forwarded focus refs',async({page})=>{
+test('React and Vue output preserve names, events, disabled behavior and forwarded focus refs',async({page,browserName})=>{
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`);
   await expect(page.getByRole('region',{name:'React foundation'})).toBeVisible();
   await expect(page.getByRole('region',{name:'Vue foundation'})).toBeVisible();
   await expect(page.getByRole('textbox',{name:'Display name'})).toHaveAccessibleDescription('Use the name your teammates recognize.');
   await page.getByRole('textbox',{name:'Display name'}).focus();
-  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Focus save'})).toBeFocused();
-  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
+  await page.keyboard.press(tabKey(browserName)); await expect(page.getByRole('button',{name:'Focus save'})).toBeFocused();
+  await page.keyboard.press(tabKey(browserName)); await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
   await page.keyboard.press('Enter'); await expect(page.getByRole('status')).toHaveText('Profile saved.');
-  await page.keyboard.press('Tab'); await expect(page.getByRole('button',{name:'Enable preview'})).toBeFocused();
+  await page.keyboard.press(tabKey(browserName)); await expect(page.getByRole('button',{name:'Enable preview'})).toBeFocused();
   await page.keyboard.press('Space'); await expect(page.getByRole('button',{name:'Enable preview'})).toHaveAttribute('aria-pressed','true');
   await page.getByRole('button',{name:'Focus save'}).click(); await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
   await expect(page.getByRole('button',{name:'Unavailable action'})).toBeDisabled();
@@ -175,8 +185,8 @@ test('React and Vue output preserve names, events, disabled behavior and forward
   await page.addStyleTag({content:'html{font-size:200%}*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}'});
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await page.emulateMedia({forcedColors:'active'});
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press(tabKey(browserName));
+  await page.keyboard.press(tabKey(browserName,true));
   await expect(page.getByRole('button',{name:'Save profile'})).toBeFocused();
   expect(await page.getByRole('button',{name:'Save profile'}).evaluate(el=>getComputedStyle(el).outlineStyle)).not.toBe('none');
   expect(errors).toEqual([]);
@@ -208,16 +218,22 @@ test('expanded controls retain names, sufficient boundaries and narrow-screen re
 });
 
 
-test('color picker, hex editing and copy stay synchronized',async({page,context})=>{
-  await context.grantPermissions(['clipboard-read','clipboard-write']);
+test('color picker, hex editing and copy stay synchronized',async({page,context,browserName})=>{
+  const realClipboard=await prepareClipboard(page,context,browserName);
   await page.goto('/#color');
   const hex=page.locator('#accent-custom');
   await hex.fill('#d72d52');
   await expect(page.locator('#accent-picker')).toHaveValue('#d72d52');
   await expect(page.locator('#token-output')).toContainText('--ad-color-primary: #d72d52');
   await page.getByRole('button',{name:'Copy Primary color hex value'}).click();
-  await expect(page.locator('#accent-copy-status')).toHaveText('Hex value copied.');
-  expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('#d72d52');
+  if(realClipboard) {
+    await expect(page.locator('#accent-copy-status')).toHaveText('Hex value copied.');
+    expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('#d72d52');
+  } else {
+    await expect(page.locator('#accent-copy-status')).toContainText('Copy unavailable');
+    await expect(hex).toBeFocused();
+    expect(await hex.evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd))).toBe('#d72d52');
+  }
   await hex.fill('#bad');
   await expect(hex).toHaveAttribute('aria-invalid','true');
   await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
@@ -227,9 +243,9 @@ test('color picker, hex editing and copy stay synchronized',async({page,context}
   await scan(page);
 });
 
-test('color picker submits without JavaScript and provides selectable hex',async({browser})=>{
-  const context=await browser.newContext({javaScriptEnabled:false});
-  const page=await context.newPage();
+test.describe('JavaScript-disabled color editing',()=>{
+  test.use({javaScriptEnabled:false});
+  test('color picker submits without JavaScript and provides selectable hex',async({page})=>{
   await page.goto('/');
   await page.getByText('Color',{exact:true}).last().click();
   await page.locator('#accent').fill('#d72d52');
@@ -238,7 +254,7 @@ test('color picker submits without JavaScript and provides selectable hex',async
   await page.getByText('Color',{exact:true}).last().click();
   await expect(page.locator('#accent-hex')).toHaveValue('#d72d52');
   await expect(page.locator('#accent-hex')).toHaveAttribute('readonly','');
-  await context.close();
+  });
 });
 
 
@@ -292,4 +308,62 @@ test('foundation categories keep theme controls in the main panel and output in 
   await page.locator('#accent-custom').fill('#d72d52');
   expect(await page.locator('.swatch-primary').evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(215, 45, 82)');
   await scan(page);
+});
+
+test('preview provides copyable CSS and a component-specific agent message',async({page,context,browserName})=>{
+  const realClipboard=await prepareClipboard(page,context,browserName);
+  await page.goto('/');
+  await expect(page.locator('#preview-html button')).toBeDisabled();
+  await expect(page.locator('#preview-js button')).toBeDisabled();
+  await page.getByText('Show foundation CSS',{exact:true}).click();
+  await page.getByRole('button',{name:'Copy foundation CSS'}).click();
+  if(realClipboard) expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('--ad-color-primary: #596e53');
+  else {
+    await expect(page.getByRole('status').filter({hasText:'Copy unavailable'})).toBeVisible();
+    expect(await page.evaluate(()=>getSelection().toString())).toContain('--ad-color-primary: #596e53');
+  }
+  await page.getByLabel('Component',{exact:true}).selectOption('grid');
+  await expect(page.locator('#agent-message')).toContainText('docs/components/layout/grid.md');
+  await page.getByRole('button',{name:'Copy agent message'}).click();
+  if(realClipboard) expect(await page.evaluate(()=>navigator.clipboard.readText())).toContain('Implement the Grid component');
+  else expect(await page.evaluate(()=>getSelection().toString())).toContain('Implement the Grid component');
+  await scan(page);
+});
+
+for(const failure of ['denied','unavailable']) {
+  test(`copy fallback remains usable when clipboard is ${failure}`,async({page})=>{
+    await page.addInitScript(mode=>Object.defineProperty(navigator,'clipboard',{configurable:true,value:mode==='unavailable' ? undefined : {writeText:async()=>{throw new DOMException('Denied','NotAllowedError');}}}),failure);
+    await page.goto('/');
+    const hex=page.locator('#accent-custom');
+    await page.getByRole('button',{name:'Copy Primary color hex value'}).click();
+    await expect(page.locator('#accent-copy-status')).toContainText('Copy unavailable');
+    await expect(hex).toBeFocused();
+    expect(await hex.evaluate(el=>el.value.slice(el.selectionStart,el.selectionEnd))).toBe('#596e53');
+    await page.getByText('Show foundation CSS',{exact:true}).click();
+    await page.getByRole('button',{name:'Copy foundation CSS'}).click();
+    await expect(page.getByRole('status').filter({hasText:'Copy unavailable'})).toHaveCount(2);
+    expect(await page.evaluate(()=>getSelection().toString())).toContain('--ad-color-primary: #596e53');
+  });
+}
+
+test('CSS preview can be scrolled with the keyboard while retaining focus',async({page,browserName})=>{
+  await page.goto('/');
+  await page.getByText('Show foundation CSS',{exact:true}).click();
+  const output=page.locator('pre[aria-label="Generated CSS custom properties"]');
+  expect(await output.evaluate(el=>el.scrollHeight>el.clientHeight)).toBe(true);
+  await output.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect.poll(()=>output.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+  await expect(output).toBeFocused();
+  await page.keyboard.press('ArrowUp');
+  await expect.poll(()=>output.evaluate(el=>el.scrollTop)).toBe(0);
+  await page.keyboard.press('PageDown');
+  await expect.poll(()=>output.evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
+  await page.setViewportSize({width:320,height:800});
+  expect(await output.evaluate(el=>el.scrollWidth>el.clientWidth)).toBe(true);
+  await output.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect.poll(()=>output.evaluate(el=>el.scrollLeft)).toBeGreaterThan(0);
+  await page.keyboard.press(tabKey(browserName));
+  await expect(page.getByRole('button',{name:'Copy foundation CSS'})).toBeFocused();
 });

@@ -10,6 +10,7 @@ This folder sketches the shared visual foundation for an agent-ready design syst
 
 - [Principles and platform model](principles-and-platforms.md)
 - [Platform adaptation](platform-adaptation.md)
+- [Semantic HTML and browser trees](semantic-html.md) — web output, machine inspection, and cross-platform semantics.
 - [Default theme](default-theme.md)
 - [Token architecture](tokens.md)
 - [Color](color.md)

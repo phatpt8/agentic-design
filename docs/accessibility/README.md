@@ -6,6 +6,7 @@
 This standard establishes the accessibility requirements for Agentic Design. Accessibility is a design and engineering requirement throughout the component lifecycle. The system should support people using keyboards, touch, screen readers, magnification, voice control, and other assistive technologies, as well as people with cognitive, visual, auditory, and motor disabilities.
 
 - [Requirements](requirements.md) — high-level requirements for foundations, components, and authoring tools.
+- [Semantic HTML and browser trees](../foundation/semantic-html.md) — DOM/CSSOM, machine reading, hiding, source order, and platform mappings.
 - [Practical patterns](practical-patterns.md) — forms, focus, themes, zoom, dynamic content, and real-time tables.
 - [Maintenance playbook](maintenance.md) — change checklist, proposed testing layers, support matrix, regression triggers, and evidence templates.
 - [Conformance and evaluation](conformance.md) — target, responsibilities, evidence, and release decisions.

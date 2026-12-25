@@ -36,11 +36,13 @@ export function createLayoutCss(breakpoints: Breakpoints = defaultBreakpoints): 
   const numbers = breakpointNames.map(k => breakpoints[k]);
   if (numbers.some((n,i) => !Number.isInteger(n) || n < 0 || n > 10000 || (i > 0 && n <= numbers[i-1]!))) throw new RangeError('Breakpoints must be nonnegative and strictly increase to at most 10000px.');
   const base = `/* Agentic Design layout primitives */
-.ad-box { --ad-layout-padding: 0px; --ad-layout-padding-inline: var(--ad-layout-padding); --ad-layout-padding-block: var(--ad-layout-padding); --ad-layout-margin: 0px; box-sizing: border-box; display: block; padding: var(--ad-layout-padding-block) var(--ad-layout-padding-inline); margin: var(--ad-layout-margin); }
+.ad-box { --ad-layout-padding: 0px; --ad-layout-padding-inline: var(--ad-layout-padding); --ad-layout-padding-block: var(--ad-layout-padding); --ad-layout-margin: 0px; box-sizing: border-box; display: block; padding-block: var(--ad-layout-padding-block); padding-inline: var(--ad-layout-padding-inline); margin: var(--ad-layout-margin); }
 .ad-box[data-ad-background="surface"] { background: var(--ad-color-surface, #ffffff); }
 .ad-container { box-sizing: border-box; width: 100%; margin-inline: auto; padding-inline: var(--ad-container-gutter, var(--ad-space-16, 16px)); }
 .ad-grid { --ad-grid-columns: 1; --ad-layout-gap: var(--ad-space-16, 16px); display: grid; grid-template-columns: repeat(var(--ad-grid-columns, 1), minmax(0, 1fr)); gap: var(--ad-layout-gap, var(--ad-space-16, 16px)); align-items: stretch; }
 .ad-stack { --ad-layout-gap: var(--ad-space-16, 16px); display: flex; flex-direction: column; gap: var(--ad-layout-gap, var(--ad-space-16, 16px)); align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; }
+/* Preserve ordinary HTML hiding despite layout display rules. Keep until-found native. */
+:is(.ad-box, .ad-container, .ad-grid, .ad-stack)[hidden]:not([hidden="until-found" i]) { display: none !important; }
 `;
   const maxWidths = (['sm','md','lg','xl'] as const).map(k=>`.ad-container[data-ad-max-width="${k}"] { max-width: ${breakpoints[k]}px; }`).join('\n');
   const responsive = breakpointNames.map((bp, i) => {

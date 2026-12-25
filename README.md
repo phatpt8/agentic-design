@@ -32,6 +32,10 @@ The [platform concept and roadmap](docs/superpowers/specs/2026-12-23-design-syst
 
 The [component standards](docs/components/README.md) describe accessible, theme-aware atoms and target implementations. Box, Container, Grid, and Stack are available as initial web primitives; see the [layout guide](docs/components/layout/README.md).
 
+## Semantic web output
+
+The [semantic HTML and browser-tree guide](docs/foundation/semantic-html.md) explains how DOM, CSSOM, rendering, and accessibility representations differ. Use its examples and review checklist to preserve meaning for people, agents, and other machine consumers across browsers and target platforms.
+
 ## Design patterns
 
 The [design patterns guide](docs/design-patterns/README.md) describes how reusable solutions shape enterprise interfaces. Its catalog will be populated as patterns are developed.
@@ -66,8 +70,8 @@ The package exposes `agentic-design/react` and `agentic-design/vue`. Each export
 
 ## Accessibility regression checks
 
-Run `npm test` for build/type checks and Node regressions, then `npm run test:a11y` for isolated browser checks of Studio and representative component compositions. Install the browser once with `npx playwright install chromium` (CI may need `npx playwright install --with-deps chromium`). To use installed Chrome instead, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y`.
+Run `npm test` for build/type checks and Node regressions, then `npm run test:a11y` for isolated browser checks of Studio and representative component compositions. Install the browser engines with `npx playwright install chromium firefox webkit` (CI may need `npx playwright install --with-deps chromium firefox webkit`). To use installed Chrome for the desktop Chromium project, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y -- --project=desktop-chromium`. The full suite includes Chromium, Firefox, WebKit, and portrait/landscape touch profiles. See the audit report for the optional macOS Firefox application-data isolation setting.
 
-The browser suite starts its own local servers on ports 4381 and 4382; keep those ports free. Concurrent runs can override `A11Y_STUDIO_PORT`, `A11Y_FIXTURE_PORT`, `A11Y_OUTPUT_DIR`, and `A11Y_REPORT_DIR`. Run `npm run sync:studio` after changing token defaults or server renderers to refresh embedded fallback exports. It covers keyboard focus, invalid edits and export recovery, JavaScript-disabled forms, error associations, default control boundaries, narrow layouts and visual preferences, plus axe scans of selected rendered states. React/Vue fixtures check semantic output, events, disabled behavior and forwarded focus refs. Browser reports and failure traces are local ignored outputs in `playwright-report/` and `test-results/`.
+The browser suite starts its own local servers on ports 4381 and 4382; keep those ports free. Concurrent runs can override `A11Y_STUDIO_PORT`, `A11Y_FIXTURE_PORT`, `A11Y_OUTPUT_DIR`, and `A11Y_REPORT_DIR`. Run `npm run sync:studio` after changing token defaults or server renderers to refresh embedded fallback exports. It covers keyboard focus, invalid edits and export recovery, JavaScript-disabled forms, error associations, default control boundaries, narrow layouts and visual preferences, plus axe scans of selected rendered states. Semantic checks add DOM/ARIA relationship invariants, named landmarks and scroll regions, native form properties, hidden/inert behavior, and logical layout axes. Node checks also validate authored/server-rendered HTML structure. React/Vue fixtures check semantic output, events, disabled behavior and forwarded focus refs. Browser reports and failure traces are local ignored outputs in `playwright-report/` and `test-results/`.
 
 See the [Studio and component audit](docs/accessibility/studio-audit.md) for scope, fixes, evidence, and remaining manual evaluation. These checks do not establish full WCAG conformance or screen-reader compatibility. The default muted text color changed from `#758078` to `#68746b`; existing saved/custom values remain explicit author choices and are not silently migrated. Studio reports the text/surface and muted/surface ratios for review.

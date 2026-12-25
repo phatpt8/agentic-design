@@ -26,6 +26,8 @@ Record content and behavior in terms users understand. Define accessible semanti
 
 Use the [accessibility patterns](../accessibility/practical-patterns.md) for concrete behavior and the [maintenance playbook](../accessibility/maintenance.md) for target-specific evidence and retest triggers. Include loading, empty, stale, failed, and recovery states when applicable.
 
+For web implementations, document the native element, accessible-name source, current state properties, relationships, reading/focus order, and effects of hiding or disabling content. Validate the rendered result rather than inferring semantics from CSS classes or framework names. See [semantic HTML and browser trees](semantic-html.md). Native implementations express the same intent through their platform APIs.
+
 ## Contract lifecycle
 
 1. Describe the user's goal and operating context. Identify existing patterns and contracts that may apply.

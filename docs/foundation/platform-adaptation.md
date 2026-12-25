@@ -24,6 +24,8 @@ Use flexbox as the default system for one-dimensional layout, alignment, wrappin
 
 Default web profiles combine semantic HTML, CSS, vanilla JavaScript or TypeScript behavior, and optional React or Vue components. Tailwind is a common styling option alongside plain CSS. Language, framework, and styling are selected independently to fit the user's project. Additional technologies use their own adapters while sharing intent and tokens; see [target profiles](../target-profiles.md). Each generator should produce idiomatic, accessible output for the selected profile. The current React and Vue providers apply CSS variables; they do not generate components or map a third-party library's theme automatically.
 
+For web output, follow [semantic HTML and browser-tree guidance](semantic-html.md). The live DOM, CSSOM/resolved styles, rendering, and accessibility representation answer different questions; native targets use their own object models. Preserve shared purpose, names, relationships, state, reading order, and actions rather than requiring identical markup or platform accessibility objects.
+
 ## iOS and Android
 
 Use platform-native accessibility semantics, controls and preference APIs where appropriate. Support text resizing, screen readers, touch targets, adaptive windows and system settings. An adapter must identify unsupported interactions or visual effects and provide an explicit, reviewed alternative. The framework, supported OS versions and exact native token mappings remain open decisions.
