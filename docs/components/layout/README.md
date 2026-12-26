@@ -52,4 +52,4 @@ For plain HTML, copy the [standalone example](../../../examples/layout.html) and
 
 Ordinary `hidden` must keep a primitive and its descendants out of layout and normal interaction even when its layout utilities set `display`. The shared stylesheet scopes that protection to the four primitives and leaves `hidden="until-found"` to native browser behavior; it does not polyfill unsupported browsers. `inert`, native disabled controls/fieldsets, and ARIA retain their distinct meanings.
 
-Box applies `paddingInline` and `paddingBlock` along the CSS writing axes. Test writing mode and direction when composing non-horizontal content; source order stays the responsibility of the composition. See the [semantic audit](../../accessibility/studio-audit.md#semantic-html-audit) for evaluated cases and inspection-tool limitations.
+Box applies `paddingInline` and `paddingBlock` along the CSS writing axes. Test writing mode and direction when composing non-horizontal content; source order stays the responsibility of the composition.

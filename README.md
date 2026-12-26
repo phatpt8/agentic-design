@@ -177,7 +177,7 @@ flowchart LR
     A --> O["Artifacts, checks and integration"]
 ```
 
-This diagram describes the proposed platform. Today's runtime consists of Studio, token exports, providers, and initial layout implementations. The [architecture](docs/architecture.md) separates implemented and proposed capabilities; the [prioritized roadmap](docs/roadmap.md) defines the first complete workflow and its acceptance gates. The broader [platform concept](docs/superpowers/specs/2026-12-23-design-system-platform-design.md) explains the model and generation lifecycle.
+This diagram describes the proposed platform. Today's runtime consists of Studio, token exports, providers, and initial layout implementations. The [architecture](docs/architecture.md) separates implemented and proposed capabilities; the [prioritized roadmap](docs/roadmap.md) defines the first complete workflow and its acceptance gates.
 
 ## Accessibility regression checks
 
@@ -202,7 +202,7 @@ The browser suite covers selected Studio and component states in Chromium, Firef
 <details>
 <summary>Browser setup and contributor details</summary>
 
-CI hosts may need `npx playwright install --with-deps chromium firefox webkit`. To use installed Chrome for desktop Chromium, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y -- --project=desktop-chromium`. The [audit report](docs/accessibility/studio-audit.md) records the optional macOS Firefox application-data isolation setting, evidence, and remaining manual evaluation.
+CI hosts may need `npx playwright install --with-deps chromium firefox webkit`. To use installed Chrome for desktop Chromium, run `PLAYWRIGHT_CHANNEL=chrome npm run test:a11y -- --project=desktop-chromium`. On macOS, if Firefox cannot locate its profile folder, set `A11Y_FIREFOX_APP_DATA` to a new temporary directory before running the browser suite. See [conformance and evaluation](docs/accessibility/conformance.md) for remaining manual evaluation.
 
 The suite starts local servers on ports **4381** and **4382**. Concurrent runs can override `A11Y_STUDIO_PORT`, `A11Y_FIXTURE_PORT`, `A11Y_OUTPUT_DIR`, and `A11Y_REPORT_DIR`. Reports and failure traces are ignored local outputs in `playwright-report/` and `test-results/`.
 

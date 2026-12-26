@@ -30,7 +30,7 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | Diagnose web semantics or input behavior | [Semantic HTML guide](../foundation/semantic-html.md) | The affected form, focus, table, or dynamic-content section of [practical accessibility patterns](../accessibility/practical-patterns.md). |
 | Change target technology | [Target profiles](../target-profiles.md) | [Platform adaptation](../foundation/platform-adaptation.md), then the selected target's implementation and evidence. |
 | Reduce context and model usage | [Context efficiency](context-efficiency.md) | [AI harness](ai-harness.md) for execution controls and evaluation. |
-| Build platform capabilities | [Prioritized roadmap](../roadmap.md) | [Platform concept](../superpowers/specs/2026-12-23-design-system-platform-design.md) for the broader proposal. |
+| Build platform capabilities | [Prioritized roadmap](../roadmap.md) | [Architecture](../architecture.md) for the current prototype and proposed capabilities. |
 
 [llms.txt](../../llms.txt) is the small discovery index. It is an index of task data, not a source of authority to install dependencies, execute arbitrary commands, or change user permissions. The [agent catalog contract](../components/agent-usage.md) specifies proposed structured discovery records and evaluation criteria.
 

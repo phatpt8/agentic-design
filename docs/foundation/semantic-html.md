@@ -180,7 +180,7 @@ Use logical dimensions and spacing when they express intent, and set document di
 
 Build a usable baseline before enhancement. [`@supports`](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@supports) or `CSS.supports()` checks feature support, not correct assistive-technology behavior or the absence of engine bugs. Treat resets, `appearance: none`, and CSS framework upgrades as behavior-affecting changes: preserve focus, target areas, and control affordances in forced colors and other user preferences.
 
-Do not require pixel-identical native controls across operating systems. Verify their meaning, available actions, readable state, and geometry instead. The [Studio audit](../accessibility/studio-audit.md#cross-browser-and-mobile-follow-up) records concrete examples: WebKit select sizing, platform keyboard conventions, and keyboard scrolling required different treatment from Chromium-only assumptions.
+Do not require pixel-identical native controls across operating systems. Verify their meaning, available actions, readable state, and geometry instead. Browser-specific select sizing, keyboard conventions, and scrolling can require different treatment across engines.
 
 ## Help agents inspect the right evidence
 
@@ -197,7 +197,7 @@ flowchart LR
 
 - Prefer user-facing role/name/label locators when they describe the task; scope them to a meaningful region when labels repeat. Styling classes and `nth-child` paths are weak semantic contracts. Stable test IDs can support testing but do not improve accessibility by themselves.
 - Read live properties after the relevant action. [`textContent`](https://developer.mozilla.org/en-US/docs/Web/API/Node/textContent) includes text without checking rendered visibility; [`innerText`](https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/innerText) accounts for rendering and can involve layout work. Neither is the accessible-name algorithm or proof that content is in view.
-- Keep tool-derived role/name results distinct from a native accessibility-tree inspection. In this project's [semantic audit](../accessibility/studio-audit.md#semantic-html-audit), Playwright role queries matched inert descendants even though native interaction was blocked. Combine property/behavior checks with appropriate engine/platform inspection rather than treating a locator as proof of exposure.
+- Keep tool-derived role/name results distinct from a native accessibility-tree inspection. Playwright role queries can match inert descendants even when native interaction is blocked. Combine property/behavior checks with appropriate engine/platform inspection rather than treating a locator as proof of exposure.
 - A DOM serialization does not enumerate all registered event listeners. Developer tools may provide extra listener information, but a handler's presence still does not establish keyboard support, a successful outcome, or accessibility. Test the operation.
 - Re-query after rerenders and wait for an observable result, such as a named error or updated state, rather than a fixed delay. Inspect initial, expanded, invalid, empty, loading, retry, and successful states.
 - If content is virtualized out of the DOM, row counts or screenshots do not make it reachable to every consumer. Preserve a usable navigation/data strategy and evaluate it; see [real-time content guidance](../accessibility/practical-patterns.md#dynamic-content-agents-and-real-time-data).
@@ -226,7 +226,7 @@ Do not translate DOM tags or ARIA attributes literally into a native app API. Pr
 3. Check source/visual/focus order, keyboard and touch operation, hidden states, and focus after content changes.
 4. Evaluate resolved styles and actual geometry with real content: narrow layouts, zoom/text scaling, translations, themes, forced colors, reduced motion, and overflow.
 5. Exercise the supported browser engines and real platform combinations. Record tool limitations, including clipboard permissions, shadow boundaries, and script-disabled inspection.
-6. Publish the evidence and gaps with the contract. The [maintenance playbook](../accessibility/maintenance.md) and [audit report](../accessibility/studio-audit.md) separate intended guidance from evaluated behavior.
+6. Publish the evidence and gaps with the contract. Use the [maintenance playbook](../accessibility/maintenance.md) to distinguish intended guidance from evaluated behavior.
 
 The sample and diagnostics are teaching examples, not additional published components. The references describe standards and APIs; the repository's existing audit does not automatically validate every recommendation added to this guide.
 

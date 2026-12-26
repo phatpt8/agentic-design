@@ -1,6 +1,6 @@
 # From design intent to a verified interface
 
-**Status:** Proposed delivery priorities, informed by the current repository and interoperability research. This document adds acceptance criteria to the [platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md); it does not mark its proposed capabilities as shipped.
+**Status:** Proposed delivery priorities, informed by the current repository and interoperability research. Proposed capabilities are not marked as shipped.
 
 **Audience:** Product owners, design-system maintainers, adapter authors, and agent/harness builders.
 
@@ -25,7 +25,7 @@ The main gap is execution of the documented direction, rather than a lack of fou
 | Quality | Node/type/source checks and isolated browser regressions. | Packed-consumer and framework-version evidence, CI gates, agent success measures, complete-pattern evaluation. |
 | Product readiness | Accessibility, localization, theming, and pattern guidance. | Tested supported scope, release ownership, licensing, deprecation/migration policy, user feedback. |
 
-Existing tests assess authored source and representative fixtures. They do not measure whether an agent can discover and use the system successfully. Existing audit source manifests identify files; they are not generation provenance. Automated accessibility evidence remains distinct from manual evaluation and complete-product conformance.
+Existing tests assess authored source and representative fixtures. They do not measure whether an agent can discover and use the system successfully. Automated accessibility evidence remains distinct from manual evaluation and complete-product conformance.
 
 ## Priorities and dependencies
 

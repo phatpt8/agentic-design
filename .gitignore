@@ -29,3 +29,6 @@ pnpm-debug.log*
 # Browser test output
 playwright-report/
 test-results/
+
+# Local implementation plans
+docs/superpowers/

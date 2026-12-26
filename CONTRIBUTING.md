@@ -16,6 +16,6 @@ npm test
 npm run typecheck
 ```
 
-Run `npm run test:a11y` for changes affecting browser behavior or accessibility after installing the Playwright browsers with `npx playwright install chromium firefox webkit`. The [accessibility audit](docs/accessibility/studio-audit.md) documents browser configuration and limitations. Use separate ports with `A11Y_STUDIO_PORT` and `A11Y_FIXTURE_PORT` if needed. Documentation-only changes should at least be checked for accurate status and working relative links.
+Run `npm run test:a11y` for changes affecting browser behavior or accessibility after installing the Playwright browsers with `npx playwright install chromium firefox webkit`. See [conformance and evaluation](docs/accessibility/conformance.md) for the scope and limitations of accessibility checks. Use separate ports with `A11Y_STUDIO_PORT` and `A11Y_FIXTURE_PORT` if needed. Documentation-only changes should at least be checked for accurate status and working relative links.
 
 Describe what changed, the tests actually run, and any unverified platforms, assistive technologies, or compatibility risks. Tests and automated accessibility scans are evidence, not proof of complete conformance. Do not include secrets or personal data in fixtures or reports.

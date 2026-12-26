@@ -28,7 +28,7 @@ A release candidate should have no known unresolved applicable Level A or AA fai
 
 ## Current evidence
 
-No formal WCAG conformance evaluation has been completed for this project. Targeted browser accessibility scanning and interaction regressions now exist; screen-reader evaluation and a complete criterion-by-criterion assessment remain outstanding. See the [Studio and component audit](studio-audit.md) for the evaluated scope and limitations. The standard describes the intended target and process; it does not certify the existing prototype or its exported tokens.
+No formal WCAG conformance evaluation has been completed for this project. Targeted browser accessibility scanning and interaction regressions now exist; screen-reader evaluation and a complete criterion-by-criterion assessment remain outstanding. The standard describes the intended target and process; it does not certify the existing prototype or its exported tokens.
 
 ## Existing automation and remaining evidence
 

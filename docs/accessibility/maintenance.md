@@ -1,6 +1,6 @@
 # Accessibility maintenance playbook
 
-**Status:** Operating guidance with partial automation implemented. The repository's current automation is documented in [conformance and evaluation](conformance.md#existing-automation-and-remaining-evidence); the workflow below is not evidence that every gate is implemented or passed. The [Studio and component audit](studio-audit.md) records the current targeted checks and fixes.
+**Status:** Operating guidance with partial automation implemented. The repository's current automation is documented in [conformance and evaluation](conformance.md#existing-automation-and-remaining-evidence); the workflow below is not evidence that every gate is implemented or passed.
 
 Accessibility needs repeatable evidence for the actual product, not a one-time component audit. Keep the WCAG 2.2 AA target, native-platform guidance, and any separately established legal obligations distinct. A checklist helps maintain coverage but does not replace assessment of all applicable requirements.
 

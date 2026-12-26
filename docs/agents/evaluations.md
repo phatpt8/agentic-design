@@ -10,7 +10,7 @@ Use this guide to determine whether an agent can discover, compose, verify, and 
 
 | Layer | Question | Current or proposed evidence |
 | --- | --- | --- |
-| Library regressions | Do implemented components and Studio retain their tested behavior? | Existing `npm test`, `npm run typecheck`, and `npm run test:a11y`; see the [audit scope](../accessibility/studio-audit.md). |
+| Library regressions | Do implemented components and Studio retain their tested behavior? | Existing `npm test`, `npm run typecheck`, and `npm run test:a11y`; see [conformance and evaluation](../accessibility/conformance.md). |
 | Agent task evaluation | Can an agent find and use the correct contract with the stated tools and context? | Proposed tasks, generated artifacts, verification results, corrections, and usage records. |
 | Harness behavior | Are revision conflicts, cancellation, budgets, untrusted content, and tool outcomes handled correctly? | Proposed deterministic policy tests and adversarial task cases. |
 | Consumer experience | Does the completed interface serve its users across the agreed environments? | Target-specific interaction checks, manual accessibility evaluation, content review, and user research as applicable. |

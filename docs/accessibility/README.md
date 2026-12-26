@@ -10,7 +10,6 @@ This standard establishes the accessibility requirements for Agentic Design. Acc
 - [Practical patterns](practical-patterns.md) — forms, focus, themes, zoom, dynamic content, and real-time tables.
 - [Maintenance playbook](maintenance.md) — change checklist, proposed testing layers, support matrix, regression triggers, and evidence templates.
 - [Conformance and evaluation](conformance.md) — target, responsibilities, evidence, and release decisions.
-- [Studio and component audit](studio-audit.md) — implemented fixes, regression commands, evaluated scope, and remaining checks.
 - [W3C references](references.md) — normative standards and supporting guidance.
 
 ## Target
@@ -27,4 +26,4 @@ Follow WCAG's four principles: content and controls must be perceivable, operabl
 
 Start with the user's task and a technology-independent accessibility contract. Map it to the selected platform's semantics, evaluate the actual rendered experience, and retain evidence for that target and scope. Changing the language, framework, styling, content, or theme requires retesting affected behavior. Default HTML/CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind outputs follow the same observable web requirements; other targets need appropriate mappings and evidence.
 
-Use the practical patterns during implementation and the maintenance playbook during review and release. Neither document is an exhaustive WCAG assessment. Targeted checks and fixes are recorded in the Studio and component audit. Formal conformance evaluation and manual assistive-technology testing remain outstanding; the practical guidance alone is not evidence that a requirement has been met.
+Use the practical patterns during implementation and the maintenance playbook during review and release. Neither document is an exhaustive WCAG assessment. Formal conformance evaluation and manual assistive-technology testing remain outstanding; the practical guidance alone is not evidence that a requirement has been met.

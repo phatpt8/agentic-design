@@ -25,7 +25,6 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Platform Concept
 
-- [Platform concept and roadmap](docs/superpowers/specs/2026-12-23-design-system-platform-design.md): Proposed shared model, Studio workflow, generators, and staged roadmap.
 
 ## Foundations
 
@@ -58,7 +57,6 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Practical accessibility patterns](docs/accessibility/practical-patterns.md): Semantic controls, forms, focus lifecycle, themes, zoom, live updates, tables, and WCAG 2.2 pitfalls.
 - [Accessibility maintenance](docs/accessibility/maintenance.md): Change checklist, proposed testing layers, candidate support matrix, retest triggers, and evidence records.
 - [Conformance and evaluation](docs/accessibility/conformance.md): Responsibilities, evaluation, and current evidence.
-- [Studio and component audit](docs/accessibility/studio-audit.md): Implemented accessibility fixes, regression commands, measured scope, and pending manual evaluation.
 - [W3C references](docs/accessibility/references.md): Standards and supporting guidance.
 
 ## Design Patterns

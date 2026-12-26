@@ -5,10 +5,10 @@
 ## Task and conditions
 
 - Task: generate a copy-and-paste-ready standalone React TypeScript Box and CSS from the component and foundation contracts, then report ambiguities.
-- Source: repository commit `c4b3d51edde2010a18bef42fafb8e49d09facc09`; the only unrelated working-tree change at dispatch was `docs/accessibility/studio-audit.md`. The agent was instructed to read only `docs/foundation/`, `docs/accessibility/`, and `docs/components/`, and not implementation, examples, or tests. Compliance is based on the delegated task and agent report; this is not a sandbox-enforced isolation boundary.
+- Source: repository commit `c4b3d51edde2010a18bef42fafb8e49d09facc09`; an unrelated audit document had uncommitted changes at dispatch. The agent was instructed to read only `docs/foundation/`, `docs/accessibility/`, and `docs/components/`, and not implementation, examples, or tests. Compliance is based on the delegated task and agent report; this is not a sandbox-enforced isolation boundary.
 - Target: browser, React, strict TypeScript, standalone local source and CSS. Dependencies available to the evaluator: React 19.3.1, TypeScript 7.1.2, and the repository's installed Chrome and build tools.
 - Attempts: 1 completed. No agent repair attempt was requested. Model provider/settings, token usage, tool-call counts, latency, and cost are unavailable in this record.
-- Artifacts: [Box.tsx](Box.tsx) (SHA-256 `8882489acf65815255b02d5c020cb98123bf59b3b047fbca6cd7ed8acc85e947`) and [box.css](box.css) (SHA-256 `9c229bb033a9119f337c84dd52cfab1c0db2728288df5c08e4a69e76e91dd257`). These are an uncorrected experiment, not supported library releases.
+- Artifacts: [Box.tsx](Box.tsx) and [box.css](box.css). These are an uncorrected experiment, not supported library releases.
 
 ## Acceptance observations
 

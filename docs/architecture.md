@@ -1,6 +1,6 @@
 # Architecture and implementation status
 
-This guide separates the working prototype from the proposed platform. Use the linked implementation and component specifications to decide what can be used today; use the [platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md) to discuss future capabilities.
+This guide separates the working prototype from the proposed platform. Use the linked implementation and component specifications to decide what can be used today; use the [roadmap](roadmap.md) to discuss future capabilities.
 
 The [prioritized roadmap](roadmap.md) records the current gap assessment and delivery gates. Agents should start with the [task-oriented guide](agents/README.md); integration owners can use the [proposed harness boundary](agents/ai-harness.md).
 
@@ -21,7 +21,7 @@ Default targets cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and 
 | Box, Container, Grid, Stack | `src/layout/index.ts`, `src/layout/css.ts` | Initial React and standalone HTML/CSS implementations; no Vue or native layout implementation. |
 | TextField, Checkbox, Radio, Select | `src/inputs/index.ts`, `examples/inputs.html` | Initial unstyled React native-control wrappers and standalone HTML example; consumers supply labels, group semantics, form handling, and styling. |
 | Component specifications | [Layout catalog](components/layout/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
-| Conversation, shared project model, generators | [Platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md) | Proposed; no collaborative project persistence or native generators are implemented. |
+| Conversation, shared project model, generators | [Roadmap](roadmap.md) | Proposed; no collaborative project persistence or native generators are implemented. |
 | Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | Documented operating guidance and proposed contracts; no harness, registry service, model router, or automated agent benchmark runner is shipped. |
 | Accessibility | [Evaluation process](accessibility/conformance.md) | WCAG 2.2 AA is a target; formal conformance has not been established. |
 
@@ -75,9 +75,9 @@ This second graph is a proposal, not the current runtime. Start with one target 
 
 Before describing a capability as available, link its implementation, a copyable example, and validation evidence. For generated output, also record the model revision, generator version, target versions, and unresolved limitations. Separate automated checks from manual accessibility evidence.
 
-The existing commands are `npm run build`, `npm run typecheck`, `npm test`, and `npm run test:a11y`. The [Studio and component audit](accessibility/studio-audit.md) records targeted browser and validation regressions and remaining manual evaluation. Their success establishes the checks they actually perform; it does not establish browser compatibility, native support, or WCAG conformance. Define those evaluation matrices before advertising broader support.
+The existing commands are `npm run build`, `npm run typecheck`, `npm test`, and `npm run test:a11y`. See [conformance and evaluation](accessibility/conformance.md) for existing automation and remaining manual evaluation. Their success establishes the checks they actually perform; it does not establish browser compatibility, native support, or WCAG conformance. Define those evaluation matrices before advertising broader support.
 
-For an agent-facing catalog, follow the proposed [component discovery contract](components/agent-usage.md). For action and regeneration boundaries, see the [proposed revision lifecycle](superpowers/specs/2026-12-23-design-system-platform-design.md#proposed-revision-and-generation-lifecycle).
+For an agent-facing catalog, follow the proposed [component discovery contract](components/agent-usage.md). For action and regeneration boundaries, see the [AI harness guide](agents/ai-harness.md).
 
 ## First complete workflow
 
