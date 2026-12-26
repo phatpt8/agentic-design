@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Badge, Link, Text } from 'agentic-design/content';
-import type { BadgeProps, LinkProps, TextProps } from 'agentic-design/content';
+import { Badge, Divider, Icon, Link, Text } from 'agentic-design/content';
+import type { BadgeProps, DividerProps, IconProps, LinkProps, TextProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -33,3 +33,23 @@ const badgeProps: BadgeProps = {children: 'New', title: 'New item'};
 <Badge ref={badgeRef} {...badgeProps} />;
 // @ts-expect-error a badge ref points to an HTML span
 <Badge ref={createRef<SVGSVGElement>()}>New</Badge>;
+
+const iconRef = createRef<SVGSVGElement>();
+const dividerRef = createRef<HTMLHRElement>();
+const decorativeIcon: IconProps = {children: <circle cx="12" cy="12" r="4" />};
+const namedIcon: IconProps = {'aria-label': 'Online', viewBox:'0 0 24 24'};
+const divider: DividerProps = {'aria-hidden': true};
+<Icon ref={iconRef} {...decorativeIcon} />;
+<Icon {...namedIcon}><circle cx="12" cy="12" r="4" /></Icon>;
+<Icon aria-labelledby="icon-name"><circle cx="12" cy="12" r="4" /></Icon>;
+<Divider ref={dividerRef} {...divider} />;
+// @ts-expect-error a decorative icon cannot override its hidden state
+<Icon aria-hidden={false} />;
+// @ts-expect-error choose exactly one source for the icon name
+<Icon aria-label="Online" aria-labelledby="icon-name" />;
+// @ts-expect-error icons are not interactive controls
+<Icon tabIndex={0} />;
+// @ts-expect-error native hr is a void element
+<Divider>Text</Divider>;
+// @ts-expect-error native hr cannot contain injected HTML
+<Divider dangerouslySetInnerHTML={{__html:'text'}} />;

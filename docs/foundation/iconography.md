@@ -1,6 +1,6 @@
 # Iconography
 
-**Status:** Accepted default and contribution policy. This decision does not install an icon package, ship icon components, or qualify native symbol mappings.
+**Status:** Accepted default and contribution policy. This decision does not install an icon package, bundle icon artwork, or qualify native symbol mappings. An initial web [Icon wrapper](../components/content/icon.md) accepts consumer-provided SVG artwork.
 
 ## Default family and licensing
 

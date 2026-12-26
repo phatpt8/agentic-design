@@ -101,6 +101,10 @@ Use native HTML for text and navigation; see [examples/content.html](examples/co
 
 Use native HTML for labels and messages; see [examples/feedback.html](examples/feedback.html). Optional unstyled React `Badge` and `Alert` wrappers are exported from `agentic-design/content` and `agentic-design/feedback`, respectively. Alert is static unless a live-region role is explicitly selected. See the [Badge](docs/components/content/badge.md) and [Alert](docs/components/feedback/alert.md) guides for their APIs and examples.
 
+## Icons and dividers
+
+Use native SVG and `<hr>` directly; see [examples/icons-divider.html](examples/icons-divider.html). Optional unstyled React `Icon` and `Divider` wrappers are exported from `agentic-design/content`. The Icon wrapper accepts consumer-supplied artwork; it does not bundle an icon set. See the [Icon](docs/components/content/icon.md) and [Divider](docs/components/content/divider.md) guides for APIs and examples.
+
 ## React and Vue integration
 
 The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.

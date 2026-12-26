@@ -474,3 +474,26 @@ test.describe('native static feedback without JavaScript',()=>{
     await expect(page.getByRole('status')).toHaveCount(0);
   });
 });
+
+
+test('icons and divider expose intended names and native semantics',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/icons-divider`);
+  await expect(page.getByTestId('decorative-icon')).toHaveAttribute('aria-hidden','true');
+  await expect(page.getByRole('img',{name:'Online'})).toHaveCount(1);
+  await expect(page.getByRole('img',{name:'Sync complete'})).toHaveCount(1);
+  await expect(page.getByRole('img')).toHaveCount(2);
+  await expect(page.getByRole('separator')).toHaveCount(1);
+  await expect(page.getByRole('button',{name:'Open project'})).toBeVisible();
+  await scan(page);
+});
+
+test.describe('native icon and divider without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('decorative SVG and semantic separator remain available',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/icons-divider-example`);
+    await expect(page.locator('svg')).toHaveAttribute('aria-hidden','true');
+    await expect(page.getByRole('img')).toHaveCount(0);
+    await expect(page.getByRole('separator')).toHaveCount(1);
+    await expect(page.getByText('Draft',{exact:true})).toBeVisible();
+  });
+});

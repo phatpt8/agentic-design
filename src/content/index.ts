@@ -26,3 +26,30 @@ export type BadgeProps = ComponentPropsWithoutRef<'span'>;
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(props, ref) {
   return createElement('span', { ...props, ref });
 });
+
+/** SVG artwork is supplied by the consumer; icons are decorative unless named. */
+type IconName =
+  | { 'aria-label'?: never; 'aria-labelledby'?: never }
+  | { 'aria-label': string; 'aria-labelledby'?: never }
+  | { 'aria-label'?: never; 'aria-labelledby': string };
+export type IconProps = Omit<ComponentPropsWithoutRef<'svg'>, 'aria-hidden' | 'aria-label' | 'aria-labelledby' | 'role' | 'focusable' | 'tabIndex' | 'viewBox'> & IconName & {
+  viewBox?: string;
+  'aria-hidden'?: never;
+};
+export const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
+  {width = 20, height = 20, viewBox = '0 0 24 24', fill = 'currentColor', ...props}, ref,
+) {
+  const named = props['aria-label'] !== undefined || props['aria-labelledby'] !== undefined;
+  return createElement('svg', {
+    ...props, width, height, viewBox, fill, ref,
+    role: named ? 'img' : undefined,
+    'aria-hidden': named ? undefined : true,
+    focusable: false,
+  });
+});
+
+/** A horizontal thematic break; no visual-only or vertical variant is implied. */
+export type DividerProps = Omit<ComponentPropsWithoutRef<'hr'>, 'children' | 'dangerouslySetInnerHTML'>;
+export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(props, ref) {
+  return createElement('hr', { ...props, ref });
+});

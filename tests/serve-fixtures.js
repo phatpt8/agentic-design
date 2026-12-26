@@ -6,6 +6,7 @@ const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:tru
 const inputsBundle = await build({entryPoints:['tests/fixtures/inputs.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const contentBundle = await build({entryPoints:['tests/fixtures/content.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const feedbackBundle = await build({entryPoints:['tests/fixtures/feedback.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const iconsBundle = await build({entryPoints:['tests/fixtures/icons-divider.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const semanticBundle = await build({entryPoints:['tests/fixtures/semantics.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const fixture = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Layout accessibility fixture</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/layout.css"><style>body{font-family:system-ui;margin:0;color:#202a24;background:white}main{padding:1rem}input,button{font:inherit;max-width:100%;box-sizing:border-box}label,p,h1,h2,h3{overflow-wrap:anywhere}:focus-visible{outline:3px solid #005fcc;outline-offset:3px}@media(forced-colors:active){:focus-visible{outline-color:Highlight}}</style></head><body><main><h1>Layout accessibility fixture</h1><div id="react-root"></div><div id="vue-root"></div></main><script type="module" src="/fixture.js"></script></body></html>';
 const routes = new Map([
@@ -13,6 +14,9 @@ const routes = new Map([
   ['/fixture.js',()=>bundle.outputFiles[0].text],
   ['/inputs',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Input fixture</title></head><body><div id="root"></div><script type="module" src="/inputs.js"></script></body></html>'],
   ['/inputs.js',()=>inputsBundle.outputFiles[0].text],
+  ['/icons-divider',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Icon fixture</title></head><body><div id="root"></div><script type="module" src="/icons-divider.js"></script></body></html>'],
+  ['/icons-divider.js',()=>iconsBundle.outputFiles[0].text],
+  ['/icons-divider-example',()=>readFile('examples/icons-divider.html','utf8')],
   ['/feedback',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Feedback fixture</title></head><body><div id="root"></div><script type="module" src="/feedback.js"></script></body></html>'],
   ['/feedback.js',()=>feedbackBundle.outputFiles[0].text],
   ['/feedback-example',()=>readFile('examples/feedback.html','utf8')],

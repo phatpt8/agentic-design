@@ -10,6 +10,8 @@
 
 ## Component documents
 
+- [Icon](../content/icon.md) — a wrapper for consumer-provided SVG artwork.
+- [Divider](../content/divider.md) — a native horizontal thematic break.
 - [Badge](../content/badge.md) — a static inline label and initial unstyled React wrapper.
 - [Text](../content/text.md) — native text semantics and an initial unstyled React wrapper.
 

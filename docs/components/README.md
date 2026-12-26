@@ -31,7 +31,7 @@ Find component families and their current availability in the [category overview
 
 - [Button](button.md), [Label](inputs/label.md), and [Textarea](inputs/textarea.md) — native-first form atoms with initial unstyled React wrappers.
 - [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.
-- [Text](content/text.md), [Link](content/link.md), [Badge](content/badge.md), and [Alert](feedback/alert.md) — native content and feedback atoms with initial unstyled React wrappers.
+- [Text](content/text.md), [Link](content/link.md), [Badge](content/badge.md), [Icon](content/icon.md), [Divider](content/divider.md), and [Alert](feedback/alert.md) — native content and feedback atoms with initial unstyled React wrappers.
 - [Box](layout/box.md)
 - [Container](layout/container.md)
 - [Grid](layout/grid.md)
