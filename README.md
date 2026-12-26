@@ -55,20 +55,13 @@ Use your existing coding agent with access to this repository and the consuming 
 Here is a starting prompt you can adapt:
 
 ```text
-Use Agentic Design to build a responsive project summary in my existing app.
+Use Agentic Design to help me with [describe your goal].
 
-Start with llms.txt and docs/agents/README.md in the design-system repository.
-Check which implementations support my current stack before choosing components.
-Read only the relevant layout contracts and examples.
-
-Keep the existing language, framework, styling approach, and content.
-Reuse Box, Container, Grid, and Stack where supported. Preserve semantic
-headings, links, source order, keyboard behavior, and responsive readability.
-Use my exported foundation values if provided; otherwise state the defaults.
-
-Make changes within the task's authorized scope and preserve existing edits.
-Explain unsupported requirements before changing the target or dependencies.
-Run the relevant checks and report changed files, results, and remaining gaps.
+Start with llms.txt and the relevant foundation and component guidance.
+Consider my existing context and choices, and ask focused questions when
+important details are missing. Start with the simplest suitable solution.
+Use my foundation values if provided; otherwise identify the defaults used.
+Report the result, checks performed, and any remaining limitations.
 ```
 
 Describe the outcome and constraints before prescribing implementation details. For a useful handoff, ask for the selected target, component/token references, checks actually run, and unresolved decisions. A default target is a starting choice; it does not mean every component exists for that target.
