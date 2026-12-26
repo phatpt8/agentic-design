@@ -68,7 +68,9 @@
     "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.js",
     "test:a11y": "npm run build && playwright test",
     "sync:studio": "node scripts/sync-studio.js",
-    "harness": "node scripts/harness.js"
+    "harness": "node scripts/harness.js",
+    "example:settings": "node scripts/settings-form-server.js",
+    "test:settings": "playwright test -c playwright.settings.config.js"
   },
   "license": "MIT"
 }

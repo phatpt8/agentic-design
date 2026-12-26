@@ -1,6 +1,6 @@
 # Design patterns
 
-**Status:** Accepted pattern-authoring guidance; the pattern catalog is not yet populated.
+**Status:** Accepted pattern-authoring guidance with an initial runnable settings-form reference. Implementation availability and qualification remain target-specific.
 
 **Scope:** Reusable solutions for recurring user tasks across small products, startups, and enterprise systems.
 
@@ -32,4 +32,8 @@ Each future pattern should document its problem and user goal; when to use it an
 
 ## Pattern catalog
 
-No patterns are published yet. Proposed entries should progress from problem statement to documented composition, implementation examples, contextual evaluation, and reviewed publication. Record an owner, supported targets, dependencies, known gaps, and compatibility notes before adding an entry to this catalog.
+| Pattern | Contract and reference | Availability |
+| --- | --- | --- |
+| [Settings form](settings-form.md) | Validation, loading, saving, recovery, unknown outcomes, permissions and revision conflicts; startup/enterprise adaptations share one core. | Native HTML/CSS/JavaScript with progressive POST and a deterministic local mock service. Automated regressions are supplied; manual assistive-technology and production-service qualification remain consumer responsibilities. |
+
+New entries progress from problem statement to documented composition, implementation examples, contextual evaluation, and reviewed publication. Record ownership, supported targets, dependencies, known gaps, and compatibility notes. This first reference is not an implemented generator or a promise of framework/native parity.

@@ -63,6 +63,6 @@ Record an exception when a consumer deliberately diverges: reason, affected scop
 
 ## Current readiness and next proof
 
-The committed catalog currently provides initial web primitives and unstyled React native-control/content/feedback wrappers, with examples and targeted checks. Consult the [inventory](../architecture.md#available-and-proposed-capabilities) and canonical contracts for exact exports. It does not provide a complete published pattern catalog, universal framework/native parity, guaranteed assistive-technology coverage, or managed enterprise operations.
+The committed catalog currently provides initial web primitives and unstyled React native-control/content/feedback wrappers, with examples and targeted checks. Consult the [inventory](../architecture.md#available-and-proposed-capabilities) and canonical contracts for exact exports. The [settings form](../design-patterns/settings-form.md) supplies the first native-web task reference. This does not provide a broad qualified pattern suite, universal framework/native parity, guaranteed assistive-technology coverage, or managed enterprise operations.
 
 The next proof is one evaluated consumer journey, followed by repeated use and an explicit support decision. Use the [agent evaluation guide](../agents/evaluations.md) for task success and model usage, and the [roadmap](../roadmap.md) for missing platform capabilities. Keep library regressions, agent effectiveness, and complete-product evaluation distinct.

@@ -68,6 +68,18 @@ Describe the outcome and constraints before prescribing implementation details. 
 
 For lower model usage, follow [context efficiency](docs/agents/context-efficiency.md): retrieve a small index, selected contracts, one relevant example, and affected validation guidance. Keep a compact working brief with source identities so decisions and evidence can be reused safely. **Design tokens** name design decisions; **model tokens** measure AI input/output usage.
 
+## Try the complete settings-form pattern
+
+Run a local reference with native HTML/CSS/JavaScript, server validation, and no-JavaScript form submission:
+
+```sh
+npm run example:settings
+```
+
+Open [the settings example](http://127.0.0.1:4175). Edit profile values, save, and use **Try another scenario** to exercise load/save failures, revision conflicts, or read-only permission. Startup and enterprise profiles share the same core contract; enterprise adds explicit workspace scope and concurrency/permission demonstrations. All data is fake and held in local server memory, not a production account or authorization system.
+
+Read the [technology-independent pattern contract](docs/design-patterns/settings-form.md) and [example instructions](examples/settings-form/README.md). Run `npm run test:settings` for the cross-browser/touch regression matrix after installing the Playwright engines described below. Stop the example server with **Ctrl+C** when finished.
+
 ## Use the layout primitives
 
 The initial catalog contains four primitives for **React and standalone HTML/CSS**:
@@ -250,7 +262,7 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 | Choose or change technology | [Target profiles](docs/target-profiles.md) |
 | Understand design decisions and token roles | [Foundations](docs/foundation/README.md) |
 | Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |
-| Compose a complete task | [Design patterns](docs/design-patterns/README.md), whose published catalog is currently empty |
+| Compose a complete task | [Design patterns](docs/design-patterns/README.md), starting with the [settings form](docs/design-patterns/settings-form.md) |
 | Make agents use less context | [Context and model-token efficiency](docs/agents/context-efficiency.md) |
 | Build agent orchestration | [AI harness](docs/agents/ai-harness.md) |
 | Measure agent success and cost | [Agent evaluations](docs/agents/evaluations.md) |

@@ -60,7 +60,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Design Patterns
 
-- [Design patterns](docs/design-patterns/README.md): Purpose, principles, usage, and documentation expectations. The pattern catalog is empty.
+- [Design patterns](docs/design-patterns/README.md): Reusable task contracts and current target-specific references.
+- [Settings form](docs/design-patterns/settings-form.md): Technology-independent validation/loading/save/recovery contract, runnable native-web mock service, startup/enterprise adaptations, and regression scope.
 
 ## Components
 

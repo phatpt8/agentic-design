@@ -25,7 +25,7 @@ Arrows mean “informs or is used by,” not “requires a separate package.” 
 | --- | --- | --- | --- |
 | Foundation | Design-token roles, appearance/density policy, content, accessibility, and adaptation rules. | Product-specific data, permissions, or business workflows. | [Accepted foundation](../foundation/README.md). |
 | Component | A reusable UI purpose, anatomy, inputs/events, state, semantics, and consumer obligations. | Application API clients, tenant rules, or product navigation unless explicitly part of a qualified contract. | [Catalog and categories](README.md#component-categories). |
-| Pattern | Guidance for a recurring user task: component composition, content, states, sequence, and recovery. | An implicit callable API or proof that a complete journey is accessible. | [Pattern guide](../design-patterns/README.md); catalog currently empty. |
+| Pattern | Guidance for a recurring user task: component composition, content, states, sequence, and recovery. | An implicit callable API or proof that a complete journey is accessible. | [Pattern guide](../design-patterns/README.md), starting with the native-web settings-form reference. |
 | Product experience | Domain content, connected data/cache, authorization integration, feature behavior, routing, and end-to-end outcomes. | Redefinition of the shared contract without an explicit extension or compatibility decision. | Consumer-owned feature/screen/route, outside the generic component catalog. |
 
 ## Distinguish primitive and composite components
@@ -55,7 +55,7 @@ Accepted authoring rules do not make all component contracts accepted, and an ac
 
 ## Walk one task through the hierarchy
 
-For an account settings journey, foundation rules supply text, spacing, focus, and content expectations. Available native input/action components express controls. Error-summary and save/recovery guidance would form a pattern once documented and evaluated. The consumer's connected feature owns fetching, editing, saving, authorization, cache scope, and navigation.
+For an account settings journey, foundation rules supply text, spacing, focus, and content expectations. Available native input/action components express controls. The [settings-form pattern](../design-patterns/settings-form.md) documents validation and save/recovery with a native-web reference and explicit evaluation limits. The consumer's connected feature owns fetching, editing, saving, authorization, cache scope, and navigation.
 
 A startup can keep those responsibilities in one small feature folder with a named maintainer. An enterprise can distribute ownership across core, domain, and product teams. Both must preserve the same semantics, recovery, security boundary, and evidence honesty. Neither a large component count nor an extra wrapper creates enterprise readiness.
 

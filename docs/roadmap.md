@@ -48,9 +48,15 @@ P0 establishes a credible first agent workflow. P1 makes that workflow dependabl
 
 R4 is a cross-cutting prerequisite, not a phase to postpone until after generation. R2 continues through R5 and R8: component correctness, agent usability, and cross-target preservation answer different questions. Criteria that block the selected consumer journey should move earlier rather than waiting for their nominal P1 milestone.
 
+## Implemented reference and remaining platform work
+
+The [settings-form pattern](design-patterns/settings-form.md) now implements a human-authored native HTML/CSS/JavaScript reference, server validation/progressive POST, deterministic load/save faults, revision/permission handling, and automated regressions. Its startup and enterprise adaptations preserve the same task contract. Run `npm run example:settings` and `npm run test:settings`.
+
+This completes a concrete reference journey, not R5's future model-to-generated-artifact pipeline. The machine-readable intent model, capability negotiation, generator, automatic agent benchmark, production service integration, and other target implementations still require their own work and evidence. Use the reference as an acceptance fixture rather than marking those milestones complete.
+
 ## First end-to-end workflow
 
-The settings form is a recommended first slice, pending product and target decisions. It is not a pattern or generator currently available in Studio. Start with native controls on the chosen target and a small set of contracts: action/link, field label/description/error, text input, checkbox or select only when needed, and status feedback.
+The settings form is the selected native-web reference slice linked above. The diagram below remains the proposed shared-model/generator workflow; Studio does not generate this reference. Start with native controls on the chosen target and a small set of contracts: action/link, field label/description/error, text input, checkbox or select only when needed, and status feedback.
 
 Keep the first save operation simulated and deterministic. Exercise both success and failure; it must not imply a production backend, authentication, deployment, or external write integration. Define invalid, editing, saving, saved, and save-failed states, including error correction, repeated-submit behavior, focus/announcements, and preservation of user input. Permission or offline states enter scope only when the selected task needs them.
 

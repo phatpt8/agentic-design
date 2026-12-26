@@ -10,7 +10,7 @@ An atom should have one clear responsibility, a small and intuitive API, minimal
 
 1. **[Foundations](../foundation/README.md)** define shared design roles, accessibility, content, and adaptation rules.
 2. **[Components](hierarchy.md#distinguish-primitive-and-composite-components)** provide primitive or coordinated composite UI contracts.
-3. **[Patterns](../design-patterns/README.md)** explain recurring task composition, states, sequence, and recovery. No complete patterns are published yet.
+3. **[Patterns](../design-patterns/README.md)** explain recurring task composition, states, sequence, and recovery. The [settings form](../design-patterns/settings-form.md) is the first native-web reference, with stated qualification limits.
 4. **Product experiences** integrate those contracts with domain data, authorization, navigation, and complete journeys in the consuming product.
 
 Read the [hierarchy and ownership guide](hierarchy.md) for boundaries and examples. [Categories](categories/README.md) group components by purpose; targets, lifecycle, evidence, and ownership are separate dimensions. A connected product feature or an enterprise brand is not a new primitive category.
