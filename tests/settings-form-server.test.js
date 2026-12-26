@@ -41,7 +41,7 @@ async function html(response) {
   return output;
 }
 function form(settings, options = {}) {
-  const data = new URLSearchParams({profile: 'startup', workspace: 'alpha', scenario: 'success', expectedVersion: '1', displayName: settings.displayName, email: settings.email, ...options});
+  const data = new URLSearchParams({workspace: 'alpha', scenario: 'success', expectedVersion: '1', displayName: settings.displayName, email: settings.email, ...options});
   if (settings.notifications) data.set('notifications', 'on');
   return data;
 }
@@ -57,7 +57,7 @@ test('settings demo renders valid native forms and saves canonical settings with
   assert.match(output, /name="expectedVersion"/);
   const first = await snapshot(call);
   assert.equal(first.version, 1);
-  assert.deepEqual(first.context, {profile: 'startup', workspace: 'alpha'});
+  assert.deepEqual(first.context, {workspace: 'alpha'});
   const saved = await put(call, {...first.settings, displayName: '  Morgan Example  ', notifications: false}, first.version);
   assert.equal(saved.status, 200);
   const result = await saved.json();
@@ -105,9 +105,9 @@ test('load and save failures are deterministic, do not erase data, and permit ex
   assert.equal((await retry.json()).settings.displayName, draft.displayName);
 });
 
-test('enterprise conflict never overwrites newer data, including repeated stale saves', async () => {
+test('a revision conflict never overwrites newer data, including repeated stale saves', async () => {
   const call = client();
-  const query = 'profile=enterprise&workspace=alpha&scenario=conflict';
+  const query = 'workspace=alpha&scenario=conflict';
   const first = await snapshot(call, query);
   const attempted = {...first.settings, displayName: 'My unsaved draft'};
   const conflict = await put(call, attempted, first.version, query);
@@ -124,8 +124,8 @@ test('enterprise conflict never overwrites newer data, including repeated stale 
 
 test('workspace and browser-session data are isolated; denied writes are enforced server-side', async () => {
   const call = client();
-  const alphaQuery = 'profile=enterprise&workspace=alpha';
-  const betaQuery = 'profile=enterprise&workspace=beta';
+  const alphaQuery = 'workspace=alpha';
+  const betaQuery = 'workspace=beta';
   const alpha = await snapshot(call, alphaQuery);
   const beta = await snapshot(call, betaQuery);
   const saved = await put(call, {...alpha.settings, displayName: 'Alpha only'}, alpha.version, alphaQuery);
@@ -133,7 +133,7 @@ test('workspace and browser-session data are isolated; denied writes are enforce
   assert.deepEqual(await snapshot(call, betaQuery), beta);
   const otherClient = client();
   assert.deepEqual((await snapshot(otherClient, alphaQuery)).settings, alpha.settings);
-  const forbiddenQuery = 'profile=enterprise&workspace=alpha&scenario=forbidden';
+  const forbiddenQuery = 'workspace=alpha&scenario=forbidden';
   const readonly = await snapshot(call, forbiddenQuery);
   assert.equal(readonly.canSave, false);
   const denied = await put(call, {...readonly.settings, displayName: 'Unauthorized'}, readonly.version, forbiddenQuery);
@@ -164,10 +164,10 @@ test('native POST validates and escapes submitted data; success uses POST/redire
 
 test('native failures preserve drafts and stale revisions; forbidden POST cannot mutate', async () => {
   const call = client();
-  const query = 'profile=enterprise&workspace=alpha&scenario=conflict';
+  const query = 'workspace=alpha&scenario=conflict';
   const first = await snapshot(call, query);
   const draft = {...first.settings, displayName: 'My native draft'};
-  const data = form(draft, {profile: 'enterprise', scenario: 'conflict'});
+  const data = form(draft, {scenario: 'conflict'});
   const failure = await post(call, data);
   assert.equal(failure.status, 409);
   const output = await html(failure);
@@ -175,7 +175,7 @@ test('native failures preserve drafts and stale revisions; forbidden POST cannot
   assert.match(output, /name="expectedVersion"[^>]*value="1"/);
   const second = await post(call, data);
   assert.equal(second.status, 409);
-  const forbidden = await post(call, form(draft, {profile: 'enterprise', scenario: 'forbidden'}));
+  const forbidden = await post(call, form(draft, {scenario: 'forbidden'}));
   assert.equal(forbidden.status, 403);
   await html(forbidden);
   assert.equal((await snapshot(call, query)).settings.displayName, 'Updated by another editor');
@@ -193,7 +193,8 @@ test('protocol boundaries reject foreign origins, oversized requests, invalid co
   const media = await call(route(), {method: 'PUT', headers: {'Content-Type': 'text/plain'}, body: '{}'});
   assert.equal(media.status, 415);
   assert.equal((await call(route('workspace=unknown'))).status, 400);
-  assert.equal((await call(route('profile=enterprise&profile=startup'))).status, 400);
+  assert.equal((await call(route('profile=unsupported'))).status, 400);
+  assert.equal((await call(route('workspace=alpha&workspace=beta'))).status, 400);
   assert.equal((await call('/../../package.json')).status, 404);
   assert.equal((await snapshot(call)).version, 1);
 });

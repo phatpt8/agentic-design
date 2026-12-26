@@ -13,6 +13,6 @@ Use generic, clear names that describe what a component does or represents. A re
 
 ## Review and evolution
 
-Choose a name at the correct [responsibility level](hierarchy.md). Company size, team ownership, or a brand does not justify `StartupButton`/`EnterpriseButton` variants. A domain-specific component needs genuinely different documented behavior; a connected feature can use a domain name without moving its data layer into the generic catalog.
+Choose a name at the correct [responsibility level](hierarchy.md). Team ownership or a brand does not justify copying a generic component into `TeamButton`/`BrandButton` variants. A domain-specific component needs genuinely different documented behavior; a connected feature can use a domain name without moving its data layer into the generic catalog.
 
 Before adding a public name, search the catalog for an existing responsibility, explain the distinction from similar components, and check its meaning across the selected platforms and locales. Record the name, purpose, scope, and alternatives in the [component template](template.md). Do not rename an existing export merely to make naming uniform: a public rename needs a compatibility and migration plan. Follow native platform semantics and do not claim a target implementation exists until it has been built and evaluated.

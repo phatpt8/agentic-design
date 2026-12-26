@@ -12,7 +12,7 @@ Start with a short table: purpose, composition level, primary category, canonica
 - Explain the name and distinction from similar components using the [naming convention](naming.md).
 - User goal, intended use, and when to choose another element.
 - Supported targets, versions, and known limitations.
-- Distinguish specification status from delivery and support commitments for each target. Do not label an initial wrapper stable or enterprise-ready because its foundation policy is accepted. Record an actual owner or state that ownership is unassigned; do not invent one.
+- Distinguish specification status from delivery and support commitments for each target. Do not label an initial wrapper stable or production-ready because its foundation policy is accepted. Record an actual owner or state that ownership is unassigned; do not invent one.
 
 ## Contract
 

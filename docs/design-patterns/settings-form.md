@@ -12,7 +12,7 @@ From the repository root, with dependencies installed:
 npm run example:settings
 ```
 
-Open [http://127.0.0.1:4175](http://127.0.0.1:4175). The page offers startup and enterprise profiles and visible fault controls. Those controls configure the demonstration; they are not consumer settings or a production permission interface. See the [example instructions](../../examples/settings-form/README.md).
+Open [http://127.0.0.1:4175](http://127.0.0.1:4175). The page presents one settings form, with optional workspace and fault controls under the example details. Those controls configure the demonstration; they are not consumer settings or a production permission interface. See the [example instructions](../../examples/settings-form/README.md).
 
 The server stores fake values in memory, scoped to a demo browser session and workspace/profile. Restarting it loses those values. No audit log, account service, external email delivery, or persistent database is provided.
 
@@ -114,17 +114,19 @@ Verify actual labels, focus, keyboard/touch operation, contrast, reflow, enlarge
 
 The demo protects enhanced context switching with a discard/keep choice and blocks switching during an active operation. Its native fallback warns that opening another example replaces the page. A consuming application must connect the same draft-ownership policy to its own router/navigation lifecycle. Reference styles consume existing `--ad-*` foundation variables with baseline fallbacks; custom themes still need contrast and state evaluation.
 
-## Adapt the same contract at different scales
+## Start simple and extend for real requirements
 
-| Concern | Startup adaptation | Enterprise adaptation |
+Use one quality bar for every product. Begin with the smallest complete journey: load, edit, validate, save, and recover. Accessibility, retained drafts, clear status, server validation, and appropriate security boundaries remain requirements; simplicity removes unnecessary machinery, not necessary behavior.
+
+| Requirement | Start with | Extend when needed |
 | --- | --- | --- |
-| Ownership | One feature owner can maintain the view, validation, and service integration. | Assign product/domain/service owners and explicit compatibility/support responsibility. |
-| Data | One known account/resource and the application's existing persistence path. | Bind requests and cache identity to the authenticated account/workspace and resource. |
-| Permissions | Enforce actual account access in the trusted service. | Integrate the existing permission model, denied/expired access handling, and cross-context protections. |
-| Concurrency | Preserve edits and prevent an obsolete save when another update is possible. | Use the same revision contract across editors; add reconciliation UI when the product requires merging. |
-| Delivery | Qualify the supported journey and a small set of environments. | Add required locale/brand/target ranges, staged rollout, migrations, and operational recovery. |
+| Ownership | A clearly accountable feature/service owner; roles can be combined. | Add domain or shared-library maintainers when reuse and change impact require coordination. |
+| Data | One known account/resource and the application's existing data adapter. | Add explicit context binding and cache identity when multiple workspaces/resources are involved. |
+| Permissions | Enforce actual resource access in the trusted service. | Integrate the required denied/expired access and permission workflows; UI state remains a reflection of authority. |
+| Concurrency | Preserve edits and refuse an obsolete save whenever another update is possible. | Add a merge/reconciliation interface only when reload/discard is insufficient for the task. |
+| Delivery | Qualify the actual journey and supported environments. | Add required locale/brand/target ranges, staged rollout, and migration/operational processes as their scope grows. |
 
-The example's enterprise profile exposes separate demo workspaces, read-only simulation, and a stale-write scenario. Its cookie/session and workspace maps are test fixtures, not a production authentication, tenant-isolation, or RBAC system. Server enforcement is demonstrated, but a production service must derive authority and resource scope from trusted identity rather than copying the example's selectable demo context. See [adoption and governance](../components/adoption.md).
+Optional demo scenarios expose separate workspaces, read-only simulation, and a stale-write case through this same form. Cookie/session and workspace maps are test fixtures, not production authentication, tenant isolation, or RBAC. A production service derives authority and resource scope from trusted identity rather than copying the selectable demo context. See [simple-first adoption](../components/adoption.md).
 
 ## Regression and publication gates
 

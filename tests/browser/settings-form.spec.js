@@ -83,6 +83,22 @@ test('initial loading locks editing and exposes pending status before data arriv
   await expect(page.getByLabel('Email address',{exact:true})).toBeEditable();
 });
 
+test('one product experience includes the same recovery scenarios without company-size tiers',async({page})=>{
+  await open(page);
+  await expect(page.locator('#example-profile,[data-profile],input[name="profile"],select[name="profile"]')).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText(/startup|enterprise/i);
+  await expect(page.locator('.context-chip')).toHaveText('Explicit save');
+  await expect(page.locator('#adaptation-title')).toHaveText('Simple, reliable settings');
+  await expect(page.locator('#context-summary')).toContainText('Workspace Atlas');
+  await expect(page.locator('#save-settings')).toBeEnabled();
+  await expect(page.locator('#reload-settings')).toBeVisible();
+  await page.getByText('Try another scenario',{exact:true}).click();
+  for(const scenario of ['success','load-error','save-error','conflict','forbidden']) {
+    await expect(page.locator(`#example-scenario option[value="${scenario}"]`)).toHaveCount(1);
+  }
+  await relationships(page);
+});
+
 test('invalid fields retain values, associate errors, and focus a useful summary',async({page})=>{
   await open(page);
   await page.locator('#display-name').fill('');
@@ -190,8 +206,8 @@ test('initial data-load failure has a retry path without exposing editable stale
   await expect(page.locator('#retry-load')).toBeHidden();
 });
 
-test('enterprise stale-version failure preserves edits until explicit reconciliation',async({page})=>{
-  await open(page,'?profile=enterprise&workspace=alpha&scenario=conflict');
+test('stale-version failure preserves edits until explicit reconciliation',async({page})=>{
+  await open(page,'?workspace=alpha&scenario=conflict');
   const before=await revision(page);
   await page.locator('#display-name').fill('My conflicting change');
   await page.locator('#save-settings').click();
@@ -207,7 +223,7 @@ test('enterprise stale-version failure preserves edits until explicit reconcilia
 });
 
 test('lost save response is unknown rather than a rollback and requires reconciliation',async({page})=>{
-  await open(page,'?profile=enterprise');
+  await open(page,'');
   const before=await revision(page);
   await page.locator('#display-name').fill('Committed before response loss');
   await page.route(api,async route=>{
@@ -226,13 +242,13 @@ test('lost save response is unknown rather than a rollback and requires reconcil
   expect(await revision(page)).toBe(before+1);
 });
 
-test('permission-denied enterprise settings are read-only and the service rejects writes',async({page})=>{
-  await page.goto('/?profile=enterprise&workspace=alpha&scenario=forbidden');
+test('permission-denied settings are read-only and the service rejects writes',async({page})=>{
+  await page.goto('/?workspace=alpha&scenario=forbidden');
   await expect(page.locator('#settings-form')).toHaveAttribute('aria-busy','false');
   await fieldState(page,true);
   await expect(page.locator('#save-settings')).toBeDisabled();
   await expect(page.locator('#feedback')).toContainText(/permission|read.only|not allowed|access/i);
-  const response=await page.request.put('/api/settings?profile=enterprise&workspace=alpha&scenario=forbidden',{
+  const response=await page.request.put('/api/settings?workspace=alpha&scenario=forbidden',{
     data:{settings:{displayName:'Not permitted',email:'denied@example.com',notifications:true},expectedVersion:await revision(page)}
   });
   expect(response.status()).toBe(403);
@@ -240,20 +256,18 @@ test('permission-denied enterprise settings are read-only and the service reject
   await scan(page);
 });
 
-test('workspace and profile adaptations do not reuse another scope’s settings',async({page})=>{
-  await open(page,'?profile=enterprise&workspace=alpha');
+test('workspaces do not reuse another scope’s settings',async({page})=>{
+  await open(page,'?workspace=alpha');
   await page.locator('#display-name').fill('Alpha workspace setting');
   await page.locator('#save-settings').click();
   await expect(page.locator('#feedback')).toContainText(/settings saved/i);
-  await open(page,'?profile=enterprise&workspace=beta');
+  await open(page,'?workspace=beta');
   await expect(page.locator('#display-name')).not.toHaveValue('Alpha workspace setting');
   await page.locator('#display-name').fill('Beta workspace setting');
   await page.locator('#save-settings').click();
   await expect(page.locator('#feedback')).toContainText(/settings saved/i);
-  await open(page,'?profile=enterprise&workspace=alpha');
+  await open(page,'?workspace=alpha');
   await expect(page.locator('#display-name')).toHaveValue('Alpha workspace setting');
-  await open(page,'?profile=startup&workspace=alpha');
-  await expect(page.locator('#display-name')).not.toHaveValue('Alpha workspace setting');
   await expect(page.locator('#display-name')).not.toHaveValue('Beta workspace setting');
 });
 
@@ -275,7 +289,6 @@ test('changing demo context preserves a draft until explicit discard and navigat
   await open(page);
   await page.locator('#display-name').fill('Draft in the current example');
   await page.getByText('Try another scenario',{exact:true}).click();
-  await page.locator('#example-profile').selectOption('enterprise');
   await page.locator('#example-workspace').selectOption('beta');
   await page.locator('#open-example').click();
   await expect(page.locator('#context-confirmation')).toBeVisible();
@@ -288,7 +301,7 @@ test('changing demo context preserves a draft until explicit discard and navigat
   await page.locator('#open-example').click();
   await expect(page.locator('#context-confirmation')).toBeVisible();
   await Promise.all([
-    page.waitForURL(url=>url.searchParams.get('profile')==='enterprise' && url.searchParams.get('workspace')==='beta'),
+    page.waitForURL(url=>url.searchParams.get('workspace')==='beta'),
     page.locator('#discard-and-open').click()
   ]);
   await ready(page);

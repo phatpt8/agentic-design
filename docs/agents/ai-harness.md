@@ -28,6 +28,8 @@ An adapter is executable local code with the permissions of your user account, n
 
 ## Start simple and discover the need
 
+Apply one product-quality bar. Begin with the simplest complete task, and introduce extra components, state, dependencies, or coordination only when the user's actual needs justify them. Do not select different quality or architecture defaults from company size, and do not interpret a simple solution as permission to skip required validation, accessibility, recovery, or security behavior.
+
 Begin with the user's goal and the core [foundation](../foundation/README.md), not a preselected framework, component inventory, architecture, or assumption about the finished interface. Inspect any existing project and established user choices first. For a new web task with no specified technology, start with semantic HTML and CSS, adding plain JavaScript only where behavior needs it; use TypeScript when selected for the task, with a JavaScript build or output suitable for the browser. This raw web profile is the default starting point, not a mandatory target for every platform.
 
 Build context progressively: identify what is known, what remains unknown, and which decision changes the solution. Ask focused questions in natural language when a missing goal, platform, behavior, or consequential constraint cannot be established from the request or available context. Do not invent user needs or silently promote a guess into a requirement. Reuse answers and authorized decisions already provided, avoid asking for facts the project already supplies, and continue independent work while clarification is pending. A necessary answer must be obtained before work that depends on it. Present routine defaults as defaults, not user decisions.
@@ -99,7 +101,7 @@ User: POST /contact; require a valid email address.
 
 In this recommended external-agent workflow, retrieve the relevant foundation and [input category](../components/categories/inputs.md) guidance before producing semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
 
-The current CLI loader supplies a fixed set of foundation/accessibility documents and normalized values (`src/harness/context.js`); it does not automatically retrieve component categories, apply enterprise governance, or verify output. The hierarchy-based retrieval above is recommended agent behavior and a future harness integration, not an implemented retrieval guarantee.
+The current CLI loader supplies a fixed set of foundation/accessibility documents and normalized values (`src/harness/context.js`); it does not automatically retrieve component categories, enforce product-specific release policies, or verify output. The hierarchy-based retrieval above is recommended agent behavior and a future harness integration, not an implemented retrieval guarantee.
 
 ## Report an honest outcome
 

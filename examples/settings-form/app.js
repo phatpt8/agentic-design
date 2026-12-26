@@ -1,7 +1,7 @@
 import {mountSettingsForm} from '../../src/patterns/settings-form/controller.js';
 
 const root = document.querySelector('#settings-app');
-const query = new URLSearchParams({profile:root.dataset.profile,workspace:root.dataset.workspace,scenario:root.dataset.scenario});
+const query = new URLSearchParams({workspace:root.dataset.workspace,scenario:root.dataset.scenario});
 const endpoint = `/api/settings?${query}`;
 
 async function request(options) {
@@ -13,7 +13,7 @@ async function request(options) {
     Object.assign(error,{status:response.status,code:payload.error,errors:payload.errors,certainty:payload.certainty});
     throw error;
   }
-  if (payload.context?.profile !== root.dataset.profile || payload.context?.workspace !== root.dataset.workspace) {
+  if (payload.context?.workspace !== root.dataset.workspace) {
     throw new Error('The response belongs to a different settings context.');
   }
   return payload;

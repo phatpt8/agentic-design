@@ -11,6 +11,7 @@
 5. **Responsive and adaptable.** Support narrow and wide layouts, localization, right-to-left writing, text enlargement, input modality changes, and user appearance settings.
 6. **Composable and documented.** Components expose a small set of explicit variants and states with usage guidance and examples.
 7. **Observable and testable.** Important design decisions have measurable checks, including contrast, minimum target size, reduced-motion behavior, and token-reference validity.
+8. **Simple first, consistent quality.** Prefer the smallest complete solution. Add complexity for a demonstrated need while preserving the same behavior, accessibility, security, and evidence requirements.
 
 ## Technology and language independence
 

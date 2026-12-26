@@ -8,7 +8,7 @@
 - Keep runtime, dependencies, and public API as small as practical. Specify any required dependency and its purpose; do not sacrifice accessibility or platform behavior to reduce code size.
 - Prefer composition and native platform features over bespoke wrappers or behavior. Define extension points only when they address a real need.
 
-Primitives, composite contracts, patterns, and connected product experiences have different responsibilities under the [shared hierarchy](hierarchy.md). Category names are discovery aids; they are not maturity levels. Follow [adoption guidance](adoption.md) to add ownership and release coordination as reuse and risk grow, without creating separate startup/enterprise semantics.
+Primitives, composite contracts, patterns, and connected product experiences have different responsibilities under the [shared hierarchy](hierarchy.md). Category names are discovery aids; they are not maturity levels. Follow [adoption guidance](adoption.md) to begin with a simple complete task and add ownership or release coordination only when reuse and risk require it. Product quality requirements stay consistent.
 
 ## Naming
 

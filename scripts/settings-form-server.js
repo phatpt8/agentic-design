@@ -6,7 +6,6 @@ import {resolve} from 'node:path';
 import {validateSettings} from '../src/patterns/settings-form/model.js';
 import {renderSettingsPage} from '../src/patterns/settings-form/render.js';
 
-const profiles = new Set(['startup', 'enterprise']);
 const workspaces = new Set(['alpha', 'beta']);
 const scenarios = new Set(['success', 'load-error', 'save-error', 'conflict', 'forbidden']);
 const maxBodyBytes = 8192;
@@ -30,19 +29,18 @@ class RequestError extends Error {
 }
 
 function contextFrom(params) {
-  const allowed = new Set(['profile', 'workspace', 'scenario']);
+  const allowed = new Set(['workspace', 'scenario']);
   for (const key of params.keys()) {
     if (!allowed.has(key) || params.getAll(key).length !== 1) {
-      throw new RequestError(400, 'invalid-context', 'Choose one supported demo profile, workspace, and scenario.');
+      throw new RequestError(400, 'invalid-context', 'Choose one supported demo workspace and scenario.');
     }
   }
   const context = {
-    profile: params.get('profile') || 'startup',
     workspace: params.get('workspace') || 'alpha',
     scenario: params.get('scenario') || 'success',
   };
-  if (!profiles.has(context.profile) || !workspaces.has(context.workspace) || !scenarios.has(context.scenario)) {
-    throw new RequestError(400, 'invalid-context', 'Choose a supported demo profile, workspace, and scenario.');
+  if (!workspaces.has(context.workspace) || !scenarios.has(context.scenario)) {
+    throw new RequestError(400, 'invalid-context', 'Choose a supported demo workspace and scenario.');
   }
   return context;
 }
@@ -105,7 +103,7 @@ export function createSettingsServer({latency = 160} = {}) {
   }
 
   function recordFor(session, context) {
-    const key = `${context.profile}:${context.workspace}`;
+    const key = context.workspace;
     if (!session.records.has(key)) {
       session.records.set(key, {settings: initialSettings(context.workspace), version: 1, faults: new Set()});
     }
@@ -117,7 +115,7 @@ export function createSettingsServer({latency = 160} = {}) {
       settings: {...record.settings},
       version: record.version,
       canSave: context.scenario !== 'forbidden',
-      context: {profile: context.profile, workspace: context.workspace},
+      context: {workspace: context.workspace},
     };
   }
 
@@ -180,7 +178,7 @@ export function createSettingsServer({latency = 160} = {}) {
         const context = contextFrom(url.searchParams);
         const session = sessionFor(req, res);
         const record = recordFor(session, context);
-        const key = `${context.profile}:${context.workspace}`;
+        const key = context.workspace;
         const message = session.flash.get(key) || '';
         session.flash.delete(key);
         html(res, 200, context, record, {message, kind: message ? 'success' : 'ready'});
@@ -221,14 +219,14 @@ export function createSettingsServer({latency = 160} = {}) {
       if (path === '/settings' && req.method === 'POST') {
         checkOrigin(req);
         const params = new URLSearchParams(await body(req, 'application/x-www-form-urlencoded'));
-        const allowed = new Set(['profile', 'workspace', 'scenario', 'expectedVersion', 'displayName', 'email', 'notifications']);
+        const allowed = new Set(['workspace', 'scenario', 'expectedVersion', 'displayName', 'email', 'notifications']);
         for (const key of params.keys()) {
           if (!allowed.has(key) || params.getAll(key).length !== 1) {
             throw new RequestError(400, 'invalid-payload', 'Submit each supported settings field once.');
           }
         }
         const contextParams = new URLSearchParams();
-        for (const key of ['profile', 'workspace', 'scenario']) if (params.has(key)) contextParams.set(key, params.get(key));
+        for (const key of ['workspace', 'scenario']) if (params.has(key)) contextParams.set(key, params.get(key));
         const context = contextFrom(contextParams);
         const session = sessionFor(req, res);
         const record = recordFor(session, context);
@@ -241,7 +239,7 @@ export function createSettingsServer({latency = 160} = {}) {
           const version = /^[1-9]\d*$/.test(rawVersion) ? Number(rawVersion) : NaN;
           await pause();
           save(record, context, settings, version);
-          session.flash.set(`${context.profile}:${context.workspace}`, 'Settings saved.');
+          session.flash.set(context.workspace, 'Settings saved.');
           const destination = new URLSearchParams(context);
           res.writeHead(303, {Location: `/?${destination}`});
           res.end();

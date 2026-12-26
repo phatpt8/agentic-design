@@ -10,7 +10,7 @@ From the repository root, with dependencies installed:
 npm run example:settings
 ```
 
-Open [http://127.0.0.1:4175](http://127.0.0.1:4175). Use the page's example configuration to choose a startup/enterprise profile, workspace, and scenario, then open that example. These controls belong to the demonstration, not the account's editable settings.
+Open [http://127.0.0.1:4175](http://127.0.0.1:4175). Use the page's example configuration to choose a workspace and scenario, then open that example. These controls belong to the demonstration, not the account's editable settings.
 
 To use another port in a POSIX-compatible shell:
 
@@ -30,19 +30,19 @@ Use the printed address. Stop the process with **Ctrl+C**. Restarting clears sto
 
 | Scenario | Example URL | Expected behavior |
 | --- | --- | --- |
-| Success | `/?profile=startup&scenario=success` | Valid changes save and become the new baseline. |
-| Initial API load failure | `/?profile=startup&scenario=load-error` | First enhanced load fails; **Retry loading** can recover. Initial server-rendered data is still available without JavaScript. |
-| Save failure | `/?profile=startup&scenario=save-error` | First valid save fails; retain the draft and retry deliberately. |
-| Concurrent edit | `/?profile=enterprise&workspace=alpha&scenario=conflict` | First valid save encounters a newer server revision. Retain the draft; explicitly discard/reload before saving against the new baseline. |
+| Success | `/?scenario=success` | Valid changes save and become the new baseline. |
+| Initial API load failure | `/?scenario=load-error` | First enhanced load fails; **Retry loading** can recover. Initial server-rendered data is still available without JavaScript. |
+| Save failure | `/?scenario=save-error` | First valid save fails; retain the draft and retry deliberately. |
+| Concurrent edit | `/?workspace=alpha&scenario=conflict` | First valid save encounters a newer server revision. Retain the draft; explicitly discard/reload before saving against the new baseline. |
 | Unknown save outcome | Simulate a network interruption after submission. | Preserve the draft and reconcile through an explicit reload before another save; aborting a request does not undo a committed write. |
-| Permission denied | `/?profile=enterprise&workspace=alpha&scenario=forbidden` | The form is read-only and direct writes are rejected by the mock service. |
-| Another workspace | `/?profile=enterprise&workspace=beta&scenario=success` | Workspace-specific demo values remain separate. |
+| Permission denied | `/?workspace=alpha&scenario=forbidden` | The form is read-only and direct writes are rejected by the mock service. |
+| Another workspace | `/?workspace=beta&scenario=success` | Workspace-specific demo values remain separate. |
 
 Fault history is scoped to the demo session/context and scenario. Reopening the same scenario in the same session does not necessarily reset its first-failure counter. In a JavaScript-disabled page, load-failure simulation is API-specific; server POST errors still preserve submitted values and a successful POST redirects to a result page.
 
 ## Understand the boundary
 
-The same core contract applies to both profiles: load a resource/revision, edit and validate a draft, save one snapshot, preserve failures, and reconcile stale revisions. Enterprise adaptation adds visible context and permission/concurrency scenarios, rather than a different input component or weaker/stronger accessibility contract.
+There is one core contract: load a resource/revision, edit and validate a draft, save one snapshot, preserve failures, and reconcile stale revisions. Keep the default experience simple. Workspace, permission, and concurrency scenarios exercise the same safeguards; they do not select a different quality level.
 
 This is not a production account service. Workspace selection and cookie-backed fake state do not provide real authentication or tenant isolation. Replace the mock with the product's authorized, context-bound service; retain server validation and revision checks. Do not send sensitive account data to this example or infer that UI read-only state enforces access control.
 

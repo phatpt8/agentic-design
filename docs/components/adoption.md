@@ -1,29 +1,36 @@
-# Adopt the component system from startup to enterprise
+# Start simple, preserve product quality
 
-**Status:** Accepted adoption guidance. It describes how to qualify usage, not a claim that the current prototype is a complete enterprise component suite or a managed service.
+**Status:** Accepted adoption guidance. It describes how to qualify usage and evolve a product; it does not claim that every reference implementation has a stable support commitment or managed service behind it.
 
-Use the same [hierarchy](hierarchy.md), foundation rules, component contracts, and target evidence at every scale. Add coordination when reuse, change impact, operational constraints, or risk require it. A small team working on a critical journey can need stricter checks than a large team building a disposable prototype.
+Aim for the best-quality product with the simplest solution that fully serves the user's task. Use one [hierarchy](hierarchy.md), foundation, component contract, and evidence standard. Begin with a complete journey, then add abstraction, coordination, and infrastructure when an actual requirement justifies them.
 
-## Keep the quality floor; scale the coordination
+## Begin with a simple complete task
 
-| Concern | Small product team or startup | Multiple teams or enterprise |
+1. Identify the user's goal, existing environment, constraints, and meaningful success/failure outcomes.
+2. Reuse available native controls and component contracts. Keep product data and orchestration with their feature owner.
+3. Implement the necessary loading, validation, success, failure, and recovery behavior. Preserve semantics, accessibility, input, and appropriate security boundaries.
+4. Evaluate the actual journey in its supported environments, including its runtime/dependency cost. State checks performed and known gaps honestly.
+5. Improve from observed needs. Promote shared behavior, add ownership boundaries, or expand support only when reuse, impact, or risk requires it.
+
+Keep concise results and limitations for the task; persist additional artifacts only when requested or required. One person can fulfill several roles, provided accountability is clear. The required product behavior and quality checks stay consistent as responsibilities grow.
+
+## Add complexity for a demonstrated need
+
+| Need or trigger | Smallest useful response | Quality requirement |
 | --- | --- | --- |
-| Scope | Solve one real journey using available native controls/primitives and a small set of explicit product compositions. | Reuse that core; add domain extensions and patterns only for demonstrated shared needs. |
-| Ownership | One person can own design, implementation, review, and support responsibilities, with clear accountability. | Assign core/domain/product maintainers, cross-team review responsibilities, and consumer contacts. |
-| Distribution | Local/workspace consumption or a selected package path is sufficient when reproducible. | Qualify published artifacts, dependency ranges, release channels, upgrade windows, and support responsibilities. |
-| Customization | Keep the existing theme and document the few explicit overrides. | Control multi-brand/mode/density mappings through versioned contracts and target checks; do not assume the prototype implements these policies. |
-| Changes | Inspect the affected API/example, test the actual task, and communicate breaking changes. | Assess affected consumers, staged adoption, migration/deprecation windows, compatibility, and rollback. |
-| Evidence | Keep concise results and known gaps for the task; save artifacts only when requested or required. | Define required review/release evidence and retention/access policy for affected products; scale by risk. |
-| Feedback | Talk directly to users and fix task failures. | Combine representative research, accessibility evaluation, defect/support trends, and cross-product feedback. |
-
-Every path still needs meaningful semantics and labels, keyboard/input behavior, error recovery, appropriate security/data handling, and truthful compatibility claims. A company-size label does not waive those requirements or supply missing evidence.
+| Several consumers need the same behavior | Propose a shared component, pattern, or domain extension with an accountable maintainer. | Preserve a clear purpose, compatible contract, and tested consumer examples. |
+| Access or data varies by account/workspace | Integrate the existing trusted identity, authorization, and context-aware data/cache layer. | Enforce authority in the service and test denied access and cross-context separation. |
+| More brands, modes, locales, or targets are required | Add explicit mappings and content through the existing foundation and target profiles. | Evaluate the actual variants, native semantics, content, and fallbacks before advertising support. |
+| Changes affect more consumers | Define public versions, review responsibilities, migration/deprecation policy, and rollout/recovery. | Identify affected consumers and qualify compatibility rather than silently changing behavior. |
+| Distribution or deployment constraints change | Select a reproducible package/artifact path and release process suited to that constraint. | Test the artifact a consumer actually receives with its stated dependencies. |
+| Operational or regulatory requirements apply | Assign the required support, review, evidence, and data-retention responsibilities. | Meet the actual obligation and access/retention policy without collecting unnecessary data. |
 
 ## Follow one adoption path
 
 ```mermaid
 flowchart LR
     T["Select a real user task"] --> C["Verify available contracts and target"]
-    C --> L["Compose in the consuming product"]
+    C --> L["Compose the simplest complete solution"]
     L --> V["Evaluate the complete task"]
     V --> R{"Repeated need and accountable owner?"}
     R -->|"No"| P["Keep product ownership"]
@@ -33,9 +40,7 @@ flowchart LR
     U --> L
 ```
 
-For a startup settings form, start with the actual supported input/action contracts. Keep fetching, save status, and route integration in the feature. Test validation, errors, repeat submission, retained edits, focus, and no-JavaScript behavior where the chosen delivery can provide it.
-
-For an enterprise settings journey, keep that same interaction contract. Add only required domain behavior: for example, permission-sensitive actions, account/tenant-specific data and cache identity, multiple locales, or managed rollout. Authorization is enforced by the trusted service/backend; hiding a control is not an authorization boundary. Test denied/expired access and cross-context data separation where applicable. These are consumer integration requirements, not features supplied by the unstyled wrappers.
+The [settings-form pattern](../design-patterns/settings-form.md) demonstrates this path with native inputs, explicit save, retained drafts, validation, and recovery. Workspace scope, permission denial, and revision-conflict scenarios exercise the same contract when those conditions occur. A trusted service/backend enforces authorization; the UI reflects its result. These are normal product requirements, not separate editions of the form.
 
 ## Make promotion and release criteria explicit
 
@@ -57,12 +62,12 @@ An initial implementation may be available with explicit limitations while quali
 
 Shared core owns generic foundation/component rules. An optional domain extension owns genuinely reusable domain contracts. Products own business data, orchestration, and deployment. These ownership scopes can be directories in one repository; separate teams, registries, packages, or services are implementation choices.
 
-Each extension must identify its dependencies, compatible contract/target range, maintainer, known gaps, and migration policy. Preserve native semantics and base behavior when theming. Avoid `StartupButton`/`EnterpriseButton` identities or copying a contract merely to change branding. Carbon's [core and product-expression model](https://www.carbondesignsystem.com/getting-started/about-carbon) is a useful reference for sharing a foundation while allowing specialized layers; its implementation choices are not requirements for this project.
+Each extension must identify its dependencies, compatible contract/target range, maintainer, known gaps, and migration policy. Preserve native semantics and base behavior when theming. A branding change should use the existing component's supported styling or token mapping rather than copying its contract into a `BrandButton` variant. Carbon's [core and product-expression model](https://www.carbondesignsystem.com/getting-started/about-carbon) is a useful reference for sharing a foundation while allowing specialized layers; its implementation choices are not requirements for this project.
 
 Record an exception when a consumer deliberately diverges: reason, affected scope, owner, required checks, and review/expiry trigger. Do not promote private tenant details, permission checks, or application data clients into a generic component just because multiple screens use them.
 
 ## Current readiness and next proof
 
-The committed catalog currently provides initial web primitives and unstyled React native-control/content/feedback wrappers, with examples and targeted checks. Consult the [inventory](../architecture.md#available-and-proposed-capabilities) and canonical contracts for exact exports. The [settings form](../design-patterns/settings-form.md) supplies the first native-web task reference. This does not provide a broad qualified pattern suite, universal framework/native parity, guaranteed assistive-technology coverage, or managed enterprise operations.
+The committed catalog currently provides initial web primitives and unstyled React native-control/content/feedback wrappers, with examples and targeted checks. Consult the [inventory](../architecture.md#available-and-proposed-capabilities) and canonical contracts for exact exports. The [settings form](../design-patterns/settings-form.md) supplies the first native-web task reference. Broader pattern coverage, framework/native parity, assistive-technology qualification, and operational support still require their own implementation and evidence.
 
-The next proof is one evaluated consumer journey, followed by repeated use and an explicit support decision. Use the [agent evaluation guide](../agents/evaluations.md) for task success and model usage, and the [roadmap](../roadmap.md) for missing platform capabilities. Keep library regressions, agent effectiveness, and complete-product evaluation distinct.
+Use a real consumer journey to establish the next improvement, followed by repeated use and an explicit support decision. Use the [agent evaluation guide](../agents/evaluations.md) for task success and model usage, and the [roadmap](../roadmap.md) for missing platform capabilities. Keep library regressions, agent effectiveness, and complete-product evaluation distinct.

@@ -76,7 +76,7 @@ Run a local reference with native HTML/CSS/JavaScript, server validation, and no
 npm run example:settings
 ```
 
-Open [the settings example](http://127.0.0.1:4175). Edit profile values, save, and use **Try another scenario** to exercise load/save failures, revision conflicts, or read-only permission. Startup and enterprise profiles share the same core contract; enterprise adds explicit workspace scope and concurrency/permission demonstrations. All data is fake and held in local server memory, not a production account or authorization system.
+Open [the settings example](http://127.0.0.1:4175). Edit profile values, save, and use **Try another scenario** to exercise load/save failures, revision conflicts, or read-only permission. The default form stays simple while preserving validation, recovery, scoped data, and concurrency/permission safeguards. Add UI and integration complexity only when the task needs it. All data is fake and held in local server memory, not a production account or authorization system.
 
 Read the [technology-independent pattern contract](docs/design-patterns/settings-form.md) and [example instructions](examples/settings-form/README.md). Run `npm run test:settings` for the cross-browser/touch regression matrix after installing the Playwright engines described below. Stop the example server with **Ctrl+C** when finished.
 
@@ -258,7 +258,7 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 
 | Your task | Guide |
 | --- | --- |
-| Understand component levels and organizational adoption | [Hierarchy](docs/components/hierarchy.md) and [startup-to-enterprise adoption](docs/components/adoption.md) |
+| Understand component levels and organizational adoption | [Hierarchy](docs/components/hierarchy.md) and [simple-first adoption](docs/components/adoption.md) |
 | Choose or change technology | [Target profiles](docs/target-profiles.md) |
 | Understand design decisions and token roles | [Foundations](docs/foundation/README.md) |
 | Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |

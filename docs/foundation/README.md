@@ -41,6 +41,8 @@ A design decision, its implementation, and its evaluation have separate statuses
 5. Every token and component needs machine-readable names, descriptions, supported modes, and examples so agents can retrieve and apply it reliably.
 6. Component structure follows confirmed consumer context. Inspect the host project, ask about consequential unknowns, and choose target-specific file, runtime, loading, and state boundaries; folder names alone do not establish portability or bundle savings.
 
+**Simple first, one quality bar.** Start with the smallest complete solution to the user's task. Preserve accessibility, correctness, recovery, security boundaries, and measured performance as applicable; add components, state, services, and governance only when demonstrated requirements justify them. Company size does not define a product variant or a lower quality standard.
+
 ## Adopted defaults
 
 | Area | Decision | Implementation boundary |

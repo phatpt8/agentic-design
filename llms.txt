@@ -61,13 +61,13 @@ Documentation for Agentic Design, a technology- and language-independent concept
 ## Design Patterns
 
 - [Design patterns](docs/design-patterns/README.md): Reusable task contracts and current target-specific references.
-- [Settings form](docs/design-patterns/settings-form.md): Technology-independent validation/loading/save/recovery contract, runnable native-web mock service, startup/enterprise adaptations, and regression scope.
+- [Settings form](docs/design-patterns/settings-form.md): Technology-independent validation/loading/save/recovery contract, runnable native-web mock service, simple-first composition, and regression scope.
 
 ## Components
 
 - [Component overview](docs/components/README.md): Shared hierarchy, targets, categories, and current web component availability.
 - [Component hierarchy](docs/components/hierarchy.md): Foundations, primitive/composite contracts, patterns, product experiences, ownership, and independent classification/status axes.
-- [Startup-to-enterprise adoption](docs/components/adoption.md): One quality model with proportionate ownership, qualification, release, domain-extension, and migration practices.
+- [Simple-first adoption](docs/components/adoption.md): One product-quality bar, with ownership, qualification, release, domain extensions, and migrations added as actual requirements justify them.
 - [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
 - [Inputs](docs/components/categories/inputs.md): Actions and value entry; initial unstyled React wrappers and native HTML.
 - [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Initial native-first content atoms are available.

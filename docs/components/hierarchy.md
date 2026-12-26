@@ -1,8 +1,8 @@
 # Component hierarchy and ownership
 
-**Status:** Accepted organization and authoring rules. A level describes responsibility, not implementation availability, package maturity, company size, or accessibility certification.
+**Status:** Accepted organization and authoring rules. A level describes responsibility, not implementation availability, package maturity, or accessibility certification.
 
-Use one conceptual hierarchy for a prototype and a multi-product organization. Start with the smallest solution to the user's task, and add reusable layers when they create a real boundary. Keep shared meaning independent of language, framework, styling, and platform.
+Use one conceptual hierarchy for every product. Start with the smallest solution to the user's task, and add reusable layers when they create a real boundary. Keep shared meaning independent of language, framework, styling, and platform.
 
 ## Follow the dependency hierarchy
 
@@ -49,15 +49,15 @@ Promote a composition to a shared component when multiple consumers need the sam
 | Contract status | How settled is the specification? | Proposed, accepted, deprecated. |
 | Per-target delivery/evidence | What can a consumer actually use and rely on? | Not implemented, initial implementation with stated checks, or qualified scope with explicit support commitments. |
 
-Categories are a discovery index, not levels in a dependency tree. An item has one canonical specification and a primary category; other categories may link to it without duplicating its contract. Directory names such as `content/` and package entry names are implementation organization, not additional conceptual levels. A theme variant, controlled input, or enterprise consumer does not automatically create a new component identity.
+Categories are a discovery index, not levels in a dependency tree. An item has one canonical specification and a primary category; other categories may link to it without duplicating its contract. Directory names such as `content/` and package entry names are implementation organization, not additional conceptual levels. A theme variant, controlled input, or additional consumer does not automatically create a new component identity.
 
-Accepted authoring rules do not make all component contracts accepted, and an accepted contract does not prove every target is implemented. An initial wrapper with tests must not be labelled generally stable or enterprise-ready without an explicit support scope and the corresponding evidence. Use the existing [availability inventory](../architecture.md#available-and-proposed-capabilities), actual exports, and component-specific limits.
+Accepted authoring rules do not make all component contracts accepted, and an accepted contract does not prove every target is implemented. An initial wrapper with tests must not be labelled generally stable or production-ready without an explicit support scope and the corresponding evidence. Use the existing [availability inventory](../architecture.md#available-and-proposed-capabilities), actual exports, and component-specific limits.
 
 ## Walk one task through the hierarchy
 
 For an account settings journey, foundation rules supply text, spacing, focus, and content expectations. Available native input/action components express controls. The [settings-form pattern](../design-patterns/settings-form.md) documents validation and save/recovery with a native-web reference and explicit evaluation limits. The consumer's connected feature owns fetching, editing, saving, authorization, cache scope, and navigation.
 
-A startup can keep those responsibilities in one small feature folder with a named maintainer. An enterprise can distribute ownership across core, domain, and product teams. Both must preserve the same semantics, recovery, security boundary, and evidence honesty. Neither a large component count nor an extra wrapper creates enterprise readiness.
+Begin with one feature folder and a named maintainer when that expresses the task clearly. Add shared core, domain, or product ownership boundaries when reuse, impact, or risk requires them. Preserve the same semantics, recovery, security boundary, and evidence honesty throughout. Extra components and wrappers need a demonstrated purpose.
 
 ## Route agent work through the hierarchy
 
@@ -67,4 +67,4 @@ A startup can keep those responsibilities in one small feature folder with a nam
 4. Reuse an existing contract, compose locally, or propose a clearly scoped extension. Do not invent an unavailable component to complete the hierarchy.
 5. Report what is reused, what remains consumer-owned, which checks ran, and any unsupported capability. Persist additional evaluation records only when requested or required.
 
-Use [adoption and governance](adoption.md) for proportional startup-to-enterprise practices and the [component template](template.md) for the minimum contract information.
+Use [adoption and governance](adoption.md) to start simple and evolve from demonstrated product needs. Use the [component template](template.md) for the minimum contract information.

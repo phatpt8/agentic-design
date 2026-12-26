@@ -50,7 +50,7 @@ R4 is a cross-cutting prerequisite, not a phase to postpone until after generati
 
 ## Implemented reference and remaining platform work
 
-The [settings-form pattern](design-patterns/settings-form.md) now implements a human-authored native HTML/CSS/JavaScript reference, server validation/progressive POST, deterministic load/save faults, revision/permission handling, and automated regressions. Its startup and enterprise adaptations preserve the same task contract. Run `npm run example:settings` and `npm run test:settings`.
+The [settings-form pattern](design-patterns/settings-form.md) now implements a human-authored native HTML/CSS/JavaScript reference, server validation/progressive POST, deterministic load/save faults, revision/permission handling, and automated regressions. It starts with one simple form while preserving a single quality contract; add capabilities only for demonstrated user needs. Run `npm run example:settings` and `npm run test:settings`.
 
 This completes a concrete reference journey, not R5's future model-to-generated-artifact pipeline. The machine-readable intent model, capability negotiation, generator, automatic agent benchmark, production service integration, and other target implementations still require their own work and evidence. Use the reference as an acceptance fixture rather than marking those milestones complete.
 
