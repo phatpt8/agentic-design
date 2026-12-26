@@ -1,10 +1,10 @@
 # Default theme
 
-**Status:** Initial web token defaults. Studio can configure the listed theme values through a server-rendered form. Theme inheritance, component tokens, native mappings and theme switching are future work.
+**Status:** Accepted legacy web defaults within [foundation baseline 1.0](README.md). Studio configures the listed values through a server-rendered form. The accepted broader mode, density, typography, and interchange policies are documented separately; their resolver/UI and native mappings are not yet implemented.
 
 ## Theme hierarchy
 
-The intended design hierarchy is **reference values → semantic roles → component roles → platform implementation**. A theme supplies coordinated values, a mode supplies context-specific variations, and a component or platform may use a documented override. A future resolver must make the chosen value and its provenance inspectable; the current prototype does not implement this resolution pipeline.
+The accepted design hierarchy is **reference values → semantic roles → component roles → platform implementation**. A theme supplies coordinated values, a mode supplies context-specific variations, and a component or platform may use a documented override. A future resolver must implement the [accepted precedence](theming-and-modes.md#selection-and-override-policy) and make the value/provenance inspectable; the current prototype does not implement this resolution pipeline.
 
 ## Initial defaults
 
@@ -12,7 +12,7 @@ The intended design hierarchy is **reference values → semantic roles → compo
 | --- | --- | --- |
 | Web layout | Flexbox as the default composition approach | Project decision; other layout primitives remain available. |
 | Spacing and sizing scale | 4, 8, 12, 16, 24, 32 CSS px | Project decision; zero remains available when no space is required. These are reference sizes, not mandatory control dimensions. |
-| Corner radius scale | 4, 8, 12 CSS px | Project decision; interpreted `8x` in the request as 8px. |
+| Corner radius scale | 4, 8, 12 CSS px | Accepted reference scale. |
 | Layer order | Surface 0, modal 1300, notification 1400 | Project decision for ordering; modal and notification values follow MUI's modal and snackbar scale. |
 | Breakpoints | xs 0, sm 600, md 900, lg 1200, xl 1536 CSS px | MUI default theme. These are initial references, not device categories or mandatory layout thresholds. |
 | Motion duration | 150, 200, 250, 300 ms | MUI shortest, shorter, short and standard durations; the current editable base remains 200 ms. |
@@ -25,7 +25,7 @@ The existing editable defaults retain the current palette, 16px base spacing, 12
 
 Use the layer values as a coordinated set. CSS z-index operates within stacking contexts, and browser top-layer elements have their own rules; numerical order alone cannot guarantee overlay behavior. Notifications above a modal must not disrupt focus containment or expose inaccessible background interaction. Native adapters use their platform's presentation model rather than these CSS integers.
 
-Focus must be identifiable without relying on shadow alone. Check indicator and control contrast in actual contexts, use a visible outline, support forced colors, and respect reduced motion. Hover is supplemental and must not be required for touch or keyboard use. The proposed colors and shadows are starting values, not a conformance claim.
+Focus must be identifiable without relying on shadow alone. Check indicator and control contrast in actual contexts, use a visible outline, support forced colors, and respect reduced motion. Hover is supplemental and must not be required for touch or keyboard use. The colors and shadows are accepted starting values, not a conformance claim.
 
 ## MUI comparison and references
 

@@ -1,10 +1,16 @@
 # Content and language
 
-**Status:** Draft guidance. Product voice, terminology, localization support, and content governance remain open decisions.
+**Status:** Accepted content policy. Product-specific terminology, locale coverage, and approved translations are declared by each consumer; this policy does not establish a localization runtime or validated translations.
 
 ## Purpose
 
 Clear content helps people understand an interface, make decisions, and recover from problems. Design content alongside interaction and layout, with language that supports the user's task and works across platforms and locales.
+
+## Defaults and ownership
+
+Use a plain, factual, respectful voice with action-oriented labels and consistent terms. Documentation and standalone examples use English by default; application output inherits the consumer's explicit source locale and reviewed copy. Do not equate an English example with product locale support. Foundation maintainers own shared terminology; product/content owners approve domain language and translations.
+
+Keep messages in the host's existing localization/content layer. Declare source locale, supported locales, formatting rules, and fallback per target. Missing strings use the declared source-locale fallback and produce a diagnostic; missing legal, safety-critical, or task-critical content blocks a complete export until resolved. Never fabricate a translation or product fact to fill a gap. A new locale requires content review, script/font coverage, long-text/RTL checks as relevant, and accessible names/status/error evaluation.
 
 ## Writing for interfaces
 
@@ -29,8 +35,8 @@ Component contracts should identify required labels, descriptions, status and er
 
 An agent may propose copy or translations, but it should identify assumptions and content that requires product or language review. It must not treat a placeholder as an approved label, invent product facts, or claim a translation has been validated without evidence. Generated code should keep content localizable and preserve the association between controls and their instructions or errors.
 
-## Evaluation and open decisions
+## Evaluation and publication gates
 
-Review representative flows with real content, screen readers, enlarged text, long translations, and right-to-left layouts. Involve people familiar with the language and context where possible. Product voice, terminology ownership, supported locales, translation workflow, and fallback policy are not yet defined.
+Review representative flows with real content, screen readers, enlarged text, long translations, and right-to-left layouts. Involve people familiar with the language and context. Publish locale coverage and terminology ownership alongside the target's evidence; an agent-generated translation is a proposal until reviewed under the consumer's content process.
 
 See [typography](typography.md), [responsive layout and density](responsive-layout-and-density.md), and the [accessibility standard](../accessibility/README.md).

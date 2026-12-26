@@ -1,6 +1,6 @@
 # Agentic Design
 
-Documentation for Agentic Design, a technology- and language-independent concept for discussing interface intent with an agent. Default delivery profiles cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind, with other technologies selected around user needs. The current prototype includes foundation tokens and limited framework/layout integration. Documents describe draft decisions and targets; they do not establish accessibility conformance.
+Documentation for Agentic Design, a technology- and language-independent concept for discussing interface intent with an agent. Default delivery profiles cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind, with other technologies selected around user needs. The current prototype includes foundation tokens and limited framework/layout integration. The foundation has accepted defaults; proposed tooling and evaluated implementation are identified separately. These documents do not establish accessibility conformance.
 
 ## Getting Started
 
@@ -28,7 +28,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Foundations
 
-- [Foundation overview](docs/foundation/README.md): Scope, draft decisions, and open questions.
+- [Foundation overview](docs/foundation/README.md): Accepted baseline 1.0, adopted defaults, consumer overrides, and implementation boundaries.
+- [Foundation decision record](docs/decisions/0001-foundation-baseline.md): Rationale, alternatives, compatibility, and the separation between accepted policy and shipped capability.
 - [Principles and platforms](docs/foundation/principles-and-platforms.md): Shared principles and platform-specific responsibilities.
 - [Semantic HTML and browser trees](docs/foundation/semantic-html.md): Practical HTML/CSS examples, DOM/CSSOM and accessibility diagrams, live state, hiding, Shadow DOM, machine inspection, and cross-platform contracts.
 - [Platform adaptation](docs/foundation/platform-adaptation.md): Shared intent and implementation responsibilities for web, iOS, and Android.

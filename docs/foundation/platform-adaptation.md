@@ -1,6 +1,6 @@
 # Platform adaptation
 
-**Status:** Initial guidance. Web token output exists; platform generators and native adapters are not implemented.
+**Status:** Accepted adaptation and support policy. Web token output exists; platform generators and native adapters are not implemented.
 
 ## Purpose
 
@@ -28,7 +28,15 @@ For web output, follow [semantic HTML and browser-tree guidance](semantic-html.m
 
 ## iOS and Android
 
-Use platform-native accessibility semantics, controls and preference APIs where appropriate. Support text resizing, screen readers, touch targets, adaptive windows and system settings. An adapter must identify unsupported interactions or visual effects and provide an explicit, reviewed alternative. The framework, supported OS versions and exact native token mappings remain open decisions.
+Use platform-native accessibility semantics, controls and preference APIs where appropriate. Support text resizing, screen readers, touch targets, adaptive windows and system settings. An adapter must identify unsupported interactions or visual effects and provide an explicit, reviewed alternative. Framework and OS choices belong to the qualified target profile under the policy below.
+
+## Support qualification policy
+
+The initial delivery family is web; the default technology portfolio does not imply that every combination is implemented. Support is granted per capability and evaluated target profile, using the [architecture inventory](../architecture.md#available-and-proposed-capabilities).
+
+There is **no implicit project-wide minimum iOS or Android version** while no native adapter ships. This is a settled scope policy, not an instruction to guess a version later. Before native generation or a support claim, record the consumer's platform/framework, explicit minimum OS/SDK and dependencies, native token/unit and accessibility mappings, fallback behavior, and evaluated environments. If the consumer has not supplied a consequential constraint, ask before dependent implementation. A generic/universal component filename is not compatibility evidence.
+
+Publish only the tested profile range and known gaps. Re-evaluate the oldest supported environment and representative current environments when an adapter or dependency changes. Lowering a minimum requires new evidence; raising one requires a compatibility change and migration notice. Other native or non-web targets follow the same qualification policy, preserving shared intent and the user's selected language/toolchain.
 
 ## Validation and generation
 

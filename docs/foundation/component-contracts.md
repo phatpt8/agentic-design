@@ -1,6 +1,6 @@
 # Component contracts
 
-**Status:** Draft guidance. Human-readable specifications and initial implementations exist for Box, Container, Grid, and Stack. A versioned machine-readable contract format and registry are proposed.
+**Status:** Accepted authoring requirements. Human-readable specifications and initial implementations exist for Box, Container, Grid, and Stack. A versioned machine-readable component schema and registry still require implementation; this status does not mark proposed components as available.
 
 ## Purpose
 
@@ -41,7 +41,7 @@ For web implementations, document the native element, accessible-name source, cu
 
 Before selecting implementation files, acknowledge the consuming component's role, runtime/platform, build/resolver, data/state owner, and required states. Infer these from the project, ask when consequential context is missing, and preserve the technology-independent behavior contract. The [structure and bundling guide](component-structure.md) maps those decisions to target-specific conventions without requiring one folder tree across languages.
 
-A future shared model should represent contracts in a versioned, machine-readable form with stable identifiers and references to foundation tokens. An agent should surface ambiguity, explain proposed changes, and preserve the relationship between a requirement and its generated output. Generators must declare target and capability limitations. Exact schema, serialization, provenance, migration, and regeneration behavior remain open decisions.
+A future shared model must represent contracts in a versioned, machine-readable form with stable identifiers and references to foundation tokens. An agent surfaces ambiguity, explains proposed changes, and preserves the relationship between a requirement and its generated output. Generators declare target and capability limitations. The [accepted token/generation policy](tokens.md#accepted-interchange-and-generation-contract) defines provenance, compatibility, and legacy migration obligations; the broader component-schema serialization and existing-project merge implementation remain delivery design work under the [harness contract](../agents/ai-harness.md).
 
 A component satisfying its contract does not by itself establish accessibility or WCAG conformance for a complete page or product. Consumers remain responsible for composition, content, and end-to-end evaluation. See [interaction states](interaction-states.md), [design patterns](../design-patterns/README.md), and [conformance and evaluation](../accessibility/conformance.md).
 

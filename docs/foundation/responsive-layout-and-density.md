@@ -1,6 +1,6 @@
 # Responsive layout and density
 
-**Status:** Draft guidance. Initial web breakpoint references are defined in the [default theme](default-theme.md). Density presets and platform mappings remain open.
+**Status:** Accepted baseline 1.0. Web breakpoint references are implemented; named density selection and native mappings require implementation and target-specific evaluation.
 
 ## Purpose
 
@@ -17,7 +17,17 @@ Interfaces should adapt to the space, input methods, content, and preferences av
 
 ## Density
 
-Density expresses a deliberate balance between information visibility, readability, and ease of interaction. A future system may offer density presets for different workflows, but no preset names or values have been adopted.
+Adopt `comfortable` as the default and `compact` as explicit product/user opt-in. Density changes spacing and grouping, not required content, font scaling, or semantic behavior. Use these web reference values; minimum sizes grow for actual content and controls.
+
+| Reference | Comfortable | Compact |
+| --- | --- | --- |
+| Control padding, inline / block | 16 / 8 CSS px | 12 / 4 CSS px |
+| Field-group gap | 16 CSS px | 8 CSS px |
+| Section gap | 24 CSS px | 16 CSS px |
+| Non-interactive row minimum | 44 CSS px | 32 CSS px |
+| Page gutter | 16 CSS px base, 24 at `md` | Same |
+
+Standalone web action/input targets should remain at least 44×44 CSS px in either density; interactive rows grow to meet that policy and text needs. This is the project's preferred design target, not a claim that WCAG AA universally requires 44px. Inline links and other exceptions must satisfy the applicable [WCAG 2.5.8 rule](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html), whose general minimum is 24×24 CSS px with specified exceptions. Do not overlap enlarged hit regions. Native profiles use platform guidance: 44×44 pt on iOS/iPadOS and at least 48×48 dp on Android. [Apple accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility.md), [Android target sizes](https://developer.android.com/develop/ui/compose/accessibility/api-defaults).
 
 - Change spacing, row heights, and information grouping only where they improve the task. Avoid shrinking text merely to fit more content.
 - Preserve readable text, visible focus, adequate contrast, and appropriate target sizes across every density. A compact visual element can have a larger interactive target when the platform supports it.
@@ -30,8 +40,14 @@ A shared model should describe layout intent and density separately from platfor
 
 When a request leaves layout or density ambiguous, an agent should identify the content and constraints, propose a reasonable arrangement, and record assumptions. It must not infer that a compact layout permits smaller accessibility targets or removal of content.
 
-## Evaluation and open decisions
+## Breakpoint and container policy
 
-Evaluate representative content at narrow and wide widths, browser zoom and text scaling, long translations, right-to-left layouts, touch and keyboard input, and native window sizes. Check clipping, reading and focus order, and target sizes. The use of the initial breakpoint references, maximum content widths, grid rules, density options, and target-specific mappings remain open.
+Retain `xs=0`, `sm=600`, `md=900`, `lg=1200`, and `xl=1536` CSS px as the default viewport references. They are content thresholds, not device categories. The existing Container defaults to the `lg` reference; use its documented `maxWidth` contract and the same reviewed configuration for layout CSS and provider theme. Preserve the supported grid column set (1, 2, 3, 4, 6, 12) rather than inventing new runtime values. See the [layout contract](../components/layout/README.md).
+
+Consumer overrides must remain ordered, be recorded in the target profile, and pass reflow/content tests. Container-aware layouts are permitted where supported; they do not silently change the current viewport-based primitive contract. Native adapters map density intent to native units and interaction conventions, rather than treating CSS px as physical device measurements.
+
+## Evaluation and implementation gates
+
+Evaluate representative content at narrow and wide widths, browser zoom and text scaling, long translations, right-to-left layouts, touch and keyboard input, and native window sizes. Check clipping, reading/focus order, actual target geometry, and density changes without lost edits. Native mappings and density controls must pass those gates before their availability is advertised.
 
 See [spacing](spacing.md), [typography](typography.md), [content and language](content-and-language.md), and the [accessibility standard](../accessibility/README.md).

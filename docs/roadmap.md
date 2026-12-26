@@ -16,6 +16,8 @@ HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind remain the de
 
 The main gap is execution of the documented direction, rather than a lack of foundation prose. The [architecture inventory](architecture.md#available-and-proposed-capabilities) remains the source for current availability.
 
+The [foundation baseline](foundation/README.md) is now accepted policy. Palette/mode, typography, density, platform qualification, token interchange, and icon defaults are decided; implementation and evaluation of those decisions remain part of the milestones below.
+
 | Area | Present evidence | Gap to close |
 | --- | --- | --- |
 | Foundations | Studio, project-specific flat JSON, CSS exports, default theme, React/Vue providers. | Typed semantic/component references, diagnostic resolution, named modes, interoperability, migration. |
@@ -39,7 +41,7 @@ P0 establishes a credible first agent workflow. P1 makes that workflow dependabl
 | R3 | **P0: Implement the minimum versioned intent model and validator.** Separate shared requirements from target settings. | R0, lessons from R1/R2. | Parse/serialize/round-trip preserves intent; unknown references, unsupported capabilities, and required states produce actionable diagnostics; a legacy flat-token migration fixture is documented. | Model and adapter maintainers. |
 | R4 | **P0: Define the harness trust and action boundary.** Scope context, file/tool access, dependencies, private data, and output ownership. | R0; informs R1–R3. | Untrusted content cannot grant actions; output-root checks, bounded execution, secret/data handling, and consumer-edit conflicts have tests before project writes are enabled. | Harness/security and consumer owners. |
 | R5 | **P0: Deliver the settings-form export for one selected target.** Add only necessary controls and feedback. | R1–R4. | One runnable export demonstrates invalid input, correction, simulated save success/failure, retained edits, target checks, artifact manifest, and reviewed limitations. | Adapter and pattern maintainers. |
-| R6 | **P1: Resolve semantic tokens and modes with diagnostics.** Evaluate DTCG interchange and define theme precedence. | R3; required subsets may be pulled into R5. | Alias chains, missing/circular references, type/unit errors, scoped themes, mode initialization, and applied defaults are tested. Legacy values migrate without silently changing their meaning. | Token/theme maintainer. |
+| R6 | **P1: Implement the accepted token/mode policy with diagnostics.** Build DTCG interchange and the adopted theme precedence. | R3; required subsets may be pulled into R5. | Alias chains, missing/circular references, type/unit errors, scoped themes, mode initialization, and applied defaults are tested. Legacy values migrate without silently changing their meaning. | Token/theme maintainer. |
 | R7 | **P1: Make distribution reproducible.** Add packed-package consumers, supported-version matrix, CI, and release rules. | R1 and selected R5 profile; start basic checks earlier. | Clean consumers use only stated dependencies and artifacts; advertised versions have evidence; release/deprecation and license decisions are recorded. | Release and adapter maintainers. |
 | R8 | **P1: Prove portability with a second adapter.** Reuse the same intent and evaluate platform-specific mappings. | R3, R5, relevant R6/R7 work. | Differences and unsupported behavior are reported; shared state/recovery obligations survive; target-specific semantics and accessibility are assessed again. | Second-adapter maintainer. |
 | R9 | **P1: Expand patterns, modes, locales, and governance from observed need.** | Successful R2/R5 evaluation and consumer feedback. | A published pattern has an owner, maturity, supported scope, long-text/RTL/mode cases, runtime budgets, migration policy, and known gaps. | System owner with content/accessibility reviewers. |
@@ -138,9 +140,9 @@ Choose one maintained source or consistency checks for duplicated API facts. Cur
 
 Measure successful completion before optimizing model usage: invented APIs, broken behavior, or missing recovery are failures even when a run is cheap. Once correctness gates pass, compare context size, calls, latency, model-token usage, and human corrections. Use explicit budgets selected for the task; there is no universal safe token limit. The [context-efficiency guide](agents/context-efficiency.md) explains selective retrieval, and the [evaluation guide](agents/evaluations.md) defines task evidence.
 
-## Interoperability choices to evaluate
+## Adopted token interchange and optional integrations
 
-DTCG 2025.10 is a stable Community Group specification, not a W3C Recommendation. Its [Format module](https://www.designtokens.org/tr/2025.10/format/) addresses token interchange, and its [Resolver module](https://www.designtokens.org/tr/2025.10/resolver/) addresses contexts such as light and dark themes. Evaluate them at a token import/export boundary and record tested tool compatibility before claiming support. The broader design-intent model also needs task, behavior, content, and evidence concepts beyond tokens. [Specification status](https://www.designtokens.org/tr/2025.10/).
+Adopt DTCG 2025.10 at the token interchange boundary under the [accepted token policy](foundation/tokens.md#accepted-interchange-and-generation-contract). Its [Format](https://www.designtokens.org/tr/2025.10/format/) and [Resolver](https://www.designtokens.org/tr/2025.10/resolver/) are Community Group reports, not W3C Recommendations. Import/export, resolution, legacy migration, and tool-compatibility checks still need implementation. The broader intent model carries task, behavior, content, and evidence beyond tokens.
 
 A future MCP interface can expose a maintained catalog; discovery and validation must also work without requiring a particular transport or agent vendor. The [AI harness guide](agents/ai-harness.md) defines the proposed orchestration and trust boundary. Runtime-generated interface protocols are a separate optional integration decision from design-time artifact generation. Choosing either integration must not redefine shared intent.
 
@@ -150,7 +152,7 @@ For concrete comparisons, [shadcn's MCP documentation](https://ui.shadcn.com/doc
 
 - Select the first consumer, initial task acceptance criteria, output profile, and supported environment. The settings form above is a recommendation.
 - Assign ownership for model/contracts, adapters, evaluations, releases, content, and accessibility review.
-- Choose serialization/schema tooling, compatibility rules, prototype migration policy, and the initial token subset.
+- Select broader intent-model schema tooling and the first implementation subset under the accepted token compatibility/migration policy. Token interchange is already selected; this does not select the platform's implementation language.
 - Define model-provider data handling, context/tool budgets, file/action scope, and generation ownership.
 - Set measured release thresholds, manual evaluation scope, and the second adapter that will challenge portability assumptions.
 

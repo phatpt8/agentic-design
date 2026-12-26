@@ -1,5 +1,7 @@
 # Token architecture
 
+**Status:** Accepted token policy. DTCG interchange/resolution and the generation pipeline below are specified but not implemented. Current flat JSON/provider behavior remains unchanged.
+
 ## Purpose
 
 Tokens are named design decisions that connect design files, code, documentation, and agent workflows. A token must communicate its type, meaning, allowed modes, and source or derivation.
@@ -32,7 +34,7 @@ motion.panel.enter.duration
 
 ## Token record
 
-Each token should include:
+The conceptual record below describes information to maintain; it is not the literal DTCG serialization. Each token should include:
 
 - `name`, `type`, `value` or alias, `description`
 - `modes` or platform scope
@@ -41,7 +43,26 @@ Each token should include:
 - unit and conversion rule for numeric values
 - provenance and owner
 
-Prefer an interoperable token exchange format when tooling supports it. The Design Tokens Community Group format is a useful candidate, but it is a Community Group report rather than a W3C Recommendation; validate tool support before committing to it.
+## Accepted interchange and generation contract
+
+Adopt **DTCG 2025.10 Format and Resolver** as the token interchange boundary. They are stable Community Group reports, not W3C Recommendations. This selects the contract, while tool compatibility and conformance remain delivery checks. The broader design-intent model remains language-independent and carries task behavior, component contracts, ownership, and evidence outside token documents. [Format](https://www.designtokens.org/tr/2025.10/format/), [Resolver](https://www.designtokens.org/tr/2025.10/resolver/).
+
+Use standard `.tokens.json` documents, a resolver document for selected contexts, and a separate project manifest for revisions and artifact metadata. A token's nested path supplies its name; serialize types/values/descriptions as `$type`, `$value`, and `$description`, with `$deprecated` and namespaced `$extensions` where appropriate. Preserve unknown extensions. Do not wrap a Format document in custom `version`/`modes` fields and call it DTCG. Record the pinned interchange edition in the project manifest; the Resolver document follows its own required `version` field. `system` is an application preference selecting `light` or `dark`, not a third token mode.
+
+The accepted generation sequence is:
+
+1. Validate source documents and the requested target/context; surface applied defaults and incomplete required roles.
+2. Compose the selected context and overrides, resolve references, and check resulting types, units, and target capabilities.
+3. Generate to a fresh output location through the selected adapter; validate code, assets, semantics, and required states.
+4. Emit diagnostics and a manifest identifying source revision/content, contract/interchange and adapter versions, selected mode/profile, outputs, checks, and known gaps.
+
+Missing references, cycles, unsupported conversions, and lossy export block completion or require an explicit reviewed adaptation. Deterministic transformations must reproduce the same artifacts for the same inputs/toolchain. AI-assisted implementation retains provenance without promising identical model output. Each source may remain editable independently of its generated artifacts; consumer edits require an ownership/conflict policy before regeneration into existing files.
+
+Version token-bundle contracts, the broader model schema, adapters, and package APIs independently with explicit compatibility ranges. A breaking role meaning, public name, type, or interpretation needs a major contract revision and migration; compatible additions use a minor revision and value corrections use a patch only after their visual/behavior impact is reviewed. Preserve historical manifests; do not silently relabel old outputs or evidence.
+
+### Legacy compatibility
+
+Keep the current flat foundation/theme JSON and CSS variable names as the legacy contract. A future importer must detect that format explicitly, preserve supported values, report defaults/unknown or unsupported fields, and offer a reviewable migration to the adopted token contract. Do not relabel an existing export as DTCG or silently discard data. Until that implementation ships, use today's documented exports and providers.
 
 ## Themes and platform outputs
 
@@ -51,7 +72,7 @@ For agent use, publish a searchable token index, descriptions, allowed/forbidden
 
 ## Initial implementation
 
-Foundation Studio currently stores an editable set of base values locally and exports JSON or generated `--ad-*` CSS custom properties. The React and Vue providers apply the same variables to a subtree. Their shared normalization and CSS mapping live in `src/tokens.js`; consuming libraries must map those variables to their own component or semantic roles. This initial JSON contract is project-specific and is not a DTCG-format export. Versioning, themes, component tokens, native outputs, and a shared persistence service remain open work.
+Foundation Studio currently stores an editable set of base values locally and exports JSON or generated `--ad-*` CSS custom properties. The React and Vue providers apply the same variables to a subtree. Their shared normalization and CSS mapping live in `src/tokens.js`; consuming libraries must map those variables to their own component or semantic roles. This JSON contract is project-specific and is not a DTCG-format export. The accepted versioning/mode/interchange policies require implementation; semantic/component token resolution, native outputs, and shared persistence remain delivery backlog.
 
 ## Intended resolution and current input behavior
 

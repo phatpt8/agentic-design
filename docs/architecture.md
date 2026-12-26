@@ -4,6 +4,8 @@ This guide separates the working prototype from the proposed platform. Use the l
 
 The [prioritized roadmap](roadmap.md) records the current gap assessment and delivery gates. Agents should start with the [task-oriented guide](agents/README.md); integration owners can use the [proposed harness boundary](agents/ai-harness.md).
 
+The [accepted foundation baseline](foundation/README.md) settles default palette/modes, typography, density, platform qualification, token interchange, and icon policy. Acceptance is a design decision; the inventory below continues to describe actual implementation. In particular, adopted DTCG interchange and mode precedence do not imply that their resolver or UI has shipped.
+
 ## Conceptual boundary
 
 The shared design language is independent of programming language, UI framework, styling system, and platform. Conversation captures user needs and design intent; a selected target profile determines how that intent becomes artifacts. React/Vue providers and the current JavaScript/TypeScript code are implementation examples. The platform can evolve to other languages or technologies according to user needs.

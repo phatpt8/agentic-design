@@ -1,5 +1,7 @@
 # Principles and platform model
 
+**Status:** Accepted foundation principles. See [baseline 1.0](README.md) for default values and [platform qualification](platform-adaptation.md#support-qualification-policy) for the distinction between policy and evaluated support.
+
 ## Principles
 
 1. **Meaning before appearance.** Name tokens by role (`text.primary`, `surface.canvas`, `feedback.critical`) so a value can change without changing its meaning.

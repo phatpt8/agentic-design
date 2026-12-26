@@ -1,6 +1,6 @@
 # Interaction states
 
-**Status:** Draft guidance. States and examples describe a shared vocabulary, not implemented components.
+**Status:** Accepted shared state vocabulary. States and examples define authoring requirements; they do not establish implemented component availability.
 
 ## Purpose
 

@@ -22,6 +22,8 @@ These are composable choices. Tailwind is a styling option, not a substitute for
 
 A proposed target profile records the platform, output language, framework or no-framework choice, styling strategy, relevant versions, existing project conventions, dependency constraints, artifact format, and validation tools. Keep these fields separate from shared design intent. The exact serialization is an open implementation decision.
 
+The target-profile serialization is separate from the [adopted DTCG token interchange](foundation/tokens.md#accepted-interchange-and-generation-contract). Follow [support qualification](foundation/platform-adaptation.md#support-qualification-policy): native profiles need explicit minimum OS/framework ranges and evaluated capabilities before support is advertised; the shared core has no implicit native OS floor.
+
 For component creation, also establish execution runtime (server/browser/native), router and rendering mode, bundler/resolver, public package entry points, data/cache and state ownership, and loading/cleanup requirements. Confirm these from the consuming project and ask about consequential unknowns before choosing an architecture. The [component structure guide](foundation/component-structure.md) provides the common checklist and technology-specific branches; these implementation decisions do not constrain the shared design language.
 
 ```mermaid

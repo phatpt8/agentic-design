@@ -1,6 +1,6 @@
 # Reference systems and standards
 
-This is a research index for the foundation drafts. Official references are preferred; recheck evolving platform documentation when implementation begins.
+This is the reference index for the accepted [foundation baseline](README.md). References inform the decisions; they do not prove implementation compatibility. Recheck evolving platform documentation when implementing or qualifying an adapter.
 
 ## Reference systems
 
@@ -24,11 +24,12 @@ This is a research index for the foundation drafts. Official references are pref
 - [Apple Human Interface Guidelines: motion](https://developer.apple.com/design/human-interface-guidelines/motion) — motion intent and user comfort.
 - [Apple Human Interface Guidelines: materials](https://developer.apple.com/design/human-interface-guidelines/materials) — materials, blur, vibrancy, and accessibility settings.
 - [Android accessibility: views](https://developer.android.com/guide/topics/ui/accessibility/views) — accessibility implementation and touch target guidance.
-- [Design Tokens Community Group](https://www.w3.org/community/reports/) — token exchange format reports. These are Community Group reports, not W3C Recommendations.
+- [DTCG 2025.10 Format](https://www.designtokens.org/tr/2025.10/format/) and [Resolver](https://www.designtokens.org/tr/2025.10/resolver/) — adopted token interchange contracts; Community Group reports, not W3C Recommendations.
+- [Lucide license](https://lucide.dev/license) — default web glyph family; retain applicable ISC and Feather-derived MIT notices.
 
 ## Synthesis
 
 - **shadcn/ui:** practical semantic CSS-variable layer and copyable component source; especially useful as a web implementation example.
 - **Material:** clear separation of reference, system, and component decisions plus platform guidance.
 - **Ant Design:** algorithmic derivation from seed values and extensive global/component-level theming.
-- **Proposed foundation:** semantic cross-platform contract with generated platform mappings, documented exceptions, and accessible fallbacks.
+- **Accepted foundation:** semantic cross-platform policy with qualified platform mappings, documented exceptions, and accessible fallbacks. Generation/resolution support is tracked separately in the [architecture inventory](../architecture.md).
