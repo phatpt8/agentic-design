@@ -6,7 +6,7 @@
 
 Spinner shows that an operation is in progress. It always includes visible text supplied by the caller, such as “Loading team”, so motion and color are not the only cues. The SVG ring is decorative and hidden from assistive technology. Spinner does not add a live role or move focus. For a meaningful dynamic announcement, mount a suitable live region before updating its contents; see [Alert](alert.md). Test announcement timing with the intended browser and assistive technology.
 
-Remove the spinner when the operation settles and provide appropriate success, failure, and recovery information in the surrounding flow. For measurable progress use a suitable progress contract instead; this component does not represent a percentage. Do not mount multiple competing announcements for the same operation.
+Remove the spinner when the operation settles and provide appropriate success, failure, and recovery information in the surrounding flow. For measurable progress use [Progress](progress.md) instead; this component does not represent a percentage. Do not mount multiple competing announcements for the same operation.
 
 ## Component API
 

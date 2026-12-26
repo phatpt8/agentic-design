@@ -534,3 +534,33 @@ test.describe('native avatar and spinner without JavaScript',()=>{
     await expect(page.locator('.ad-spinner__indicator')).toHaveCSS('animation-name','none');
   });
 });
+
+
+test('Progress and Skeleton expose native progress and hide placeholders',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/progress-skeleton`);
+  const progress=page.getByRole('progressbar',{name:'Upload progress'});
+  await expect(progress).toHaveAttribute('value','60');
+  await expect(progress).toHaveAttribute('max','100');
+  await expect(page.getByRole('progressbar',{name:'Preparing upload'})).not.toHaveAttribute('value');
+  await page.getByRole('button',{name:'Update progress'}).click();
+  await expect(progress).toHaveJSProperty('value',80);
+  const skeleton=page.getByTestId('skeleton');
+  await expect(skeleton).toHaveAttribute('aria-hidden','true');
+  await expect(skeleton).toHaveCSS('animation-name','none');
+  await expect(page.getByRole('status')).toHaveText('Loading project details');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(skeleton).toHaveCSS('animation-name','none');
+  await scan(page);
+});
+
+test.describe('native progress and skeleton without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('the label, value, and loading text remain available',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/progress-skeleton-example`);
+    await expect(page.locator('label[for=upload]')).toHaveText('Upload progress');
+    await expect(page.locator('progress#upload')).toHaveAttribute('value','60');
+    await expect(page.locator('progress#upload')).toHaveAttribute('max','100');
+    await expect(page.getByText('Loading project details')).toBeVisible();
+    await expect(page.locator('.ad-skeleton')).toHaveAttribute('aria-hidden','true');
+  });
+});

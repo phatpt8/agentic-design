@@ -10,6 +10,8 @@
 
 ## Component documents
 
+- [Progress](../feedback/progress.md) — a native determinate or indeterminate progress indicator.
+- [Skeleton](../feedback/skeleton.md) — a static, decorative loading placeholder.
 - [Spinner](../feedback/spinner.md) — a loading indicator with a visible label and reduced-motion support.
 - [Alert](../feedback/alert.md) — a static message with opt-in live-region semantics.
 

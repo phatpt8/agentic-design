@@ -16,3 +16,12 @@
 @media (prefers-reduced-motion: reduce) {
   .ad-spinner__indicator { animation: none; }
 }
+
+.ad-skeleton {
+  display: block;
+  width: 100%;
+  height: 1em;
+  border-radius: var(--ad-radius-4, 4px);
+  background-color: var(--ad-color-text-muted, #6b7280);
+  opacity: 0.2;
+}

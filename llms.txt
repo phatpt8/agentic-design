@@ -75,6 +75,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Navigation](docs/components/categories/navigation.md): Moving between locations; Link is available.
 - [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
 - [Avatar](docs/components/content/avatar.md): Native image with explicit alternative text.
+- [Progress](docs/components/feedback/progress.md): Native measurable or indeterminate progress.
+- [Skeleton](docs/components/feedback/skeleton.md): Static decorative loading placeholder.
 - [Spinner](docs/components/feedback/spinner.md): Labeled loading indicator with reduced-motion support.
 - [Icon](docs/components/content/icon.md): Consumer-supplied SVG wrapper with decorative and named semantics.
 - [Divider](docs/components/content/divider.md): Native horizontal thematic break.

@@ -1,6 +1,6 @@
 import {createRef} from 'react';
-import {Alert, Spinner} from 'agentic-design/feedback';
-import type {AlertProps, SpinnerProps} from 'agentic-design/feedback';
+import {Alert, Progress, Skeleton, Spinner} from 'agentic-design/feedback';
+import type {AlertProps, ProgressProps, SkeletonProps, SpinnerProps} from 'agentic-design/feedback';
 
 const ref = createRef<HTMLDivElement>();
 const props: AlertProps = {role:'status', children:'Saved'};
@@ -24,3 +24,27 @@ const spinnerProps: SpinnerProps = {label:'Loading projects'};
 <Spinner label="Loading">Other content</Spinner>;
 // @ts-expect-error the visible label is the accessible text
 <Spinner label="Loading" aria-label="Different label" />;
+
+const progressProps: ProgressProps = {id:'upload',value:60,max:100};
+const skeletonProps: SkeletonProps = {style:{width:'60%'}};
+<Progress {...progressProps} ref={createRef<HTMLProgressElement>()} />;
+<Progress aria-label="Loading" />;
+<Skeleton {...skeletonProps} ref={createRef<HTMLSpanElement>()} />;
+// @ts-expect-error numeric progress only
+<Progress value="60" />;
+// @ts-expect-error native progress determines its own ARIA value
+<Progress value={0.5} aria-valuenow={90} />;
+// @ts-expect-error native progress must remain visible to assistive technology
+<Progress aria-hidden />;
+// @ts-expect-error progress ref targets the progress element
+<Progress ref={createRef<HTMLDivElement>()} />;
+// @ts-expect-error decorative placeholders cannot contain text
+<Skeleton>Loading</Skeleton>;
+// @ts-expect-error decorative placeholders cannot receive focus
+<Skeleton tabIndex={0} />;
+// @ts-expect-error decorative placeholders cannot carry an accessible name
+<Skeleton aria-label="Loading" />;
+// @ts-expect-error decorative placeholders do not accept events
+<Skeleton onClick={() => {}} />;
+// @ts-expect-error a decorative placeholder cannot become editable
+<Skeleton contentEditable />;
