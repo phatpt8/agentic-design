@@ -10,6 +10,7 @@
 
 ## Component documents
 
+- [Badge](../content/badge.md) — a static inline label and initial unstyled React wrapper.
 - [Text](../content/text.md) — native text semantics and an initial unstyled React wrapper.
 
 See the [shared category direction](README.md#shared-direction) and [semantic HTML guide](../../foundation/semantic-html.md).

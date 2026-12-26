@@ -12,6 +12,7 @@
     "layout-types.tsx",
     "inputs-types.tsx",
     "harness-types.ts",
-    "content-types.tsx"
+    "content-types.tsx",
+    "feedback-types.tsx"
   ]
 }

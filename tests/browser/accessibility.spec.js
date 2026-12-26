@@ -450,3 +450,27 @@ test.describe('native content without JavaScript',()=>{
     await page.keyboard.press('Enter'); await expect(page).toHaveURL(`${base}/inputs.html`);
   });
 });
+
+
+test('Badge and Alert preserve static semantics and opt-in status updates',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/feedback`);
+  await expect(page.getByText('Draft',{exact:true})).toHaveJSProperty('tagName','SPAN');
+  await expect(page.getByTestId('static-message')).not.toHaveAttribute('role');
+  const status=page.getByRole('status'); await expect(status).toBeEmpty();
+  await page.getByRole('button',{name:'Save'}).click();
+  await expect(status).toHaveText('Changes saved.');
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  await scan(page);
+});
+
+test.describe('native static feedback without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('badge and message remain readable without a live region',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/feedback-example`);
+    await expect(page.getByText('Draft',{exact:true})).toBeVisible();
+    await expect(page.getByText('Review your changes before publishing.')).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    await expect(page.getByRole('status')).toHaveCount(0);
+  });
+});

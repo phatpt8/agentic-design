@@ -23,7 +23,7 @@ Keep native selection, focus and keyboard behavior; browser and operating-system
 
 ## React component API
 
-Import `Select` and its exported `SelectProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLSelectElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+Import `Select` and its exported `SelectProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLSelectElement` ref. See [shared API and rendering conventions](README.md#shared-api-and-rendering-conventions).
 
 | Prop | Type and default | Contract |
 | --- | --- | --- |
@@ -32,8 +32,6 @@ Import `Select` and its exported `SelectProps` type from `agentic-design/inputs`
 | `defaultValue`, `value` | `string \| number`; optional | Initial uncontrolled selection or React-controlled selection. |
 | `multiple`, `size` | `false`, `1`; optional | Single-select only; multiple selection is not supported. |
 | `required`, `disabled`, `onChange`, `aria-*` | Native React select attributes | Forwarded. |
-
-No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
 
 ## Native HTML example
 

@@ -20,3 +20,9 @@ export type LinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'> & { href: st
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, ...props }, ref: Ref<HTMLAnchorElement>) {
   return createElement('a', { ...props, href, ref });
 });
+
+/** A static inline label; meaning comes from its visible content and context. */
+export type BadgeProps = ComponentPropsWithoutRef<'span'>;
+export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(props, ref) {
+  return createElement('span', { ...props, ref });
+});

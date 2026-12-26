@@ -23,7 +23,7 @@ Associate help text and, after validation, an error with `aria-describedby`; use
 
 ## React component API
 
-Import `TextField` and its exported `TextFieldProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+Import `TextField` and its exported `TextFieldProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. See [shared API and rendering conventions](README.md#shared-api-and-rendering-conventions).
 
 | Prop | Type and default | Contract |
 | --- | --- | --- |
@@ -32,8 +32,6 @@ Import `TextField` and its exported `TextFieldProps` type from `agentic-design/i
 | `defaultValue`, `value` | `string \| number \| readonly string[]`; optional | Use `defaultValue` for uncontrolled input; `value` opts into React-controlled state. |
 | `required`, `disabled`, `readOnly` | `boolean`; optional | Preserve native validation and interaction. |
 | `autoComplete`, `onChange`, `aria-*` | Native React attributes | Forwarded. `children` and `dangerouslySetInnerHTML` are not accepted. |
-
-No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
 
 ## Native HTML example
 

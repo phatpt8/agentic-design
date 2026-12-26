@@ -10,6 +10,6 @@
 
 ## Component documents
 
-None yet.
+- [Alert](../feedback/alert.md) — a static message with opt-in live-region semantics.
 
 See the [shared category direction](README.md#shared-direction) and [accessibility patterns](../../accessibility/practical-patterns.md).

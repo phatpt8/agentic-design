@@ -95,6 +95,11 @@ For names, prefer the existing visible text or associated label. Avoid replacing
 
 React/Vue components must forward the attributes and events their contract promises; inspect their rendered elements. A Tailwind class names a visual utility, not a semantic role. Changing the output language must preserve purpose, relationships, names, states, and operation, as described in [component contracts](component-contracts.md). Follow [APG guidance](https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/) when a native control cannot meet the interaction need.
 
+### Shared web rendering
+
+Native HTML remains available without client-side JavaScript when the markup and any required server endpoint are available. Framework components need static or server-rendered markup for their initial content to be available without JavaScript; client-only interactions still require their supporting code. Apply component-specific semantics and test the rendered result in context.
+
+
 ## Read CSSOM and live state accurately
 
 CSSOM provides interfaces to stylesheets, rules, and declarations. The cascade, inheritance, layout context, and user preferences help determine the result. Inspect the layer that answers your question:

@@ -69,11 +69,13 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
 - [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
 - [Inputs](docs/components/categories/inputs.md): Actions and value entry; initial unstyled React wrappers and native HTML.
-- [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Text is available.
-- [Feedback](docs/components/categories/feedback.md): Status and outcomes; no component contracts yet.
+- [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Text and Badge are available.
+- [Feedback](docs/components/categories/feedback.md): Status and outcomes; Alert is available.
 - [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
 - [Navigation](docs/components/categories/navigation.md): Moving between locations; Link is available.
 - [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
+- [Badge](docs/components/content/badge.md): Static inline label and unstyled React wrapper.
+- [Alert](docs/components/feedback/alert.md): Static message with opt-in live-region roles and unstyled React wrapper.
 - [Text](docs/components/content/text.md): Native text semantics and initial unstyled React wrapper.
 - [Link](docs/components/content/link.md): Native navigation and initial unstyled React wrapper.
 - [Button](docs/components/button.md): Native action control and initial unstyled React wrapper.

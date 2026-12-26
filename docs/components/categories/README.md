@@ -7,8 +7,8 @@ Use these categories to find the smallest building block for a user's task. The 
 | Category | Purpose | Current component documentation |
 | --- | --- | --- |
 | [Inputs](inputs.md) | Start actions or enter values. | Native HTML and initial unstyled React wrappers; see the category for available component contracts. |
-| [Data display](data-display.md) | Present content and relationships. | [Text](../content/text.md): native HTML and an unstyled React wrapper. |
-| [Feedback](feedback.md) | Communicate status and outcomes. | None yet. |
+| [Data display](data-display.md) | Present content and relationships. | [Text](../content/text.md) and [Badge](../content/badge.md): native HTML and unstyled React wrappers. |
+| [Feedback](feedback.md) | Communicate status and outcomes. | [Alert](../feedback/alert.md): native HTML and an unstyled React wrapper. |
 | [Surfaces](surfaces.md) | Group content on a visual surface. | None yet. |
 | [Navigation](navigation.md) | Move between locations. | [Link](../content/link.md): native HTML and an unstyled React wrapper. |
 | [Layout](../layout.md) | Arrange and size content. | [Box](../layout/box.md), [Container](../layout/container.md), [Grid](../layout/grid.md), and [Stack](../layout/stack.md): initial React and HTML/CSS web implementations. |

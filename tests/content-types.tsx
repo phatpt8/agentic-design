@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Link, Text } from 'agentic-design/content';
-import type { LinkProps, TextProps } from 'agentic-design/content';
+import { Badge, Link, Text } from 'agentic-design/content';
+import type { BadgeProps, LinkProps, TextProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -27,3 +27,9 @@ const missingAs: TextProps<'p'> = { children: 'Paragraph' };
 <Text as="p" ref={anchorRef}>Wrong ref</Text>;
 // @ts-expect-error an anchor ref must target an anchor
 <Link href="/help" ref={paragraphRef}>Help</Link>;
+
+const badgeRef = createRef<HTMLSpanElement>();
+const badgeProps: BadgeProps = {children: 'New', title: 'New item'};
+<Badge ref={badgeRef} {...badgeProps} />;
+// @ts-expect-error a badge ref points to an HTML span
+<Badge ref={createRef<SVGSVGElement>()}>New</Badge>;

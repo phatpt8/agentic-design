@@ -22,7 +22,7 @@ Use native focus and keyboard interaction; keyboard details can vary by browser,
 
 ## React component API
 
-Import `Radio` and its exported `RadioProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+Import `Radio` and its exported `RadioProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. See [shared API and rendering conventions](README.md#shared-api-and-rendering-conventions).
 
 | Prop | Type and default | Contract |
 | --- | --- | --- |
@@ -30,8 +30,6 @@ Import `Radio` and its exported `RadioProps` type from `agentic-design/inputs` a
 | `defaultChecked`, `checked` | `boolean`; optional | Initial uncontrolled state or React-controlled state. |
 | `required`, `disabled`, `onChange`, `aria-*` | Native React input attributes | Forwarded; `type` is fixed to `radio`. |
 | `children`, `dangerouslySetInnerHTML` | Not accepted | The input is a void element; use a separate label. |
-
-No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
 
 ## Native HTML example
 

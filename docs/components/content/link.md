@@ -38,4 +38,4 @@ export function HelpLink() {
 }
 ```
 
-Replace `/help` with a real destination. A native link works without JavaScript; React pages need static or server-rendered markup for that experience. See the [standalone example](../../../examples/content.html).
+Replace `/help` with a real destination. See the [shared web rendering guidance](../../foundation/semantic-html.md#shared-web-rendering) and [standalone example](../../../examples/content.html).

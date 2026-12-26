@@ -1,6 +1,10 @@
 # Native input contracts: shared rules
 
-**Status:** Initial unstyled React web implementations of `TextField`, `Checkbox`, `Radio`, and `Select`, plus a standalone native HTML example. Complex composite widgets, custom option popups, Vue components and native-platform adapters are outside this implementation. Browser/version and assistive-technology support matrices remain open; no conformance is claimed.
+**Status:** Initial unstyled React web form atoms and a standalone native HTML example. Complex composite widgets, custom option popups, Vue components and native-platform adapters are outside this implementation. Browser/version and assistive-technology support matrices remain open; no conformance is claimed.
+
+## Shared API and rendering conventions
+
+HTML uses native attribute casing; React uses names such as `className`, `htmlFor`, and `defaultValue`. The current React input wrappers are unstyled and forward their documented native attributes, events, and element refs. Consumers provide labels, accessible context, and any theme styling. See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering) for JavaScript-free behavior; forms also need a working server endpoint.
 
 ## Use the React controls
 

@@ -37,4 +37,4 @@ export function StatusText() {
 }
 ```
 
-Native HTML is usable without JavaScript. React output needs static or server-rendered markup for a JavaScript-free page. See the [standalone example](../../../examples/content.html).
+See the [shared web rendering guidance](../../foundation/semantic-html.md#shared-web-rendering) and [standalone example](../../../examples/content.html).
