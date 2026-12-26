@@ -4,7 +4,7 @@ Describe the interface you need, refine its design decisions with an agent, and 
 
 The core describes **intent**: user goals, content, behavior, accessibility, and design decisions. A separate target profile selects the platform, language, framework, and styling. HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default delivery direction; other technologies can be selected as needs evolve.
 
-**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. The shared intent model, structured registry, integrated agent harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
+**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. An initial local AI workflow accepts a separately supplied model adapter. The shared intent model, structured registry, Studio-integrated harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
 
 ## License
 
@@ -41,6 +41,14 @@ Open [Foundation Studio](http://127.0.0.1:4173) in your browser. To make your fi
 You now have a foundation export you can inspect and reuse. Continue with [an agent](#working-with-agents), [plain HTML/CSS](#use-the-layout-primitives), or [React/Vue](#react-and-vue-integration). Stop the local server with **Ctrl+C** when finished.
 
 ## Working with agents
+
+The initial local AI workflow can ask focused questions and return copyable web code using your own adapter:
+
+```sh
+npm run harness -- --adapter /absolute/path/to/adapter.mjs
+```
+
+No model provider is bundled or selected automatically. An adapter is trusted executable code that can transmit the goal, answers, and foundation context to its configured service. Generated code is not executed or checked by the harness. See the [harness guide](docs/agents/ai-harness.md) for the adapter contract, optional JSON overrides, and limitations.
 
 Use your existing coding agent with access to this repository and the consuming project. Start with [llms.txt](llms.txt) and the [agent guide](docs/agents/README.md), then retrieve only the contracts relevant to the task. Studio currently provides controls and exports; conversation happens in your chosen agent tool.
 
@@ -230,6 +238,6 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 | Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |
 | Compose a complete task | [Design patterns](docs/design-patterns/README.md), whose published catalog is currently empty |
 | Make agents use less context | [Context and model-token efficiency](docs/agents/context-efficiency.md) |
-| Build agent orchestration | [Proposed AI harness](docs/agents/ai-harness.md) |
+| Build agent orchestration | [AI harness](docs/agents/ai-harness.md) |
 | Measure agent success and cost | [Agent evaluations](docs/agents/evaluations.md) |
 | Plan the next platform milestone | [Prioritized roadmap](docs/roadmap.md) |

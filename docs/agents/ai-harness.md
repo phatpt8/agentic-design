@@ -1,10 +1,30 @@
 # Design an AI harness for Agentic Design
 
-**Status:** Proposed architecture and operating contract. Foundation Studio does not currently include this harness, a model provider integration, a machine-readable registry, or a generation service. Use the existing [architecture status](../architecture.md#available-and-proposed-capabilities) to identify working capabilities.
+**Status:** An initial in-memory workflow and local CLI are available. They require a separately supplied model adapter; no provider integration, automatic output checks, or Studio conversation interface is included. The broader architecture below remains proposed. See [architecture status](../architecture.md#available-and-proposed-capabilities).
 
 An AI harness is the application around a model: it supplies relevant context, selects permitted tools, validates proposals, manages state and budgets, and records results. This guide is for harness implementers and agents operating within one. Its core contract is independent of model provider, framework, platform, programming language, and transport.
 
 Start with the [agent entry point](README.md), [context-efficiency guide](context-efficiency.md), and [prioritized roadmap](../roadmap.md). A local CLI, desktop agent, or hosted application can implement the same boundaries. MCP or another transport may expose tools; a transport does not define the design model or confer authority to execute an action.
+
+## Run the initial workflow
+
+The local CLI accepts an explicitly supplied, trusted JavaScript adapter and starts with the repository foundation and default tokens. Optionally pass JSON files containing foundation values and theme overrides:
+
+```sh
+npm run harness -- --adapter /absolute/path/to/adapter.mjs --tokens /path/to/values.json --theme /path/to/theme.json
+```
+
+Both JSON options are optional; their shapes match `FoundationValues` and `FoundationTheme` in `src/harness/index.d.ts`. Studio does not currently export these JSON files. The CLI asks for a goal, presents one question at a time when the adapter requests clarification, and displays the returned HTML, CSS, and JavaScript. It does not choose a provider, run generated code, write output files, or verify accessibility. Check the result in its intended environment before use. The harness keeps the conversation in memory; the adapter or its service may have different retention practices.
+
+The adapter module must export an object named `adapter` with an async `complete(request)` function. It receives the instructions, goal, foundation guidance and normalized tokens, and conversation messages. Return an object or JSON string with one of these shapes:
+
+```js
+{ kind: 'question', question: 'What should happen on submission?' }
+{ kind: 'blocked', reason: 'The requested target is not supported.' }
+{ kind: 'result', summary: '...', html: '...', css: '...', js: '', limitations: [] }
+```
+
+An adapter is executable local code with the permissions of your user account, not a sandbox. Only load a module you trust. It receives your goal, answers, and foundation context and may send them to a remote service; review its provider and privacy settings before use. No adapter or model is bundled. The public `agentic-design/harness` API exposes `createSession` and `advance`; Node applications can use `agentic-design/harness/node` to load the local foundation guidance. The implementation validates response shape and token overrides, but it does not establish that model output is correct, safe, or accessible.
 
 ## Start simple and discover the need
 
@@ -67,7 +87,7 @@ Changing the target profile, accepted intent, dependency set, or relevant contra
 
 ## Illustrative first task
 
-This example describes a possible harness interaction, not an implemented service, schema, or API:
+This example illustrates a possible interaction; the actual questions and output depend on the configured adapter:
 
 ```text
 User: I need a simple contact form for a new web page.
@@ -77,7 +97,7 @@ Agent: Which endpoint and validation requirements should I use?
 User: POST /contact; require a valid email address.
 ```
 
-The agent retrieves only the relevant foundation and [input category](../components/categories/inputs.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a claim that a form generator is available.
+The agent retrieves only the relevant foundation and [input category](../components/categories/inputs.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
 
 ## Report an honest outcome
 

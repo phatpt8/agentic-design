@@ -24,7 +24,7 @@ Default targets cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and 
 | TextField, Checkbox, Radio, Select | `src/inputs/index.ts`, `examples/inputs.html` | Initial unstyled React native-control wrappers and standalone HTML example; consumers supply labels, group semantics, form handling, and styling. |
 | Component specifications | [Layout catalog](components/layout/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
 | Conversation, shared project model, generators | [Roadmap](roadmap.md) | Proposed; no collaborative project persistence or native generators are implemented. |
-| Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | Documented operating guidance and proposed contracts; no harness, registry service, model router, or automated agent benchmark runner is shipped. |
+| Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | An initial in-memory workflow and CLI accept a separately supplied model adapter. No provider, Studio conversation, registry service, model router, or automated agent benchmark runner is shipped. |
 | Accessibility | [Evaluation process](accessibility/conformance.md) | WCAG 2.2 AA is a target; formal conformance has not been established. |
 
 The declared peer ranges are React `>=18` and Vue `>=3`; a declared range is not evidence that every included version has been tested. The package is private and is currently consumed locally.

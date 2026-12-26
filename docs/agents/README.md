@@ -2,7 +2,7 @@
 
 Use this guide to find a supported solution, retrieve only the relevant guidance, and return a verified result with clear limitations. It is for coding and design agents, the people directing them, and harness owners. A harness is the software around a model that manages context, tools, permissions, execution, and evaluation.
 
-**Status:** This is a working guide for the current prototype and a proposed contract for future tooling. The repository has documentation, Foundation Studio, token exports, React/Vue foundation providers, and initial React and standalone HTML/CSS layout primitives. It does not yet provide a machine-readable registry, agent query API, intent validator, generation service, or evaluation runner. See [architecture and availability](../architecture.md).
+**Status:** This is a working guide for the current prototype and a proposed contract for future tooling. The repository has documentation, Foundation Studio, token exports, React/Vue foundation providers, and initial React and standalone HTML/CSS layout primitives. An initial local harness can run with a separately supplied model adapter. It does not yet provide a bundled provider, Studio conversation, machine-readable registry, agent query API, intent validator, generation service, or evaluation runner. See [architecture and availability](../architecture.md).
 
 The shared design intent is independent of platform, language, framework, and styling. HTML/CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default portfolio; availability must be checked for the specific capability. Preserve the user's environment and choices. Other technologies require their own capability mappings and evidence.
 
@@ -40,6 +40,7 @@ These commands exist today. Run them from the repository root with its dependenc
 
 | Command | Observable result and scope |
 | --- | --- |
+| `npm run harness -- --adapter /path/to/adapter.mjs` | Runs the local foundation-first conversation with an explicitly supplied trusted adapter; see the [harness guide](ai-harness.md). |
 | `npm start` | Serves Foundation Studio at the local address printed by the server; default port 4173. |
 | `npm run build` | Compiles layout output and generates `dist/layout.css`. Required before using the standalone layout example. |
 | `npm run typecheck` | Checks the configured TypeScript source without emitting output. Its configured scope is not every JavaScript file. |

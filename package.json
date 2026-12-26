@@ -30,6 +30,14 @@
     "./inputs": {
       "types": "./dist/inputs/index.d.ts",
       "import": "./dist/inputs/index.js"
+    },
+    "./harness": {
+      "types": "./src/harness/index.d.ts",
+      "import": "./src/harness/index.js"
+    },
+    "./harness/node": {
+      "types": "./src/harness/context.d.ts",
+      "import": "./src/harness/context.js"
     }
   },
   "peerDependencies": {
@@ -50,7 +58,8 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.js",
     "test:a11y": "npm run build && playwright test",
-    "sync:studio": "node scripts/sync-studio.js"
+    "sync:studio": "node scripts/sync-studio.js",
+    "harness": "node scripts/harness.js"
   },
   "license": "MIT"
 }

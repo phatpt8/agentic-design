@@ -10,6 +10,7 @@
   },
   "include": [
     "layout-types.tsx",
-    "inputs-types.tsx"
+    "inputs-types.tsx",
+    "harness-types.ts"
   ]
 }
