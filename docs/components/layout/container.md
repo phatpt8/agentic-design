@@ -8,6 +8,8 @@ Container creates a centered boundary for a page or section, with a consistent i
 
 ## Props
 
+Defaults in this table describe the React wrapper. In standalone HTML, explicitly include `data-ad-max-width="lg"` to reproduce its default width constraint. The `.ad-container` class alone is fluid; an absent max-width attribute does not select `lg`. See the [native HTML example](#native-html).
+
 | Prop | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `as` | HTML element type | `div` | Select a semantic element when appropriate. |

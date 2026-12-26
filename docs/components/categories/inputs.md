@@ -5,7 +5,7 @@
 ## Design requirements
 
 - Use visible, programmatically associated labels and instructions. Group related controls when their relationship needs to be communicated.
-- Prefer native, uncontrolled values and standard form events, validation, reset, submission and `disabled` behavior. React integrations should support `defaultValue` or `defaultChecked` as appropriate without introducing unnecessary state. Controlled behavior needs a separately documented contract.
+- Prefer native, uncontrolled values and standard form events, validation, reset, submission and `disabled` behavior when they meet the task. The current React controls also forward their documented native controlled props (`value` or `checked`) for deliberate application-owned state; provide appropriate change handling or deliberate read-only behavior where supported, and do not mix or switch modes. Advanced managed form flows and composite widgets need their own contracts.
 - Preserve keyboard and touch operation, accessible names, error identification, focus and recovery. Keep native server-backed forms usable without JavaScript when the endpoint exists.
 - Use documented tokens and fallbacks; check contrast, focus visibility, target size, text resizing and forced colors in context. Native controls may vary across browsers and operating systems.
 

@@ -1,13 +1,28 @@
 # Components
 
-**Status:** Draft component standards. Initial layout primitives and unstyled React inputs are implemented; accessibility conformance is not claimed.
+**Status:** Accepted component authoring and organization rules. The catalog has initial web implementations with component-specific limits; this is not a blanket stable-support or accessibility-conformance claim.
 
-Components are reusable interface elements defined by their purpose, semantics, appearance, and behavior. Agentic Design starts with small **atoms**: focused building blocks that can be understood, used, and validated independently, then composed into more complex interfaces and patterns.
+Components are reusable interface elements defined by their purpose, semantics, appearance, and behavior. Agentic Design starts with focused primitives, sometimes called atoms, and composes them into reusable interactions and complete tasks when needed. The same concept applies to a startup and an enterprise.
 
 An atom should have one clear responsibility, a small and intuitive API, minimal runtime and dependencies, and behavior that follows the platform. Define it through a shared [component contract](../foundation/component-contracts.md), then provide target-specific implementation and evidence. Small does not mean stripping away accessible behavior or required states.
 
+## Hierarchy
+
+1. **[Foundations](../foundation/README.md)** define shared design roles, accessibility, content, and adaptation rules.
+2. **[Components](hierarchy.md#distinguish-primitive-and-composite-components)** provide primitive or coordinated composite UI contracts.
+3. **[Patterns](../design-patterns/README.md)** explain recurring task composition, states, sequence, and recovery. No complete patterns are published yet.
+4. **Product experiences** integrate those contracts with domain data, authorization, navigation, and complete journeys in the consuming product.
+
+Read the [hierarchy and ownership guide](hierarchy.md) for boundaries and examples. [Categories](categories/README.md) group components by purpose; targets, lifecycle, evidence, and ownership are separate dimensions. A connected product feature or an enterprise brand is not a new primitive category.
+
+## Adopt at your scale
+
+For a small product, start with one real task, available native controls/primitives, a clear feature owner, and focused end-to-end checks. For multi-team adoption, retain the same contract and add explicit shared ownership, qualified support ranges, release/migration practices, and domain extensions where needed. Use the [startup-to-enterprise adoption guide](adoption.md) to scale coordination by reuse and risk, while preserving the same quality requirements.
+
 ## Documentation
 
+- [Hierarchy and ownership](hierarchy.md) — levels, categories, target mappings, and lifecycle distinctions.
+- [Adoption and governance](adoption.md) — proportionate startup-to-enterprise practices and readiness gates.
 - [Component principles and requirements](principles.md) — semantics, accessibility, portability, theming, and quality requirements.
 - [Component naming](naming.md) — generic, clear names and compatibility guidance.
 - [API and implementation guidance](implementation.md) — target-specific APIs, language checks, default web profiles, and extensible deliverables.

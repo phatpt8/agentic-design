@@ -23,8 +23,6 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Architecture and status](docs/architecture.md): Implemented versus proposed capabilities, runtime flow, and acceptance gates.
 - [Agent discovery and evaluation](docs/components/agent-usage.md): Proposed component registry, retrieval workflow, and coding-agent evaluation criteria.
 
-## Platform Concept
-
 
 ## Foundations
 
@@ -66,7 +64,9 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Components
 
-- [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
+- [Component overview](docs/components/README.md): Shared hierarchy, targets, categories, and current web component availability.
+- [Component hierarchy](docs/components/hierarchy.md): Foundations, primitive/composite contracts, patterns, product experiences, ownership, and independent classification/status axes.
+- [Startup-to-enterprise adoption](docs/components/adoption.md): One quality model with proportionate ownership, qualification, release, domain-extension, and migration practices.
 - [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
 - [Inputs](docs/components/categories/inputs.md): Actions and value entry; initial unstyled React wrappers and native HTML.
 - [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Initial native-first content atoms are available.

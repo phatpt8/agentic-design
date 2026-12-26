@@ -4,7 +4,7 @@ Use this structure when a component is proposed. Do not mark a component as avai
 
 ## At a glance
 
-Start with a short table: purpose, when to use a different control, platform element or control, implementation status, supported targets, and known gaps. Make proposed APIs and tokens visibly distinct from shipped artifacts.
+Start with a short table: purpose, composition level, primary category, canonical contract, ownership scope, when to use a different control, platform element/control, contract status, per-target implementation/evaluated scope, and known gaps. Keep it proportional to the component. Make proposed APIs and tokens visibly distinct from shipped artifacts; follow the [hierarchy](hierarchy.md).
 
 ## Identity
 
@@ -12,6 +12,7 @@ Start with a short table: purpose, when to use a different control, platform ele
 - Explain the name and distinction from similar components using the [naming convention](naming.md).
 - User goal, intended use, and when to choose another element.
 - Supported targets, versions, and known limitations.
+- Distinguish specification status from delivery and support commitments for each target. Do not label an initial wrapper stable or enterprise-ready because its foundation policy is accepted. Record an actual owner or state that ownership is unassigned; do not invent one.
 
 ## Contract
 
@@ -36,3 +37,4 @@ Start with a short table: purpose, when to use a different control, platform ele
 - Acceptance criteria and validation for behavior, types, accessibility, responsive layouts, themes, and user preferences.
 - Test environments and evidence, including manual checks and known limitations. Record artifact identity, target profile, states/themes, browser/OS/assistive-technology versions, expected/observed outcomes, evaluator, date, and retest owner using the [maintenance template](../accessibility/maintenance.md#evidence-and-defect-templates).
 - Change history, compatibility impact, and migration guidance.
+- For shared adoption, name the release/support owner, consumer impact, migration/deprecation and recovery plan, and any scoped exception. Use the [adoption gates](adoption.md#make-promotion-and-release-criteria-explicit); a small team can combine roles, while required behavior, accessibility, and evidence honesty remain unchanged.

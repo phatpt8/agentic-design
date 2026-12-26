@@ -18,7 +18,7 @@ All props are optional. `Responsive<T>`, `Space`, and `Radius` follow the [share
 | `paddingBlock` | `Responsive<Space>` | Unset | Override block padding. |
 | `margin` | `Responsive<Space>` | `'0'` | Margin on all sides. |
 | `display` | `Responsive<'block' \| 'flex' \| 'inline-flex'>` | `'block'` | Layout display mode. |
-| `width` | `Responsive<'auto' \| 'full'>` | `'auto'` | `full` maps to available inline width. |
+| `width` | `Responsive<'auto' \| 'full'>` | `'auto'` | `full` sets physical CSS `width: 100%`; it is not logical `inline-size`. |
 | `background` | `'transparent' \| 'surface'` | `'transparent'` | Surface role. |
 | `radius` | `Responsive<Radius>` | `'0'` | Corner radius role. |
 

@@ -4,7 +4,7 @@ Describe the interface you need, refine its design decisions with an agent, and 
 
 The core describes **intent**: user goals, content, behavior, accessibility, and design decisions. A separate target profile selects the platform, language, framework, and styling. HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default delivery direction; other technologies can be selected as needs evolve.
 
-**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. An initial local AI workflow includes an optional Codex CLI adapter. The shared intent model, structured registry, Studio-integrated harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
+**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React components with native HTML/CSS examples. An initial local AI workflow includes an optional Codex CLI adapter. The shared intent model, structured registry, Studio-integrated harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
 
 ## License
 
@@ -198,7 +198,7 @@ flowchart LR
     A --> O["Artifacts, checks and integration"]
 ```
 
-This diagram describes the proposed platform. Today's runtime consists of Studio, token exports, providers, and initial layout implementations. The [architecture](docs/architecture.md) separates implemented and proposed capabilities; the [prioritized roadmap](docs/roadmap.md) defines the first complete workflow and its acceptance gates.
+This diagram describes the proposed platform. Today's runtime consists of Studio, token exports, providers, initial web component implementations, and a local harness workflow. The [architecture](docs/architecture.md) separates implemented and proposed capabilities; the [prioritized roadmap](docs/roadmap.md) defines the first complete workflow and its acceptance gates.
 
 ## Accessibility regression checks
 
@@ -246,6 +246,7 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 
 | Your task | Guide |
 | --- | --- |
+| Understand component levels and organizational adoption | [Hierarchy](docs/components/hierarchy.md) and [startup-to-enterprise adoption](docs/components/adoption.md) |
 | Choose or change technology | [Target profiles](docs/target-profiles.md) |
 | Understand design decisions and token roles | [Foundations](docs/foundation/README.md) |
 | Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |
