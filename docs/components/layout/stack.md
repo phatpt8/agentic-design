@@ -29,13 +29,32 @@ Stack adds no interaction, role, or focus stop. Choose list semantics when child
 
 ## Usage
 
+### Native HTML
+
+Load the built `dist/layout.css` in the page; see the [layout setup](README.md). The layout does not require JavaScript.
+
+```html
+<div class="ad-stack" data-ad-gap-xs="8">
+  <p>First line</p>
+  <p>Second line</p>
+</div>
+```
+
+### React
+
 ```tsx
-// Import components from 'agentic-design/layout' and the layout stylesheet.
-<Stack as="section" aria-labelledby="actions-title" direction={{ xs: 'column', sm: 'row' }} gap="8" wrap>
-  <h2 id="actions-title">Actions</h2>
-  <button type="button">Save</button>
-  <button type="button">Cancel</button>
-</Stack>
+import { Stack } from 'agentic-design/layout';
+import 'agentic-design/layout.css';
+
+export function StackExample() {
+  return (
+    <Stack as="section" aria-labelledby="actions-title" direction={{ xs: 'column', sm: 'row' }} gap="8" wrap>
+      <h2 id="actions-title">Actions</h2>
+      <button type="button">Save</button>
+      <button type="button">Cancel</button>
+    </Stack>
+  );
+}
 ```
 
 ## Evaluation and open decisions

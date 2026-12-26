@@ -45,7 +45,9 @@ For plain HTML, use native `<button>` attributes. The optional React wrapper is 
 ```tsx
 import { Button } from 'agentic-design/inputs';
 
-<Button type="submit">Save changes</Button>
+export function SaveButton() {
+  return <Button type="submit">Save changes</Button>;
+}
 ```
 
 ### Pending operations

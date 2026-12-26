@@ -27,7 +27,14 @@ For plain HTML, use native `<label>` and its `for` attribute. The optional React
 ```tsx
 import { Label, Textarea } from 'agentic-design/inputs';
 
-<><Label htmlFor="message">Message</Label><Textarea id="message" name="message" rows={4} /></>
+export function MessageField() {
+  return (
+    <>
+      <Label htmlFor="message">Message</Label>
+      <Textarea id="message" name="message" rows={4} />
+    </>
+  );
+}
 ```
 
 Native labels and controls work without JavaScript in static or server-rendered HTML. Provide server behavior for form submission. No component-specific theme tokens are supplied; consumer styles must retain readable text and control focus visibility.

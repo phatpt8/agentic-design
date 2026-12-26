@@ -36,12 +36,32 @@ Box adds no role, accessible name, focusability, or keyboard behavior by default
 
 ## Usage
 
-```tsx
-// Import components from 'agentic-design/layout' and the layout stylesheet.
-<Box as="section" aria-labelledby="summary-title" padding={{ xs: '16', md: '24' }} background="surface" radius="8">
+### Native HTML
+
+Load the built `dist/layout.css` in the page; see the [layout setup](README.md). The layout does not require JavaScript.
+
+```html
+<section class="ad-box" data-ad-padding-xs="16" data-ad-background="surface"
+         aria-labelledby="summary-title">
   <h2 id="summary-title">Summary</h2>
   <p>Current information.</p>
-</Box>
+</section>
+```
+
+### React
+
+```tsx
+import { Box } from 'agentic-design/layout';
+import 'agentic-design/layout.css';
+
+export function BoxExample() {
+  return (
+    <Box as="section" aria-labelledby="summary-title" padding={{ xs: '16', md: '24' }} background="surface" radius="8">
+      <h2 id="summary-title">Summary</h2>
+      <p>Current information.</p>
+    </Box>
+  );
+}
 ```
 
 ## Evaluation and open decisions

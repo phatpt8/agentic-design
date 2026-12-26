@@ -49,13 +49,19 @@ Place this inside a form with a working server endpoint. The browser handles the
 ## React uncontrolled example
 
 ```tsx
-<>
-  <label htmlFor="display-name">Display name</label>
-  <input id="display-name" name="displayName" type="text" defaultValue="Alex" />
-</>
+import { TextField } from 'agentic-design/inputs';
+
+export function NameField() {
+  return (
+    <>
+      <label htmlFor="display-name">Display name</label>
+      <TextField id="display-name" name="displayName" defaultValue="Alex" />
+    </>
+  );
+}
 ```
 
-This example uses native JSX; the React wrapper is available as `TextField` from `agentic-design/inputs`. Ensure IDs remain unique when reused, and use an appropriate build/runtime setup. Changing props later does not make `defaultValue` a controlled current value.
+Ensure IDs remain unique when reused, and use an appropriate build/runtime setup. Changing props later does not make `defaultValue` a controlled current value.
 
 ## Acceptance and references
 

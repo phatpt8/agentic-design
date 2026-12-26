@@ -26,12 +26,31 @@ Gutters resolve from `--ad-space-*`. Width references use the configured `sm`, `
 
 ## Usage
 
-```tsx
-// Import components from 'agentic-design/layout' and the layout stylesheet.
-<Container as="main" maxWidth="lg" gutter={{ xs: '16', md: '24' }}>
+### Native HTML
+
+Load the built `dist/layout.css` in the page; see the [layout setup](README.md). The layout does not require JavaScript.
+
+```html
+<main class="ad-container" data-ad-max-width="lg" data-ad-gutter-xs="16">
   <h1>Overview</h1>
   <p>Page content.</p>
-</Container>
+</main>
+```
+
+### React
+
+```tsx
+import { Container } from 'agentic-design/layout';
+import 'agentic-design/layout.css';
+
+export function ContainerExample() {
+  return (
+    <Container as="main" maxWidth="lg" gutter={{ xs: '16', md: '24' }}>
+      <h1>Overview</h1>
+      <p>Page content.</p>
+    </Container>
+  );
+}
 ```
 
 ## Evaluation and open decisions

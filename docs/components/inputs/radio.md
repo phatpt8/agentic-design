@@ -50,16 +50,22 @@ Place this in a working form. The group starts unselected, and browser validatio
 ## React uncontrolled example
 
 ```tsx
-<fieldset>
-  <legend>Preferred format</legend>
-  <input id="format-text" type="radio" name="format" value="text" defaultChecked />
-  <label htmlFor="format-text">Text</label>
-  <input id="format-html" type="radio" name="format" value="html" />
-  <label htmlFor="format-html">HTML</label>
-</fieldset>
+import { Radio } from 'agentic-design/inputs';
+
+export function FormatOptions() {
+  return (
+    <fieldset>
+      <legend>Preferred format</legend>
+      <Radio id="format-text" name="format" value="text" defaultChecked />
+      <label htmlFor="format-text">Text</label>
+      <Radio id="format-html" name="format" value="html" />
+      <label htmlFor="format-html">HTML</label>
+    </fieldset>
+  );
+}
 ```
 
-This example uses native JSX; the React wrapper is available as `Radio` from `agentic-design/inputs`. Give repeated groups unique IDs and distinct names unless they intentionally belong to the same selection group and form owner.
+Give repeated groups unique IDs and distinct names unless they intentionally belong to the same selection group and form owner.
 
 ## Acceptance and references
 

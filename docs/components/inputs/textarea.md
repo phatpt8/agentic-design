@@ -30,8 +30,14 @@ The optional React wrapper is exported from `agentic-design/inputs` after `npm r
 ```tsx
 import { Label, Textarea } from 'agentic-design/inputs';
 
-<><Label htmlFor="message">Message (required)</Label>
-<Textarea id="message" name="message" rows={4} defaultValue="Initial text" required /></>
+export function MessageField() {
+  return (
+    <>
+      <Label htmlFor="message">Message (required)</Label>
+      <Textarea id="message" name="message" rows={4} defaultValue="Initial text" required />
+    </>
+  );
+}
 ```
 
 Browser editing, validation, reset, and form submission work without JavaScript with static or server-rendered markup and a working endpoint. A browser resets to its initial value. No component-specific theme tokens are supplied; consumers must test focus, contrast, resizing, and reflow in context.

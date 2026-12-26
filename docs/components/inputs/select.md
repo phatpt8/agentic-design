@@ -51,16 +51,22 @@ In a working form, the empty initial option requires a choice. Selection, native
 ## React uncontrolled example
 
 ```tsx
-<>
-  <label htmlFor="report-format">Report format</label>
-  <select id="report-format" name="format" defaultValue="text">
-    <option value="text">Text</option>
-    <option value="html">HTML</option>
-  </select>
-</>
+import { Select } from 'agentic-design/inputs';
+
+export function FormatSelect() {
+  return (
+    <>
+      <label htmlFor="format">Report format</label>
+      <Select id="format" name="format" defaultValue="text">
+        <option value="text">Text</option>
+        <option value="html">HTML</option>
+      </Select>
+    </>
+  );
+}
 ```
 
-This example uses native JSX; the React wrapper is available as `Select` from `agentic-design/inputs`. Give repeated instances unique IDs. `defaultValue` chooses an initial option; it does not maintain a controlled current value.
+Give repeated instances unique IDs. `defaultValue` chooses an initial option; it does not maintain a controlled current value.
 
 ## Acceptance and references
 

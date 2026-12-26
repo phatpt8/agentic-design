@@ -47,13 +47,19 @@ Inside a working form, checking this submits `productUpdates=yes`; leaving it un
 ## React uncontrolled example
 
 ```tsx
-<>
-  <input id="weekly" name="digest" type="checkbox" value="weekly" defaultChecked />
-  <label htmlFor="weekly">Send a weekly digest</label>
-</>
+import { Checkbox } from 'agentic-design/inputs';
+
+export function UpdatesCheckbox() {
+  return (
+    <>
+      <Checkbox id="updates" name="updates" value="yes" defaultChecked />
+      <label htmlFor="updates">Send me updates</label>
+    </>
+  );
+}
 ```
 
-This example uses native JSX; the React wrapper is available as `Checkbox` from `agentic-design/inputs`. Ensure repeated instances have unique IDs. `defaultChecked` is an initial state, not ongoing React state ownership.
+Ensure repeated instances have unique IDs. `defaultChecked` is an initial state, not ongoing React state ownership.
 
 ## Acceptance and references
 

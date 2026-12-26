@@ -27,13 +27,32 @@ This is visual layout, not an ARIA grid or a data table. Use a semantic table fo
 
 ## Usage
 
-```tsx
-// Import components from 'agentic-design/layout' and the layout stylesheet.
-<Grid as="ul" columns={{ xs: 1, md: 2, lg: 3 }} gap="16">
+### Native HTML
+
+Load the built `dist/layout.css` in the page; see the [layout setup](README.md). The layout does not require JavaScript.
+
+```html
+<ul class="ad-grid" data-ad-columns-xs="1" data-ad-columns-md="2" data-ad-gap-xs="16">
   <li>First item</li>
   <li>Second item</li>
-  <li>Third item</li>
-</Grid>
+</ul>
+```
+
+### React
+
+```tsx
+import { Grid } from 'agentic-design/layout';
+import 'agentic-design/layout.css';
+
+export function GridExample() {
+  return (
+    <Grid as="ul" columns={{ xs: 1, md: 2, lg: 3 }} gap="16">
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </Grid>
+  );
+}
 ```
 
 ## Evaluation and open decisions
