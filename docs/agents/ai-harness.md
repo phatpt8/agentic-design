@@ -1,6 +1,6 @@
 # Design an AI harness for Agentic Design
 
-**Status:** An initial in-memory workflow and local CLI are available. They require a separately supplied model adapter; no provider integration, automatic output checks, or Studio conversation interface is included. The broader architecture below remains proposed. See [architecture status](../architecture.md#available-and-proposed-capabilities).
+**Status:** An initial in-memory workflow and local CLI are available. A Codex CLI adapter is included and must be explicitly selected; no automatic output checks or Studio conversation interface is included. The broader architecture below remains proposed. See [architecture status](../architecture.md#available-and-proposed-capabilities).
 
 An AI harness is the application around a model: it supplies relevant context, selects permitted tools, validates proposals, manages state and budgets, and records results. This guide is for harness implementers and agents operating within one. Its core contract is independent of model provider, framework, platform, programming language, and transport.
 
@@ -8,13 +8,13 @@ Start with the [agent entry point](README.md), [context-efficiency guide](contex
 
 ## Run the initial workflow
 
-The local CLI accepts an explicitly supplied, trusted JavaScript adapter and starts with the repository foundation and default tokens. Optionally pass JSON files containing foundation values and theme overrides:
+The local CLI starts with the repository foundation and default tokens. Use the included Codex CLI adapter with an installed, signed-in Codex CLI:
 
 ```sh
-npm run harness -- --adapter /absolute/path/to/adapter.mjs --tokens /path/to/values.json --theme /path/to/theme.json
+npm run harness -- --adapter scripts/codex-adapter.js
 ```
 
-Both JSON options are optional; their shapes match `FoundationValues` and `FoundationTheme` in `src/harness/index.d.ts`. Studio does not currently export these JSON files. The CLI asks for a goal, presents one question at a time when the adapter requests clarification, and displays the returned HTML, CSS, and JavaScript. It does not choose a provider, run generated code, write output files, or verify accessibility. Check the result in its intended environment before use. The harness keeps the conversation in memory; the adapter or its service may have different retention practices.
+Optionally add `--tokens /path/to/values.json` and `--theme /path/to/theme.json`; their shapes match `FoundationValues` and `FoundationTheme` in `src/harness/index.d.ts`. Studio does not currently export these JSON files. The CLI asks for a goal, presents one question at a time when the adapter requests clarification, and displays the returned HTML, foundation CSS variables, component CSS, and JavaScript. It does not choose a provider, run generated code, write output files, or verify accessibility. Check the result in its intended environment before use. The harness keeps the conversation in memory; the adapter or its service may have different retention practices.
 
 The adapter module must export an object named `adapter` with an async `complete(request)` function. It receives the instructions, goal, foundation guidance and normalized tokens, and conversation messages. Return an object or JSON string with one of these shapes:
 
@@ -24,7 +24,7 @@ The adapter module must export an object named `adapter` with an async `complete
 { kind: 'result', summary: '...', html: '...', css: '...', js: '', limitations: [] }
 ```
 
-An adapter is executable local code with the permissions of your user account, not a sandbox. Only load a module you trust. It receives your goal, answers, and foundation context and may send them to a remote service; review its provider and privacy settings before use. No adapter or model is bundled. The public `agentic-design/harness` API exposes `createSession` and `advance`; Node applications can use `agentic-design/harness/node` to load the local foundation guidance. The implementation validates response shape and token overrides, but it does not establish that model output is correct, safe, or accessible.
+An adapter is executable local code with the permissions of your user account, not a sandbox. Only load a module you trust. It receives your goal, answers, and foundation context and may send them to a remote service; review its provider and privacy settings before use. The included adapter starts a fresh `codex exec` process for each turn, sends the in-memory conversation over standard input, and requests an ephemeral read-only session without subagents or saved memories. It ignores user configuration to avoid starting unrelated MCP integrations; consequently custom model and provider settings in that configuration are not applied. It relies on Codex CLI authentication and default configuration; the CLI and its model are not bundled. Read-only mode does not turn model output into verified or safe code. Other trusted adapters can be supplied explicitly. The public `agentic-design/harness` API exposes `createSession` and `advance`; Node applications can use `agentic-design/harness/node` to load the local foundation guidance. The implementation validates response shape and token overrides, but it does not establish that model output is correct, safe, or accessible.
 
 ## Start simple and discover the need
 

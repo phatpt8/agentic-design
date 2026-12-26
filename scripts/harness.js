@@ -44,7 +44,7 @@ async function main() {
       if (session.status==='blocked') { console.log(`\nBlocked: ${session.reason}`); process.exitCode=1; break; }
       if (session.status==='generated') {
         const result=session.result;
-        console.log(`\n${result.summary}\n\n--- HTML ---\n${result.html}\n\n--- CSS ---\n${result.css || '(not needed)'}\n\n--- JavaScript ---\n${result.js || '(not needed)'}`);
+        console.log(`\n${result.summary}\n\n--- HTML ---\n${result.html}\n\n--- FOUNDATION CSS ---\n${session.foundationCss}\n\n--- CSS ---\n${result.css || '(not needed)'}\n\n--- JavaScript ---\n${result.js || '(not needed)'}`);
         console.log(`\nChecks: not run. Review and test generated code before use.${result.limitations.length ? `\nLimitations:\n${result.limitations.map(item=>`- ${item}`).join('\n')}` : ''}`);
         break;
       }

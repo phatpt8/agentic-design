@@ -45,6 +45,7 @@ test('CLI asks for a goal and adapter question, then prints unverified generated
   assert.match(run.stdout,/What would you like to build/);
   assert.match(run.stdout,/Where should the form submit/);
   assert.match(run.stdout,/--- HTML ---[\s\S]*action="\/contact"/);
+  assert.match(run.stdout,/--- FOUNDATION CSS ---[\s\S]*--ad-color-surface:/);
   assert.match(run.stdout,/Checks: not run/);
 });
 

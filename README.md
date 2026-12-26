@@ -4,7 +4,7 @@ Describe the interface you need, refine its design decisions with an agent, and 
 
 The core describes **intent**: user goals, content, behavior, accessibility, and design decisions. A separate target profile selects the platform, language, framework, and styling. HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default delivery direction; other technologies can be selected as needs evolve.
 
-**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. An initial local AI workflow accepts a separately supplied model adapter. The shared intent model, structured registry, Studio-integrated harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
+**Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. An initial local AI workflow includes an optional Codex CLI adapter. The shared intent model, structured registry, Studio-integrated harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
 
 ## License
 
@@ -42,13 +42,13 @@ You now have a foundation export you can inspect and reuse. Continue with [an ag
 
 ## Working with agents
 
-The initial local AI workflow can ask focused questions and return copyable web code using your own adapter:
+The initial local AI workflow can ask focused questions and return copyable web code using your signed-in Codex CLI:
 
 ```sh
-npm run harness -- --adapter /absolute/path/to/adapter.mjs
+npm run harness -- --adapter scripts/codex-adapter.js
 ```
 
-No model provider is bundled or selected automatically. An adapter is trusted executable code that can transmit the goal, answers, and foundation context to its configured service. Generated code is not executed or checked by the harness. See the [harness guide](docs/agents/ai-harness.md) for the adapter contract, optional JSON overrides, and limitations.
+The adapter requires Codex on your PATH and an existing sign-in. It sends the goal, answers, and foundation context to the service used by Codex. It starts a fresh, ephemeral, read-only session per turn and ignores user configuration to avoid starting unrelated integrations; custom model and provider settings in that configuration are therefore not applied. The harness displays foundation variables alongside the generated CSS; it does not execute or check the code. See the [harness guide](docs/agents/ai-harness.md) for the adapter contract, optional JSON overrides, and limitations.
 
 Use your existing coding agent with access to this repository and the consuming project. Start with [llms.txt](llms.txt) and the [agent guide](docs/agents/README.md), then retrieve only the contracts relevant to the task. Studio currently provides controls and exports; conversation happens in your chosen agent tool.
 
