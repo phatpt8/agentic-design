@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Badge, Divider, Icon, Link, Text } from 'agentic-design/content';
-import type { BadgeProps, DividerProps, IconProps, LinkProps, TextProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -53,3 +53,16 @@ const divider: DividerProps = {'aria-hidden': true};
 <Divider>Text</Divider>;
 // @ts-expect-error native hr cannot contain injected HTML
 <Divider dangerouslySetInnerHTML={{__html:'text'}} />;
+
+const avatarRef = createRef<HTMLImageElement>();
+const avatarProps: AvatarProps = {src:'/portrait.png', alt:'Alex'};
+<Avatar {...avatarProps} ref={avatarRef} width={40} height={40} />;
+<Avatar src="/portrait.png" alt="" loading="lazy" />;
+// @ts-expect-error a source must be provided
+<Avatar alt="Alex" />;
+// @ts-expect-error an explicit alternative, including empty for decorative images, is required
+<Avatar src="/portrait.png" />;
+// @ts-expect-error img is a void element
+<Avatar src="/portrait.png" alt="Alex">Alex</Avatar>;
+// @ts-expect-error avatar ref must target an image
+<Avatar src="/portrait.png" alt="Alex" ref={dividerRef} />;

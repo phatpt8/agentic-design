@@ -497,3 +497,40 @@ test.describe('native icon and divider without JavaScript',()=>{
     await expect(page.getByText('Draft',{exact:true})).toBeVisible();
   });
 });
+
+
+test('Avatar and Spinner preserve image alternatives and reduced motion',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/avatar-spinner`);
+  const image=page.getByRole('img',{name:'Portrait of Sam'});
+  await expect(image).toHaveAttribute('src','/missing-image.png');
+  await expect(image).toHaveJSProperty('naturalWidth',0);
+  const status=page.getByRole('status'); await expect(status).toBeEmpty();
+  await page.getByRole('button',{name:'Load team'}).click();
+  await expect(status).toHaveText('Loading team');
+  const spinner=status.locator('.ad-spinner__indicator');
+  await expect(spinner).toHaveAttribute('aria-hidden','true');
+  await expect(spinner).toHaveCSS('animation-name','ad-spinner-rotate');
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(spinner).toHaveCSS('animation-name','none');
+  await expect(status).toHaveText('Loading team');
+  await scan(page);
+});
+
+test.describe('native avatar and spinner without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('alternative text and loading text survive reduced motion',async({page})=>{
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/avatar-spinner-example`);
+    await expect(page.getByText('Alex',{exact:false})).toBeVisible();
+    await expect(page.getByText('Loading team')).toBeVisible();
+    await expect(page.locator('.ad-spinner__indicator')).toHaveCSS('animation-name','none');
+    await expect(page.locator('img')).toHaveAttribute('alt','');
+  });
+  test('loading text and a static indicator remain when the stylesheet is unavailable',async({page})=>{
+    await page.route('**/src/feedback/spinner.css',route=>route.abort());
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/avatar-spinner-example`);
+    await expect(page.getByText('Loading team')).toBeVisible();
+    await expect(page.locator('.ad-spinner__indicator')).toBeVisible();
+    await expect(page.locator('.ad-spinner__indicator')).toHaveCSS('animation-name','none');
+  });
+});

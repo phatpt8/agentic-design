@@ -105,6 +105,10 @@ Use native HTML for labels and messages; see [examples/feedback.html](examples/f
 
 Use native SVG and `<hr>` directly; see [examples/icons-divider.html](examples/icons-divider.html). Optional unstyled React `Icon` and `Divider` wrappers are exported from `agentic-design/content`. The Icon wrapper accepts consumer-supplied artwork; it does not bundle an icon set. See the [Icon](docs/components/content/icon.md) and [Divider](docs/components/content/divider.md) guides for APIs and examples.
 
+## Avatars and loading indicators
+
+Use native images and HTML/CSS for an avatar and loading message; see [examples/avatar-spinner.html](examples/avatar-spinner.html). Optional React `Avatar` and `Spinner` wrappers are exported from `agentic-design/content` and `agentic-design/feedback`. Spinner's optional `agentic-design/feedback.css` stylesheet respects reduced motion. See the [Avatar](docs/components/content/avatar.md) and [Spinner](docs/components/feedback/spinner.md) guides for APIs and examples.
+
 ## React and Vue integration
 
 The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.

@@ -53,3 +53,12 @@ export type DividerProps = Omit<ComponentPropsWithoutRef<'hr'>, 'children' | 'da
 export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(props, ref) {
   return createElement('hr', { ...props, ref });
 });
+
+/** A native image with explicit source and alternative text; no image assets are bundled. */
+export type AvatarProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 'children' | 'dangerouslySetInnerHTML'> & {
+  src: string;
+  alt: string;
+};
+export const Avatar = forwardRef<HTMLImageElement, AvatarProps>(function Avatar(props, ref) {
+  return createElement('img', { ...props, ref });
+});

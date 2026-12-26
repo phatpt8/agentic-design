@@ -10,6 +10,7 @@
 
 ## Component documents
 
+- [Avatar](../content/avatar.md) — a native image with an explicit alternative.
 - [Icon](../content/icon.md) — a wrapper for consumer-provided SVG artwork.
 - [Divider](../content/divider.md) — a native horizontal thematic break.
 - [Badge](../content/badge.md) — a static inline label and initial unstyled React wrapper.

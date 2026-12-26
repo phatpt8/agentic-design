@@ -74,6 +74,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
 - [Navigation](docs/components/categories/navigation.md): Moving between locations; Link is available.
 - [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
+- [Avatar](docs/components/content/avatar.md): Native image with explicit alternative text.
+- [Spinner](docs/components/feedback/spinner.md): Labeled loading indicator with reduced-motion support.
 - [Icon](docs/components/content/icon.md): Consumer-supplied SVG wrapper with decorative and named semantics.
 - [Divider](docs/components/content/divider.md): Native horizontal thematic break.
 - [Badge](docs/components/content/badge.md): Static inline label and unstyled React wrapper.

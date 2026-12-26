@@ -1,0 +1,18 @@
+.ad-spinner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ad-space-8, 8px);
+}
+
+.ad-spinner__indicator {
+  flex: none;
+  animation: ad-spinner-rotate var(--ad-spinner-duration, 1s) linear infinite;
+}
+
+@keyframes ad-spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ad-spinner__indicator { animation: none; }
+}

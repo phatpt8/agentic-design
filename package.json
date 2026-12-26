@@ -46,7 +46,8 @@
     "./feedback": {
       "types": "./dist/feedback/index.d.ts",
       "import": "./dist/feedback/index.js"
-    }
+    },
+    "./feedback.css": "./src/feedback/spinner.css"
   },
   "peerDependencies": {
     "react": ">=18",
