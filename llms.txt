@@ -68,14 +68,16 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 - [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
 - [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
-- [Inputs](docs/components/categories/inputs.md): Actions and value entry; Button is proposed; four native React input wrappers are implemented.
+- [Inputs](docs/components/categories/inputs.md): Actions and value entry; initial unstyled React wrappers and native HTML.
 - [Data display](docs/components/categories/data-display.md): Presenting content and relationships; no component contracts yet.
 - [Feedback](docs/components/categories/feedback.md): Status and outcomes; no component contracts yet.
 - [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
 - [Navigation](docs/components/categories/navigation.md): Moving between locations; no component contracts yet.
 - [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
-- [Button](docs/components/button.md): Proposed native-first action control contract; no implementation yet.
+- [Button](docs/components/button.md): Native action control and initial unstyled React wrapper.
 - [Shared input rules](docs/components/inputs/README.md): Native semantics, uncontrolled state, naming, form submission, validation, and acceptance checks.
+- [Label](docs/components/inputs/label.md): Native label and initial unstyled React wrapper.
+- [Textarea](docs/components/inputs/textarea.md): Native multiline control and initial unstyled React wrapper.
 - [Text field](docs/components/inputs/text-field.md): Initial unstyled React wrapper and native HTML guidance.
 - [Checkbox](docs/components/inputs/checkbox.md): Initial unstyled React wrapper and native HTML guidance.
 - [Radio buttons](docs/components/inputs/radio.md): Initial unstyled React wrapper and native HTML guidance.

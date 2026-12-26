@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { TextField, Checkbox, Radio, Select } from '../dist/inputs/index.js';
+import { TextField, Checkbox, Radio, Select, Button, Label, Textarea } from '../dist/inputs/index.js';
 import { HtmlValidate } from 'html-validate';
 
 test('input controls server-render native fields with defaults and preserved attributes', async () => {
@@ -17,4 +17,19 @@ test('input controls server-render native fields with defaults and preserved att
   assert.equal((await validator.validateString(html)).valid,true);
   assert.match(html, /type="email"/); assert.match(html, /type="checkbox"/); assert.match(html, /type="radio"/);
   assert.match(html, /name="format"/); assert.match(html, /value="text" selected=""/);
+});
+
+
+test('new form atoms render native elements, safe button default, and textarea defaults', async () => {
+  const html = renderToStaticMarkup(React.createElement('form', {action:'/contact', method:'post'},
+    React.createElement(Label, {htmlFor:'message'}, 'Message'),
+    React.createElement(Textarea, {id:'message', name:'message', rows:4, defaultValue:'Hello', required:true}),
+    React.createElement(Button, null, 'Preview'),
+    React.createElement(Button, {type:'submit', name:'action', value:'send'}, 'Send')));
+  const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off','void-style':'off'}});
+  assert.equal((await validator.validateString(html)).valid, true);
+  assert.match(html, /<label for="message">Message<\/label>/);
+  assert.match(html, /<textarea[^>]*name="message"[^>]*>Hello<\/textarea>/);
+  assert.match(html, /<button type="button">Preview<\/button>/);
+  assert.match(html, /<button[^>]*type="submit"[^>]*>Send<\/button>/);
 });

@@ -29,7 +29,7 @@ Find component families and their current availability in the [category overview
 
 ## Component catalog
 
-- [Button](button.md) — proposed native-first action control; implementation not yet available.
+- [Button](button.md), [Label](inputs/label.md), and [Textarea](inputs/textarea.md) — native-first form atoms with initial unstyled React wrappers.
 - [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.
 - [Box](layout/box.md)
 - [Container](layout/container.md)

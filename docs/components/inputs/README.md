@@ -55,7 +55,7 @@ Explain required fields visibly and use native `required` where applicable. Nati
 
 Use native controls and preserve platform keyboard, touch, focus, autofill, form and accessibility behavior. Do not duplicate native role or key handling, intercept ordinary editing keys, or remove visible focus. Use actual contrast, target-size geometry, zoom, forced colors, localization and screen-reader testing. Theme token roles and mappings for future input components remain **unapproved**; implementations must document actual values and fallbacks rather than implying tokens exist. Never claim WCAG conformance for a control in isolation.
 
-The native HTML examples in the individual documents are fragments to place in a form with a real, authorized endpoint. No JavaScript is needed for native editing, validation, reset, and standard form submission when that endpoint exists. React examples demonstrate authoring semantics only; without JavaScript, an interactive React page needs server-rendered or static markup and a working server endpoint. Client enhancement, browser/OS support, strict TypeScript API, and error handling must be verified for each future implementation.
+The native HTML examples in the individual documents are fragments to place in a form with a real, authorized endpoint. No JavaScript is needed for native editing, validation, reset, and standard form submission when that endpoint exists. React examples demonstrate authoring semantics only; without JavaScript, an interactive React page needs server-rendered or static markup and a working server endpoint. Client enhancement, browser/OS support, strict TypeScript APIs, and error handling must be verified for each implementation.
 
 ## Shared acceptance checks
 

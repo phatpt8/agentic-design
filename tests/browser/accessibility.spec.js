@@ -382,11 +382,32 @@ test('native React inputs retain uncontrolled values, form semantics, refs and r
   await page.getByRole('button',{name:'Rerender'}).click();
   await expect(email).toHaveValue('changed@example.com');await expect(checkbox).not.toBeChecked();await expect(radio).toBeChecked();await expect(select).toHaveValue('html');
   const values=await page.locator('form').evaluate(form=>Object.fromEntries(new FormData(form)));
-  expect(values).toEqual({email:'changed@example.com',delivery:'post',format:'html'});
+  expect(values).toEqual({email:'changed@example.com',delivery:'post',format:'html',message:'Initial note'});
   await page.getByRole('button',{name:'Focus email'}).click();await expect(email).toBeFocused();
   await page.getByRole('button',{name:'Reset',exact:true}).click();
   await expect(email).toHaveValue('first@example.com');await expect(checkbox).toBeChecked();await expect(page.getByRole('radio',{name:'Email',exact:true})).toBeChecked();await expect(select).toHaveValue('text');
   await scan(page);expect(errors).toEqual([]);
+});
+
+test('new form atoms preserve native labels, values, reset and safe button default',async({page})=>{
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/inputs`);
+  const message=page.getByRole('textbox',{name:'Message'});
+  const preview=page.getByRole('button',{name:'Preview'});
+  await expect(preview).toHaveAttribute('type','button');
+  await expect(message).toHaveValue('Initial note');
+  await message.fill('Changed');
+  await page.getByRole('button',{name:'Rerender'}).click();
+  await expect(message).toHaveValue('Changed');
+  await page.locator('form').evaluate(form=>{form.dataset.submissions='0';form.addEventListener('submit',()=>{form.dataset.submissions=String(Number(form.dataset.submissions)+1);});});
+  await preview.focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('form')).toHaveAttribute('data-submissions','0');
+  await expect(message).toHaveValue('Changed');
+  await page.getByRole('button',{name:'Save',exact:true}).click();
+  await expect(page.locator('form')).toHaveAttribute('data-submissions','1');
+  expect(await page.locator('form').evaluate(form=>new FormData(form).get('message'))).toBe('Changed');
+  await page.getByRole('button',{name:'Reset'}).click();
+  await expect(message).toHaveValue('Initial note');
+  await scan(page);
 });
 
 test.describe('native input example without JavaScript',()=>{
@@ -394,11 +415,14 @@ test.describe('native input example without JavaScript',()=>{
   test('labels, required validation, form data and reset use native browser behavior',async({page})=>{
     await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/inputs-example`);
     const email=page.getByRole('textbox',{name:'Email address (required)'});
+    const message=page.getByRole('textbox',{name:'Message'});
+    await message.fill('No JavaScript');
+    expect(await page.locator('form').evaluate(form=>new FormData(form).get('message'))).toBe('No JavaScript');
     await expect(page.getByRole('group',{name:'Delivery method (required)'})).toBeVisible();
     expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(false);
     await email.fill('person@example.com');await page.getByRole('checkbox',{name:'Send me product updates'}).check();await page.getByRole('radio',{name:'Post'}).check();await page.getByRole('combobox',{name:'Report format'}).selectOption('html');
     expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(true);
-    expect(await page.locator('form').evaluate(form=>Object.fromEntries(new FormData(form)))).toEqual({email:'person@example.com',updates:'yes',delivery:'post',format:'html'});
+    expect(await page.locator('form').evaluate(form=>Object.fromEntries(new FormData(form)))).toEqual({email:'person@example.com',updates:'yes',delivery:'post',format:'html',message:'No JavaScript'});
     await page.getByRole('button',{name:'Reset',exact:true}).click();await expect(email).toHaveValue('');await expect(page.getByRole('checkbox')).not.toBeChecked();
     expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(false);
   });

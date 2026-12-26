@@ -16,9 +16,24 @@
 
 Use `type="text"` unless a more appropriate native text-like type benefits the task. Select `autocomplete` tokens appropriate to the data and permit browser autofill, editing, copy and paste. Use `inputmode` as an input hint where appropriate, not as validation. Provide a visible label; placeholder text is an optional example, never the only name. Use `required`, `minlength`, `maxlength` and `pattern` only when they reflect real requirements, with instructions in plain language. Do not assume `type="tel"` validates a telephone number.
 
-`id`, `name`, `type`, `autocomplete`, `required`, `disabled`, `readonly`, `form`, `value`/`defaultValue`, descriptions, native events and ref must preserve their applicable native semantics. In React, `defaultValue` initializes an uncontrolled text input; `value` makes it controlled. Forward the underlying `HTMLInputElement` ref and supported native props in any future strict TypeScript integration. A control with `readonly` is different from `disabled`: applicable read-only inputs are generally focusable and submitted, while disabled ones are not.
+`id`, `name`, `type`, `autocomplete`, `required`, `disabled`, `readonly`, `form`, `value`/`defaultValue`, descriptions, native events and ref must preserve their applicable native semantics. In React, `defaultValue` initializes an uncontrolled text input; `value` makes it controlled. The React wrapper forwards the underlying `HTMLInputElement` ref and supported native props. A control with `readonly` is different from `disabled`: applicable read-only inputs are generally focusable and submitted, while disabled ones are not.
 
 Associate help text and, after validation, an error with `aria-describedby`; use `aria-invalid="true"` for a known invalid value, and preserve the value on failure. Do not rely on a placeholder or color alone for instructions or errors. Let the native control handle editing keys, keyboard focus and platform behavior. Theme, focus, contrast and validation follow the [shared input rules](README.md).
+
+
+## React component API
+
+Import `TextField` and its exported `TextFieldProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+
+| Prop | Type and default | Contract |
+| --- | --- | --- |
+| `type` | `'text' \| 'email' \| 'tel' \| 'url' \| 'search'`; default `'text'` | Fixed to supported text-like native types. |
+| `id`, `name`, `form` | `string`; optional | Label association, submission key, and form owner. |
+| `defaultValue`, `value` | `string \| number \| readonly string[]`; optional | Use `defaultValue` for uncontrolled input; `value` opts into React-controlled state. |
+| `required`, `disabled`, `readOnly` | `boolean`; optional | Preserve native validation and interaction. |
+| `autoComplete`, `onChange`, `aria-*` | Native React attributes | Forwarded. `children` and `dangerouslySetInnerHTML` are not accepted. |
+
+No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
 
 ## Native HTML example
 

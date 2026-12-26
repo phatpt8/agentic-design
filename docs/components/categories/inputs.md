@@ -11,12 +11,14 @@
 
 ## Component documents
 
-- [Button](../button.md) — proposed command-button contract; no Agentic Design Button implementation is available yet. Use a link for navigation.
+- [Button](../button.md) — native action control and initial unstyled React wrapper. Use a link for navigation.
+- [Label](../inputs/label.md) — native form label and initial unstyled React wrapper.
+- [Textarea](../inputs/textarea.md) — native multiline text control and initial unstyled React wrapper.
 - [Text field](../inputs/text-field.md) — initial unstyled React native text-entry wrapper.
 - [Checkbox](../inputs/checkbox.md) — initial unstyled React native checkbox wrapper.
 - [Radio buttons](../inputs/radio.md) — initial unstyled React native radio wrapper.
 - [Select](../inputs/select.md) — initial unstyled React native single-select wrapper.
 
-The four input controls have initial unstyled React wrappers and a standalone native HTML example. Labels, group structure and server behavior are supplied by the consumer.
+These controls have initial unstyled React wrappers and a standalone native HTML example. Labels, group structure and server behavior are supplied by the consumer.
 
 See the [shared category direction](README.md#shared-direction), [component principles](../principles.md), and [accessibility patterns](../../accessibility/practical-patterns.md).

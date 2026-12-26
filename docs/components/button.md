@@ -1,6 +1,6 @@
 # Button
 
-**Status:** Proposed contract; not implemented or exported. **Version/owner:** not assigned. This document guides design and future implementation; it is not evidence of accessibility conformance.
+**Status:** Initial unstyled React wrapper available from `agentic-design/inputs`; native HTML is available directly. **Version/owner:** not assigned. This implementation is not evidence of accessibility conformance.
 
 ## At a glance
 
@@ -9,7 +9,7 @@
 | What does it do? | Starts an action such as saving, deleting, opening a dialog, or submitting a form. |
 | What is the web element? | Native `<button>`; use an `<a href>` when the primary purpose is navigation. |
 | What does a person need? | A clear action name, an operable control, visible focus, and feedback when the action needs it. |
-| What is available today? | Native HTML buttons can be used directly. There is no Agentic Design Button package, CSS, React component, or generator yet. |
+| What is available today? | Native HTML and an unstyled React wrapper are available. No Button stylesheet, visual variants, or generator is supplied. |
 | Initial implementation target | Modern desktop and mobile web; HTML/CSS and React with strict TypeScript. Browser versions and support evidence are not yet established. |
 | Other targets | Vue, iOS, Android, and other profiles need separate implementations and evaluation. Do not equate mobile web with a native app. |
 
@@ -26,23 +26,27 @@ Use a button for an action in the current context. Use a link for navigation to 
 
 Do not nest links, buttons, inputs, or other interactive descendants inside a button. Labels must remain legible under translation and text resizing; do not make an icon the only visual cue for a destructive action. When visible text is present, the accessible name must contain that text so speech-input users can refer to it. See [content and language](../foundation/content-and-language.md) and [practical accessibility patterns](../accessibility/practical-patterns.md).
 
-## Proposed web API
+## Component API
 
-These are requirements for a future implementation, not importable props. Use the platform's native names and forward supported button attributes, events, and the button ref. An implementation must document its exact types and versions.
+For plain HTML, use native `<button>` attributes. The optional React wrapper is exported from `agentic-design/inputs` after `npm run build`; its `ButtonProps` is React's `ComponentPropsWithoutRef<'button'>` and its ref is an `HTMLButtonElement`. It has no styling or JavaScript behavior of its own.
 
-| Input | Proposed type and default | Contract |
+| Prop | Type and default | Meaning |
 | --- | --- | --- |
-| `children` | Content with an accessible name; required | Normally visible action text, optionally with a decorative icon. Icon-only usage must supply an accessible name. |
-| `type` | `'button' \| 'submit' \| 'reset'`; default `'button'` | The component explicitly renders its default to avoid accidental form submission. Use `submit` or `reset` only when intended. Native HTML itself defaults to submit in a form when type is omitted. |
-| `variant` | `'primary' \| 'secondary' \| 'text'`; default `'primary'` | Visual emphasis only; does not change semantics or behavior. The exact visual mappings are proposed, not shipped. |
-| `size` | `'small' \| 'medium' \| 'large'`; default `'medium'` | Density preference, not permission to violate target-size or text-resizing requirements. Exact dimensions remain open. |
-| `disabled` | boolean; default `false` | Maps to native `disabled`, including exclusion from focus order and form submission. Do not attach activation behavior to disabled controls. |
-| `onClick` / native events | Platform-native event handler; optional | Forward native events and respect `defaultPrevented`. A `type="submit"` action can work through the form without a click handler. |
-| `ref` | Reference to the actual `HTMLButtonElement`; optional | Forward the ref in framework integrations. |
-| `aria-label`, `aria-labelledby`, `aria-describedby` | Native accessible-name and description attributes; optional | Required where applicable; never replace useful visible wording with a conflicting accessible name. |
-| `name`, `value`, `form` and form override attributes | Native HTML attributes; optional | Preserve native form association and submitter behavior; use only with valid button types. |
+| `children` | `ReactNode`; optional in the type | Supply visible action text, or an accessible name for an icon-only control. Do not nest interactive elements. |
+| `type` | `'button' \| 'submit' \| 'reset'`; default `'button'` | Explicitly rendered; choose `submit` or `reset` when needed. Raw HTML defaults to submit when omitted inside a form. |
+| `disabled` | `boolean`; native default `false` | Uses native disabled and fieldset behavior. |
+| `name`, `value`, `form` and form overrides | Native React button attributes | Preserve form association and submitter behavior. |
+| `onClick` and other native events | React native event handlers | Forwarded without additional keyboard handlers. |
+| `ref` | `Ref<HTMLButtonElement>` | Points to the actual button. |
+| `aria-*`, `className`, `style` and other native attributes | React native button attributes | Forwarded to the element; name and visual styling remain the consumer's responsibility. |
 
-Native `disabled` and its behavior remain available even if a containing `fieldset` disables the button. Preserve the native `click`, keyboard activation, form and ref behavior; do not add `role="button"` or another Tab stop to a native button. Preserve normal native attributes rather than redefining their semantics. Implementations should constrain their types to valid combinations where feasible, and validate both React typings and rendered behavior.
+`variant`, `size`, and `loading` are not implemented. Use native HTML and CSS or consumer styling when needed; check focus, contrast and target size in context. Native `disabled` and disabled fieldsets retain browser behavior.
+
+```tsx
+import { Button } from 'agentic-design/inputs';
+
+<Button type="submit">Save changes</Button>
+```
 
 ### Pending operations
 
@@ -81,7 +85,7 @@ For enabled controls, evaluate normal-size text against its actual background at
 
 ## Native HTML starting points
 
-These are native HTML examples, not an implemented Agentic Design component. A submit button works without JavaScript when the form's server endpoint exists. A `type="button"` is keyboard-operable natively, but an application action requires working behavior; do not present an actionless button as a complete feature.
+These are standalone native HTML examples. A submit button works without JavaScript when the form's server endpoint exists. A `type="button"` is keyboard-operable natively, but an application action requires working behavior; do not present an actionless button as a complete feature.
 
 ```html
 <form action="/profile" method="post">
@@ -115,4 +119,4 @@ Before publishing a Button implementation or generated copyable artifact:
 
 [W3C Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) informs action semantics, labeling, keyboard behavior and focus. [MDN's button reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button) informs native form behavior. [shadcn/ui](https://ui.shadcn.com/docs/components/button), [Material UI](https://mui.com/material-ui/react-button/), and [Ant Design](https://ant.design/components/button/) provide examples of visual variants, sizes, icons and pending-state APIs; their implementation choices are not assumed to be Agentic Design behavior.
 
-Decisions still needed before implementation: approved visual and destructive-action variants; exact sizes and tokens; icon-only API; async/loading state and focus policy; target browser and React-version support; Vue/native mappings; ownership, versioning and evidence. This document defines no generated React, Vue, iOS or Android code.
+Decisions still needed for a styled implementation: approved visual and destructive-action variants; exact sizes and tokens; icon-only API; async/loading state and focus policy; target browser and React-version support; Vue/native mappings; ownership, versioning and evidence. Vue, iOS and Android implementations are not available.

@@ -20,6 +20,21 @@ Make the initial selection deliberate. HTML `selected` marks a default option; R
 
 Keep native selection, focus and keyboard behavior; browser and operating-system menus can differ. Do not replace the select with a custom popup or duplicate its ARIA role and keys in this initial scope. Preserve `id`, `name`, `required`, `disabled`, form association, native events, descriptions and `HTMLSelectElement` ref in a future implementation. Follow the [shared input rules](README.md) for errors, labels, validation, accessibility and theming.
 
+
+## React component API
+
+Import `Select` and its exported `SelectProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLSelectElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+
+| Prop | Type and default | Contract |
+| --- | --- | --- |
+| `children` | `ReactNode`; optional in the type | Supply appropriate native `option` and optional `optgroup` children. |
+| `id`, `name`, `form` | `string`; optional | Label association, submission key and form owner. |
+| `defaultValue`, `value` | `string \| number`; optional | Initial uncontrolled selection or React-controlled selection. |
+| `multiple`, `size` | `false`, `1`; optional | Single-select only; multiple selection is not supported. |
+| `required`, `disabled`, `onChange`, `aria-*` | Native React select attributes | Forwarded. |
+
+No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
+
 ## Native HTML example
 
 ```html

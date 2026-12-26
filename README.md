@@ -91,7 +91,7 @@ For a plain HTML project, copy the example and generated stylesheet, adjusting t
 
 ## Use the native inputs
 
-The initial `TextField`, `Checkbox`, `Radio`, and `Select` React wrappers are exported from `agentic-design/inputs` after `npm run build`. They render native controls without styles or managed state. Supply labels, unique IDs, radio-group legends, form behavior, and error handling in your application. See the [input guide](docs/components/inputs/README.md) for a React example and [examples/inputs.html](examples/inputs.html) for plain HTML without JavaScript. The example form needs a real server endpoint before submission.
+The initial `Button`, `Label`, `Textarea`, `TextField`, `Checkbox`, `Radio`, and `Select` React wrappers are exported from `agentic-design/inputs` after `npm run build`. They render native controls without styles or managed state. Supply labels, unique IDs, radio-group legends, form behavior, and error handling in your application. See the [input guide](docs/components/inputs/README.md) for a React example and [examples/inputs.html](examples/inputs.html) for plain HTML without JavaScript. The example form needs a real server endpoint before submission.
 
 ## React and Vue integration
 

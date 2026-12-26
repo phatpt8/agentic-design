@@ -19,6 +19,20 @@ Set at most one default `checked` option in HTML or `defaultChecked` option in u
 
 Use native focus and keyboard interaction; keyboard details can vary by browser, and arrow-key navigation within a group should be verified in supported environments. Do not add a custom radio role, roving Tab index or key handler to native radios. Preserve `disabled`, `required`, native events, form association and `HTMLInputElement` ref in a future implementation. Communicate a group validation error visibly and associate it with the relevant controls or group without losing each individual label. Follow the [shared input rules](README.md).
 
+
+## React component API
+
+Import `Radio` and its exported `RadioProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLInputElement` ref. HTML uses native attribute casing; React uses `className`, `htmlFor`, `defaultValue`, and other standard React spellings. Labels and contextual accessibility are the consumer's responsibility.
+
+| Prop | Type and default | Contract |
+| --- | --- | --- |
+| `id`, `name`, `value`, `form` | Native React input attributes | Associate a label and give each option a value; group options by shared `name` and form owner. |
+| `defaultChecked`, `checked` | `boolean`; optional | Initial uncontrolled state or React-controlled state. |
+| `required`, `disabled`, `onChange`, `aria-*` | Native React input attributes | Forwarded; `type` is fixed to `radio`. |
+| `children`, `dangerouslySetInnerHTML` | Not accepted | The input is a void element; use a separate label. |
+
+No visual variants or theme styling are included. Use native HTML without a framework; server-rendered HTML preserves native form behavior without JavaScript when the form endpoint exists.
+
 ## Native HTML example
 
 ```html

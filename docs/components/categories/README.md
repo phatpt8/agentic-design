@@ -6,7 +6,7 @@ Use these categories to find the smallest building block for a user's task. The 
 
 | Category | Purpose | Current component documentation |
 | --- | --- | --- |
-| [Inputs](inputs.md) | Start actions or enter values. | [Button](../button.md): proposed; [text field](../inputs/text-field.md), [checkbox](../inputs/checkbox.md), [radio](../inputs/radio.md), and [select](../inputs/select.md): initial React wrappers and native HTML. |
+| [Inputs](inputs.md) | Start actions or enter values. | Native HTML and initial unstyled React wrappers; see the category for available component contracts. |
 | [Data display](data-display.md) | Present content and relationships. | None yet. |
 | [Feedback](feedback.md) | Communicate status and outcomes. | None yet. |
 | [Surfaces](surfaces.md) | Group content on a visual surface. | None yet. |

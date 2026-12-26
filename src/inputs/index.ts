@@ -1,12 +1,21 @@
 import { createElement, forwardRef } from 'react';
 import type { ComponentPropsWithoutRef } from 'react';
 
+/** Native React attributes with an optional set of component-owned attributes removed. */
+type NativeProps<Tag extends 'input' | 'button' | 'label' | 'textarea', Owned extends PropertyKey = never> =
+  Omit<ComponentPropsWithoutRef<Tag>, Owned>;
+
+export type ButtonProps = NativeProps<'button'>;
+export type LabelProps = NativeProps<'label'>;
+/** Use defaultValue for uncontrolled text; React does not support textarea children. */
+export type TextareaProps = NativeProps<'textarea', 'children' | 'dangerouslySetInnerHTML'>;
+
 /** Native text-like inputs. Labels are supplied by the consuming form. */
-export type TextFieldProps = Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'children' | 'dangerouslySetInnerHTML'> & {
+export type TextFieldProps = NativeProps<'input', 'type' | 'children' | 'dangerouslySetInnerHTML'> & {
   type?: 'text' | 'email' | 'tel' | 'url' | 'search';
 };
-export type CheckboxProps = Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'children' | 'dangerouslySetInnerHTML'>;
-export type RadioProps = Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'children' | 'dangerouslySetInnerHTML'>;
+export type CheckboxProps = NativeProps<'input', 'type' | 'children' | 'dangerouslySetInnerHTML'>;
+export type RadioProps = NativeProps<'input', 'type' | 'children' | 'dangerouslySetInnerHTML'>;
 /** The initial contract covers native single-select only. */
 export type SelectProps = Omit<ComponentPropsWithoutRef<'select'>, 'multiple' | 'size' | 'value' | 'defaultValue'> & {
   multiple?: false;
@@ -26,4 +35,15 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(pro
 });
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(props, ref) {
   return createElement('select', { ...props, ref });
+});
+
+/** Defaults to a non-submitting button; use type="submit" for form submission. */
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ type = 'button', ...props }, ref) {
+  return createElement('button', { ...props, type, ref });
+});
+export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(props, ref) {
+  return createElement('label', { ...props, ref });
+});
+export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(props, ref) {
+  return createElement('textarea', { ...props, ref });
 });
