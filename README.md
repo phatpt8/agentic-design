@@ -93,6 +93,10 @@ For a plain HTML project, copy the example and generated stylesheet, adjusting t
 
 The initial `Button`, `Label`, `Textarea`, `TextField`, `Checkbox`, `Radio`, and `Select` React wrappers are exported from `agentic-design/inputs` after `npm run build`. They render native controls without styles or managed state. Supply labels, unique IDs, radio-group legends, form behavior, and error handling in your application. See the [input guide](docs/components/inputs/README.md) for a React example and [examples/inputs.html](examples/inputs.html) for plain HTML without JavaScript. The example form needs a real server endpoint before submission.
 
+## Text and links
+
+Use native HTML for text and navigation; see [examples/content.html](examples/content.html). Optional unstyled React `Text` and `Link` wrappers are exported from `agentic-design/content` after `npm run build`. The [Text](docs/components/content/text.md) and [Link](docs/components/content/link.md) guides describe their strict TypeScript APIs and semantics.
+
 ## React and Vue integration
 
 The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.

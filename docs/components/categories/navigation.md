@@ -10,6 +10,6 @@
 
 ## Component documents
 
-None yet.
+- [Link](../content/link.md) — native navigation and an initial unstyled React wrapper.
 
 See the [shared category direction](README.md#shared-direction) and [semantic HTML guide](../../foundation/semantic-html.md).

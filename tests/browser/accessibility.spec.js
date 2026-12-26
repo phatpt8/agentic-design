@@ -427,3 +427,26 @@ test.describe('native input example without JavaScript',()=>{
     expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(false);
   });
 });
+
+
+test('Text and Link expose native semantics and keyboard navigation',async({page,browserName})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/content`);
+  await expect(page.locator('main p strong')).toHaveText('help');
+  const link=page.getByRole('link',{name:'Open help page'});
+  await expect(link).toHaveAttribute('href','/inputs-example');
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab'); await expect(link).toBeFocused();
+  await scan(page);
+  await page.keyboard.press('Enter'); await expect(page).toHaveURL(`${base}/inputs-example`);
+});
+
+test.describe('native content without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('a link remains keyboard operable',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/content-example`);
+    const link=page.getByRole('link',{name:'Open help page'});
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab'); await expect(link).toBeFocused();
+    await page.keyboard.press('Enter'); await expect(page).toHaveURL(`${base}/inputs.html`);
+  });
+});

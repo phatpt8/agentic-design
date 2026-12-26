@@ -10,6 +10,6 @@
 
 ## Component documents
 
-None yet.
+- [Text](../content/text.md) — native text semantics and an initial unstyled React wrapper.
 
 See the [shared category direction](README.md#shared-direction) and [semantic HTML guide](../../foundation/semantic-html.md).

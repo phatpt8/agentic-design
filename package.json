@@ -38,6 +38,10 @@
     "./harness/node": {
       "types": "./src/harness/context.d.ts",
       "import": "./src/harness/context.js"
+    },
+    "./content": {
+      "types": "./dist/content/index.d.ts",
+      "import": "./dist/content/index.js"
     }
   },
   "peerDependencies": {

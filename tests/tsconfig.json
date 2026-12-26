@@ -11,6 +11,7 @@
   "include": [
     "layout-types.tsx",
     "inputs-types.tsx",
-    "harness-types.ts"
+    "harness-types.ts",
+    "content-types.tsx"
   ]
 }

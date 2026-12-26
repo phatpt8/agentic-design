@@ -13,6 +13,7 @@
   },
   "include": [
     "src/layout/**/*.ts",
-    "src/inputs/**/*.ts"
+    "src/inputs/**/*.ts",
+    "src/content/**/*.ts"
   ]
 }
