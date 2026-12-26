@@ -68,7 +68,19 @@ Documentation for Agentic Design, a technology- and language-independent concept
 ## Components
 
 - [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
+- [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
+- [Inputs](docs/components/categories/inputs.md): Actions and value entry; Button is proposed; four native React input wrappers are implemented.
+- [Data display](docs/components/categories/data-display.md): Presenting content and relationships; no component contracts yet.
+- [Feedback](docs/components/categories/feedback.md): Status and outcomes; no component contracts yet.
+- [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
+- [Navigation](docs/components/categories/navigation.md): Moving between locations; no component contracts yet.
+- [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
 - [Button](docs/components/button.md): Proposed native-first action control contract; no implementation yet.
+- [Shared input rules](docs/components/inputs/README.md): Native semantics, uncontrolled state, naming, form submission, validation, and acceptance checks.
+- [Text field](docs/components/inputs/text-field.md): Initial unstyled React wrapper and native HTML guidance.
+- [Checkbox](docs/components/inputs/checkbox.md): Initial unstyled React wrapper and native HTML guidance.
+- [Radio buttons](docs/components/inputs/radio.md): Initial unstyled React wrapper and native HTML guidance.
+- [Select](docs/components/inputs/select.md): Initial unstyled React wrapper and native HTML guidance.
 - [Layout components](docs/components/layout.md): Box, Container, Grid, and Stack web primitives.
 - [Layout shared rules](docs/components/layout/README.md): Token keys, responsive values, and common behavior.
 - [Box](docs/components/layout/box.md): Semantic wrapper and theme utilities.
@@ -76,6 +88,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Grid](docs/components/layout/grid.md): Equal-column layout primitive.
 - [Stack](docs/components/layout/stack.md): Row and column layout primitive.
 - [Component principles](docs/components/principles.md): Semantics, accessibility, theming, and quality requirements.
+- [Component naming](docs/components/naming.md): Clear, generic component names and compatibility guidance.
 - [Component implementation](docs/components/implementation.md): Native APIs, strict typing, and target deliverables.
 - [Component documentation template](docs/components/template.md): Required contract, usage, and evaluation information.
 

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native input example</title>
+</head>
+<body>
+  <main>
+    <h1>Native input example</h1>
+    <form action="/preferences" method="post">
+      <p><label for="email">Email address (required)</label><br>
+        <input id="email" name="email" type="email" autocomplete="email" required></p>
+      <p><input id="updates" name="updates" type="checkbox" value="yes">
+        <label for="updates">Send me product updates</label></p>
+      <fieldset><legend>Delivery method (required)</legend>
+        <input id="delivery-email" type="radio" name="delivery" value="email" required>
+        <label for="delivery-email">Email</label>
+        <input id="delivery-post" type="radio" name="delivery" value="post">
+        <label for="delivery-post">Post</label>
+      </fieldset>
+      <p><label for="format">Report format</label><br>
+        <select id="format" name="format"><option value="text">Text</option><option value="html">HTML</option></select></p>
+      <button type="submit">Save preferences</button> <button type="reset">Reset</button>
+    </form>
+    <p>The form action is illustrative; provide a server endpoint before submitting.</p>
+  </main>
+</body>
+</html>

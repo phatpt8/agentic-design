@@ -6,6 +6,14 @@ The core describes **intent**: user goals, content, behavior, accessibility, and
 
 **Today, this repository is a local prototype.** You can run Foundation Studio, export foundation values and theme settings, apply them through React/Vue providers, and use initial React or standalone HTML/CSS layout primitives. The shared intent model, structured registry, integrated agent harness, and generators are proposed work. See the [availability inventory](docs/architecture.md#available-and-proposed-capabilities).
 
+## License
+
+Agentic Design is available under the [MIT License](LICENSE).
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for development, component naming, and verification guidance.
+
 ## Get started
 
 You need a local checkout, **Node.js 24.8 or newer within Node 24**, and npm. Recorded validation used Node **24.22.2**; a broader supported-version matrix remains to be established.
@@ -79,6 +87,10 @@ npm run build
 Open [examples/layout.html](examples/layout.html) in your browser, then resize the viewport: the two content sections stack at narrow widths and form two columns at the default medium breakpoint. This example uses generated `dist/layout.css` and requires no runtime JavaScript. The Studio server serves its own files; it does not serve this example route.
 
 For a plain HTML project, copy the example and generated stylesheet, adjusting the stylesheet path. For React, import from `agentic-design/layout` and include `agentic-design/layout.css`. The [layout guide](docs/components/layout/README.md) documents setup, supported values, semantics, and custom breakpoints. Vue layout components and dedicated Tailwind integration remain future work.
+
+## Use the native inputs
+
+The initial `TextField`, `Checkbox`, `Radio`, and `Select` React wrappers are exported from `agentic-design/inputs` after `npm run build`. They render native controls without styles or managed state. Supply labels, unique IDs, radio-group legends, form behavior, and error handling in your application. See the [input guide](docs/components/inputs/README.md) for a React example and [examples/inputs.html](examples/inputs.html) for plain HTML without JavaScript. The example form needs a real server endpoint before submission.
 
 ## React and Vue integration
 

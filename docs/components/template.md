@@ -9,6 +9,7 @@ Start with a short table: purpose, when to use a different control, platform ele
 ## Identity
 
 - Name and status; owner and version.
+- Explain the name and distinction from similar components using the [naming convention](naming.md).
 - User goal, intended use, and when to choose another element.
 - Supported targets, versions, and known limitations.
 

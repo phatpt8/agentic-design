@@ -367,3 +367,39 @@ test('CSS preview can be scrolled with the keyboard while retaining focus',async
   await page.keyboard.press(tabKey(browserName));
   await expect(page.getByRole('button',{name:'Copy foundation CSS'})).toBeFocused();
 });
+
+test('native React inputs retain uncontrolled values, form semantics, refs and reset',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/inputs`);
+  const email=page.getByRole('textbox',{name:'Email address'}), checkbox=page.getByRole('checkbox',{name:'Product updates'});
+  const radio=page.getByRole('radio',{name:'Post'}), select=page.getByRole('combobox',{name:'Report format'});
+  await expect(page.getByRole('group',{name:'Delivery method'})).toBeVisible();
+  await expect(page.getByRole('textbox',{name:'Unavailable note'})).toBeDisabled();
+  await email.fill('invalid');expect(await email.evaluate(element=>element.validity.valid)).toBe(false);
+  await email.fill('changed@example.com'); await checkbox.focus(); await page.keyboard.press('Space');
+  await page.getByRole('radio',{name:'Email',exact:true}).focus();await page.keyboard.press('ArrowRight');await select.selectOption('html');
+  await expect(radio).toBeChecked();
+  await page.getByRole('button',{name:'Rerender'}).click();
+  await expect(email).toHaveValue('changed@example.com');await expect(checkbox).not.toBeChecked();await expect(radio).toBeChecked();await expect(select).toHaveValue('html');
+  const values=await page.locator('form').evaluate(form=>Object.fromEntries(new FormData(form)));
+  expect(values).toEqual({email:'changed@example.com',delivery:'post',format:'html'});
+  await page.getByRole('button',{name:'Focus email'}).click();await expect(email).toBeFocused();
+  await page.getByRole('button',{name:'Reset',exact:true}).click();
+  await expect(email).toHaveValue('first@example.com');await expect(checkbox).toBeChecked();await expect(page.getByRole('radio',{name:'Email',exact:true})).toBeChecked();await expect(select).toHaveValue('text');
+  await scan(page);expect(errors).toEqual([]);
+});
+
+test.describe('native input example without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('labels, required validation, form data and reset use native browser behavior',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/inputs-example`);
+    const email=page.getByRole('textbox',{name:'Email address (required)'});
+    await expect(page.getByRole('group',{name:'Delivery method (required)'})).toBeVisible();
+    expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(false);
+    await email.fill('person@example.com');await page.getByRole('checkbox',{name:'Send me product updates'}).check();await page.getByRole('radio',{name:'Post'}).check();await page.getByRole('combobox',{name:'Report format'}).selectOption('html');
+    expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(true);
+    expect(await page.locator('form').evaluate(form=>Object.fromEntries(new FormData(form)))).toEqual({email:'person@example.com',updates:'yes',delivery:'post',format:'html'});
+    await page.getByRole('button',{name:'Reset',exact:true}).click();await expect(email).toHaveValue('');await expect(page.getByRole('checkbox')).not.toBeChecked();
+    expect(await page.locator('form').evaluate(form=>form.checkValidity())).toBe(false);
+  });
+});

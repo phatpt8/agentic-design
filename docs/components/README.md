@@ -1,6 +1,6 @@
 # Components
 
-**Status:** Draft component standards. Initial layout primitives are implemented; accessibility conformance is not claimed.
+**Status:** Draft component standards. Initial layout primitives and unstyled React inputs are implemented; accessibility conformance is not claimed.
 
 Components are reusable interface elements defined by their purpose, semantics, appearance, and behavior. Agentic Design starts with small **atoms**: focused building blocks that can be understood, used, and validated independently, then composed into more complex interfaces and patterns.
 
@@ -9,6 +9,7 @@ An atom should have one clear responsibility, a small and intuitive API, minimal
 ## Documentation
 
 - [Component principles and requirements](principles.md) — semantics, accessibility, portability, theming, and quality requirements.
+- [Component naming](naming.md) — generic, clear names and compatibility guidance.
 - [API and implementation guidance](implementation.md) — target-specific APIs, language checks, default web profiles, and extensible deliverables.
 - [Component documentation template](template.md) — the information each future component specification must provide.
 
@@ -22,13 +23,14 @@ The first implementation targets are modern desktop and mobile web. Provide copy
 
 The system targets WCAG 2.2 Level AA for complete web experiences. Every component must be designed and evaluated to support applicable requirements, but a component or library alone cannot establish page or application conformance. See the [accessibility standard](../accessibility/README.md).
 
-## Component families
+## Component categories
 
-- [Layout components](layout.md) — Box, Container, Grid, and Stack primitives, with [individual specifications](layout/README.md).
+Find component families and their current availability in the [category overview](categories/README.md): [Inputs](categories/inputs.md), [Data display](categories/data-display.md), [Feedback](categories/feedback.md), [Surfaces](categories/surfaces.md), [Navigation](categories/navigation.md), [Layout](layout.md), and [Utilities](categories/utilities.md). Start with small, native and, where applicable, uncontrolled components; category names do not imply that every component is implemented.
 
 ## Component catalog
 
 - [Button](button.md) — proposed native-first action control; implementation not yet available.
+- [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.
 - [Box](layout/box.md)
 - [Container](layout/container.md)
 - [Grid](layout/grid.md)

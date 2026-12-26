@@ -8,6 +8,10 @@
 - Keep runtime, dependencies, and public API as small as practical. Specify any required dependency and its purpose; do not sacrifice accessibility or platform behavior to reduce code size.
 - Prefer composition and native platform features over bespoke wrappers or behavior. Define extension points only when they address a real need.
 
+## Naming
+
+Choose generic, clear names for responsibilities and user-facing concepts. Keep product wording, visual variations, and accessible labels separate from component identity. See the [component naming convention](naming.md).
+
 ## Native semantics and behavior
 
 Use the [semantic HTML and browser-tree guide](../foundation/semantic-html.md) for web implementation and inspection. Component source, rendered DOM, computed styles, and accessibility exposure are separate evidence; evaluate their agreement in supported states and environments.

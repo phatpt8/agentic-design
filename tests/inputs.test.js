@@ -1,0 +1,20 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { TextField, Checkbox, Radio, Select } from '../dist/inputs/index.js';
+import { HtmlValidate } from 'html-validate';
+
+test('input controls server-render native fields with defaults and preserved attributes', async () => {
+  const html = renderToStaticMarkup(React.createElement('form',null,
+    React.createElement('label',{htmlFor:'email'},'Email'),React.createElement(TextField,{id:'email',name:'email',type:'email',defaultValue:'a@example.com',required:true}),
+    React.createElement('label',{htmlFor:'updates'},'Updates'),React.createElement(Checkbox,{id:'updates',name:'updates',value:'yes',defaultChecked:true}),
+    React.createElement('fieldset',null,React.createElement('legend',null,'Delivery'),React.createElement('label',{htmlFor:'mail'},'Email'),React.createElement(Radio,{id:'mail',name:'delivery',value:'email',defaultChecked:true})),
+    React.createElement('label',{htmlFor:'format'},'Format'),React.createElement(Select,{id:'format',name:'format',defaultValue:'text'},React.createElement('option',{value:'text'},'Text')),
+    React.createElement('button',{type:'submit'},'Save')));
+  // React serializes boolean attributes and void elements differently from the style rules.
+  const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off','void-style':'off'}});
+  assert.equal((await validator.validateString(html)).valid,true);
+  assert.match(html, /type="email"/); assert.match(html, /type="checkbox"/); assert.match(html, /type="radio"/);
+  assert.match(html, /name="format"/); assert.match(html, /value="text" selected=""/);
+});

@@ -19,6 +19,7 @@ Default targets cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and 
 | Token normalization and CSS export | `src/tokens.js` | Project-specific JSON and CSS variables; no semantic alias resolver or DTCG interchange implementation. |
 | React and Vue foundation providers | `src/react.js`, `src/vue.js` | Apply variables to a subtree; they do not generate components. |
 | Box, Container, Grid, Stack | `src/layout/index.ts`, `src/layout/css.ts` | Initial React and standalone HTML/CSS implementations; no Vue or native layout implementation. |
+| TextField, Checkbox, Radio, Select | `src/inputs/index.ts`, `examples/inputs.html` | Initial unstyled React native-control wrappers and standalone HTML example; consumers supply labels, group semantics, form handling, and styling. |
 | Component specifications | [Layout catalog](components/layout/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
 | Conversation, shared project model, generators | [Platform concept](superpowers/specs/2026-12-23-design-system-platform-design.md) | Proposed; no collaborative project persistence or native generators are implemented. |
 | Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | Documented operating guidance and proposed contracts; no harness, registry service, model router, or automated agent benchmark runner is shipped. |

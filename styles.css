@@ -27,6 +27,7 @@ header { display: flex; align-items: center; justify-content: space-between; gap
 header p { margin: 0; }
 header strong { letter-spacing: -.025em; }
 header .status { color: var(--muted); font-size: .875rem; text-align: right; }
+header .github-link { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; font-size: .875rem; font-weight: 600; }
 header hr { display: none; }
 main { max-width: 90.5rem; margin: auto; padding: 1.5rem 1.25rem 3rem; }
 nav[aria-label="On this page"] { overflow-x: auto; border-bottom: 1px solid var(--line); }

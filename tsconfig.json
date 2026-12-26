@@ -1,8 +1,18 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "NodeNext", "moduleResolution": "NodeNext",
-    "strict": true, "declaration": true, "outDir": "dist", "rootDir": "src",
-    "skipLibCheck": false, "jsx": "react-jsx", "noUncheckedIndexedAccess": true
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "declaration": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "skipLibCheck": false,
+    "jsx": "react-jsx",
+    "noUncheckedIndexedAccess": true
   },
-  "include": ["src/layout/**/*.ts"]
+  "include": [
+    "src/layout/**/*.ts",
+    "src/inputs/**/*.ts"
+  ]
 }

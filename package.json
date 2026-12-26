@@ -26,7 +26,11 @@
       "types": "./dist/layout/index.d.ts",
       "import": "./dist/layout/index.js"
     },
-    "./layout.css": "./dist/layout.css"
+    "./layout.css": "./dist/layout.css",
+    "./inputs": {
+      "types": "./dist/inputs/index.d.ts",
+      "import": "./dist/inputs/index.js"
+    }
   },
   "peerDependencies": {
     "react": ">=18",
@@ -47,5 +51,6 @@
     "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.js",
     "test:a11y": "npm run build && playwright test",
     "sync:studio": "node scripts/sync-studio.js"
-  }
+  },
+  "license": "MIT"
 }
