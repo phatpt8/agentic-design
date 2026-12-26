@@ -1,12 +1,14 @@
 # Component principles and requirements
 
-**Status:** Draft. These requirements guide future components and do not assert that implementations already exist.
+**Status:** Accepted authoring requirements for current and future components. Delivery maturity and qualified target evidence are recorded separately; acceptance of these rules does not establish a stable component release.
 
 ## Small and composable
 
 - Give each atom one clear responsibility and a clear boundary. Build larger workflows by composing atoms and documented patterns.
 - Keep runtime, dependencies, and public API as small as practical. Specify any required dependency and its purpose; do not sacrifice accessibility or platform behavior to reduce code size.
 - Prefer composition and native platform features over bespoke wrappers or behavior. Define extension points only when they address a real need.
+
+Primitives, composite contracts, patterns, and connected product experiences have different responsibilities under the [shared hierarchy](hierarchy.md). Category names are discovery aids; they are not maturity levels. Follow [adoption guidance](adoption.md) to add ownership and release coordination as reuse and risk grow, without creating separate startup/enterprise semantics.
 
 ## Naming
 

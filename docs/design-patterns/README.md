@@ -1,9 +1,12 @@
 # Design patterns
 
-**Status:** Draft framework; the pattern catalog is not yet populated.  
-**Scope:** Reusable solutions for recurring interface problems in enterprise products.
+**Status:** Accepted pattern-authoring guidance; the pattern catalog is not yet populated.
+
+**Scope:** Reusable solutions for recurring user tasks across small products, startups, and enterprise systems.
 
 Design patterns describe how people, content, and interface elements work together to accomplish a task. They shape the system's look and feel through consistent visual hierarchy, language, interaction, and use of foundation tokens. A pattern can be used directly when it fits the problem or adapted as the starting point for a business-specific solution.
+
+Patterns occupy a distinct level in the [shared hierarchy](../components/hierarchy.md): they explain task composition and recovery, while components expose reusable UI contracts and product features own business data and navigation. A pattern can include a reusable composite without becoming that component's API. Apply the same model at every organizational scale; [adoption guidance](../components/adoption.md) changes coordination and release responsibilities according to reuse and risk.
 
 ## How to use patterns
 

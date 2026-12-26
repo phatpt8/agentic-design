@@ -1,6 +1,6 @@
 # Component contracts
 
-**Status:** Accepted authoring requirements. Human-readable specifications and initial implementations exist for Box, Container, Grid, and Stack. A versioned machine-readable component schema and registry still require implementation; this status does not mark proposed components as available.
+**Status:** Accepted authoring requirements. Human-readable specifications and initial web implementations are listed in the [component catalog](../components/README.md). A versioned machine-readable component schema and registry still require implementation; this status does not mark proposed components as available.
 
 ## Purpose
 
@@ -12,6 +12,7 @@ A contract is distinct from a design pattern, which describes how elements work 
 
 | Area | Record |
 | --- | --- |
+| Classification and ownership | Composition level, primary category, canonical contract, core/domain/product ownership, and separate specification, per-target delivery, and evaluated-support status; see the [hierarchy](../components/hierarchy.md). |
 | Identity and purpose | Stable name, user goal, intended use, and situations where the component is unsuitable. |
 | Anatomy and content | Required and optional parts, labels, supporting content, and content constraints. |
 | Inputs and outputs | Configurable properties, allowed values and defaults, events or outcomes, and ownership of state. |

@@ -18,7 +18,7 @@ Give the select a visible `<label>` and meaningful option labels; provide an exp
 
 Make the initial selection deliberate. HTML `selected` marks a default option; React uncontrolled JSX uses `defaultValue` on `<select>`, not `selected` on `<option>`. For a required unanswered state, a single-select can use a first option with `value=""`, and `required` makes that placeholder invalid until a valid nonempty option is selected. If the placeholder is disabled, users generally cannot return to it after making a selection; choose this behavior intentionally. Server validation still applies. `readonly` is not a native select state; use `disabled` only when unavailable and account for its omission from form data.
 
-Keep native selection, focus and keyboard behavior; browser and operating-system menus can differ. Do not replace the select with a custom popup or duplicate its ARIA role and keys in this initial scope. Preserve `id`, `name`, `required`, `disabled`, form association, native events, descriptions and `HTMLSelectElement` ref in a future implementation. Follow the [shared input rules](README.md) for errors, labels, validation, accessibility and theming.
+Keep native selection, focus and keyboard behavior; browser and operating-system menus can differ. Do not replace the select with a custom popup or duplicate its ARIA role and keys in this initial scope. The current wrapper forwards `id`, `name`, `required`, `disabled`, form association, native events, descriptions and the `HTMLSelectElement` ref. Follow the [shared input rules](README.md) for errors, labels, validation, accessibility and theming.
 
 
 ## React component API

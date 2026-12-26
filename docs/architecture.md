@@ -23,7 +23,7 @@ Default targets cover HTML, CSS, vanilla JavaScript/TypeScript, React, Vue, and 
 | Box, Container, Grid, Stack | `src/layout/index.ts`, `src/layout/css.ts` | Initial React and standalone HTML/CSS implementations; no Vue or native layout implementation. |
 | Button, Label, Textarea and other inputs | `src/inputs/index.ts`, `examples/inputs.html` | Initial unstyled React native-control wrappers and standalone HTML example; consumers supply labels, group semantics, form handling, and styling. |
 | Text, Link, Badge, Icon, Divider, Alert | `src/content/index.ts`, `src/feedback/index.ts`, standalone examples | Initial unstyled React wrappers and native HTML; consumers provide SVG artwork and choose semantics, destinations, announcement behavior, and styling. |
-| Component specifications | [Layout catalog](components/layout/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
+| Component specifications | [Component catalog](components/README.md) | Human-readable specifications exist; a versioned machine-readable contract registry is proposed. |
 | Conversation, shared project model, generators | [Roadmap](roadmap.md) | Proposed; no collaborative project persistence or native generators are implemented. |
 | Agent harness, context policy, and task evaluations | [Agent guides](agents/README.md) | An initial in-memory workflow and CLI include an explicitly selected Codex CLI adapter and accept other trusted adapters. No bundled model, Studio conversation, registry service, model router, or automated agent benchmark runner is shipped. |
 | Accessibility | [Evaluation process](accessibility/conformance.md) | WCAG 2.2 AA is a target; formal conformance has not been established. |

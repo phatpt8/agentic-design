@@ -17,7 +17,7 @@ Write the group question as a visible legend and give each choice a specific lab
 
 Set at most one default `checked` option in HTML or `defaultChecked` option in uncontrolled React. A radio's `value` is the submitted choice, not its current checked state. For a required group, use native `required` on at least one same-named radio and visibly communicate the requirement at the group. The browser requires a selection from that group; the server must still validate. Do not use a preselected option for consent when an explicit choice is necessary.
 
-Use native focus and keyboard interaction; keyboard details can vary by browser, and arrow-key navigation within a group should be verified in supported environments. Do not add a custom radio role, roving Tab index or key handler to native radios. Preserve `disabled`, `required`, native events, form association and `HTMLInputElement` ref in a future implementation. Communicate a group validation error visibly and associate it with the relevant controls or group without losing each individual label. Follow the [shared input rules](README.md).
+Use native focus and keyboard interaction; keyboard details can vary by browser, and arrow-key navigation within a group should be verified in supported environments. Do not add a custom radio role, roving Tab index or key handler to native radios. The current wrapper forwards `disabled`, `required`, native events, form association and the `HTMLInputElement` ref. Communicate a group validation error visibly and associate it with the relevant controls or group without losing each individual label. Follow the [shared input rules](README.md).
 
 
 ## React component API

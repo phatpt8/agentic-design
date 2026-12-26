@@ -2,7 +2,7 @@
 
 Use this guide to find a supported solution, retrieve only the relevant guidance, and return a verified result with clear limitations. It is for coding and design agents, the people directing them, and harness owners. A harness is the software around a model that manages context, tools, permissions, execution, and evaluation.
 
-**Status:** This is a working guide for the current prototype and a proposed contract for future tooling. The repository has documentation, Foundation Studio, token exports, React/Vue foundation providers, and initial React and standalone HTML/CSS layout primitives. An initial local harness includes an optional Codex CLI adapter. It does not yet provide a bundled model, Studio conversation, machine-readable registry, agent query API, intent validator, generation service, or evaluation runner. See [architecture and availability](../architecture.md).
+**Status:** This is a working guide for the current prototype and a proposed contract for future tooling. The repository has documentation, Foundation Studio, token exports, React/Vue foundation providers, and initial React components with standalone HTML/CSS examples. An initial local harness includes an optional Codex CLI adapter. It does not yet provide a bundled model, Studio conversation, machine-readable registry, agent query API, intent validator, generation service, or evaluation runner. See [architecture and availability](../architecture.md).
 
 The shared design intent is independent of platform, language, framework, and styling. HTML/CSS, vanilla JavaScript/TypeScript, React, Vue, and Tailwind are the default portfolio; availability must be checked for the specific capability. Preserve the user's environment and choices. Other technologies require their own capability mappings and evidence.
 
@@ -22,6 +22,7 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 
 | Task | Start here | Read next only as needed |
 | --- | --- | --- |
+| Decide component level, shared ownership, or startup/enterprise adoption | [Component hierarchy](../components/hierarchy.md) | [Adoption and governance](../components/adoption.md), then the relevant category/contract. |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
 | Compose responsive layout | [Layout shared contract](../components/layout/README.md) | Only the selected [Box](../components/layout/box.md), [Container](../components/layout/container.md), [Grid](../components/layout/grid.md), or [Stack](../components/layout/stack.md) records and the [HTML example](../../examples/layout.html). |
 | Configure or reuse foundation values | [Default theme](../foundation/default-theme.md) | [Token architecture](../foundation/tokens.md) and provider setup in the [project overview](../../README.md#react-and-vue-integration). |

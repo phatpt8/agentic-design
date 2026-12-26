@@ -14,7 +14,7 @@ The local CLI starts with the repository foundation and default tokens. Use the 
 npm run harness -- --adapter scripts/codex-adapter.js
 ```
 
-Optionally add `--tokens /path/to/values.json` and `--theme /path/to/theme.json`; their shapes match `FoundationValues` and `FoundationTheme` in `src/harness/index.d.ts`. Studio does not currently export these JSON files. The CLI asks for a goal, presents one question at a time when the adapter requests clarification, and displays the returned HTML, foundation CSS variables, component CSS, and JavaScript. It does not choose a provider, run generated code, write output files, or verify accessibility. Check the result in its intended environment before use. The harness keeps the conversation in memory; the adapter or its service may have different retention practices.
+Optionally add `--tokens /path/to/values.json` and `--theme /path/to/theme.json`; their shapes match `FoundationValues` and `FoundationTheme` in `src/harness/index.d.ts`. Use Studio's `foundation.tokens.json` and `agentic-theme.json` downloads for these legacy flat values; they are not DTCG token documents. The CLI asks for a goal, presents one question at a time when the adapter requests clarification, and displays the returned HTML, foundation CSS variables, component CSS, and JavaScript. It does not choose a provider, run generated code, write output files, or verify accessibility. Check the result in its intended environment before use. The harness keeps the conversation in memory; the adapter or its service may have different retention practices.
 
 The adapter module must export an object named `adapter` with an async `complete(request)` function. It receives the instructions, goal, foundation guidance and normalized tokens, and conversation messages. Return an object or JSON string with one of these shapes:
 
@@ -97,7 +97,9 @@ Agent: Which endpoint and validation requirements should I use?
 User: POST /contact; require a valid email address.
 ```
 
-The agent retrieves only the relevant foundation and [input category](../components/categories/inputs.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
+In this recommended external-agent workflow, retrieve the relevant foundation and [input category](../components/categories/inputs.md) guidance before producing semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
+
+The current CLI loader supplies a fixed set of foundation/accessibility documents and normalized values (`src/harness/context.js`); it does not automatically retrieve component categories, apply enterprise governance, or verify output. The hierarchy-based retrieval above is recommended agent behavior and a future harness integration, not an implemented retrieval guarantee.
 
 ## Report an honest outcome
 

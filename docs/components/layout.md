@@ -47,7 +47,7 @@ A Stack should not add margins to arbitrary child elements as a hidden side effe
 
 ## Shared utility contract
 
-The utility interface exposes a small set of predictable, theme-aware layout decisions:
+The table below describes conceptual layout responsibilities, not the available props of every primitive. The leaf API tables and exported types define the implemented finite surface; for example, generic minimum-width, growth, and border props are not supplied by the initial Box API.
 
 | Concern | Examples of intent | Theme relationship |
 | --- | --- | --- |

@@ -1,9 +1,10 @@
 # Component API and implementation guidance
 
-**Status:** Draft guidance with initial implementations. Package entry points and peer ranges are declared in `package.json`: React `>=18` and Vue `>=3`. React and Vue foundation providers exist; layout components currently target React and standalone HTML/CSS. Supported-version test matrices and publication guarantees remain to be established.
+**Status:** Accepted implementation guidance with initial web implementations. Package entry points and peer ranges are declared in `package.json`: React `>=18` and Vue `>=3`. Providers and component implementations have different availability; use the [catalog](README.md) and [inventory](../architecture.md#available-and-proposed-capabilities). Declared peer ranges do not establish qualified version matrices or support commitments.
 
 ## API design
 
+- Use the [hierarchy](hierarchy.md) to distinguish reusable primitive/composite contracts from patterns and connected product features. Keep shared core, domain extension, and product ownership explicit; the [adoption guide](adoption.md) scales review and compatibility work without changing the component's semantics.
 - Establish consumer context before choosing a folder tree or runtime split. Follow the [component structure and bundling guide](../foundation/component-structure.md): inspect existing conventions, acknowledge data/state and execution ownership, ask about consequential unknowns, then read the selected technology branch. Extract files and lazy boundaries for an observable reason, and verify production behavior.
 - Model the component around its native element or platform control. Preserve familiar attributes, events, form participation, ref access, and browser semantics when applicable; document deliberate exceptions.
 - Use clear names and a small set of explicit props. Prefer native terminology and behavior over inventing equivalent props. Avoid duplicate sources of truth and ambiguous combinations.
