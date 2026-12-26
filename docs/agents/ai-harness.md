@@ -2,9 +2,17 @@
 
 **Status:** Proposed architecture and operating contract. Foundation Studio does not currently include this harness, a model provider integration, a machine-readable registry, or a generation service. Use the existing [architecture status](../architecture.md#available-and-proposed-capabilities) to identify working capabilities.
 
-An AI harness is the application around a model: it supplies relevant context, selects permitted tools, validates proposals, manages state and budgets, and records results. This guide is for harness implementers and agents operating within one. Its contract is independent of model provider, programming language, UI framework, and transport.
+An AI harness is the application around a model: it supplies relevant context, selects permitted tools, validates proposals, manages state and budgets, and records results. This guide is for harness implementers and agents operating within one. Its core contract is independent of model provider, framework, platform, programming language, and transport.
 
 Start with the [agent entry point](README.md), [context-efficiency guide](context-efficiency.md), and [prioritized roadmap](../roadmap.md). A local CLI, desktop agent, or hosted application can implement the same boundaries. MCP or another transport may expose tools; a transport does not define the design model or confer authority to execute an action.
+
+## Start simple and discover the need
+
+Begin with the user's goal and the core [foundation](../foundation/README.md), not a preselected framework, component inventory, architecture, or assumption about the finished interface. Inspect any existing project and established user choices first. For a new web task with no specified technology, start with semantic HTML and CSS, adding plain JavaScript only where behavior needs it; use TypeScript when selected for the task, with a JavaScript build or output suitable for the browser. This raw web profile is the default starting point, not a mandatory target for every platform.
+
+Build context progressively: identify what is known, what remains unknown, and which decision changes the solution. Ask focused questions in natural language when a missing goal, platform, behavior, or consequential constraint cannot be established from the request or available context. Do not invent user needs or silently promote a guess into a requirement. Reuse answers and authorized decisions already provided, avoid asking for facts the project already supplies, and continue independent work while clarification is pending. A necessary answer must be obtained before work that depends on it. Present routine defaults as defaults, not user decisions.
+
+Choose only the smallest foundation rules and [component category](../components/categories/README.md) needed for the current task; discover current contracts and availability from the maintained folders rather than embedding a component list in the harness. A user-selected framework, existing project, or non-web platform changes the target profile; preserve it and check its actual capabilities. Do not force the default web profile onto it or claim an adapter exists merely because a target is requested.
 
 ## Keep the core and its adapters separate
 
@@ -19,14 +27,14 @@ flowchart TD
     V --> D["Review decisions and resulting diff"]
     D --> G["Selected target adapter"]
     G --> S["Isolated output and target checks"]
-    S --> O["Artifacts, manifest and evidence"]
+    S --> O["Artifacts, checks and limitations"]
     O --> H
     C["Catalog and project content: untrusted data"] --> R
     M["Configured provider and model adapter"] --- P
     T["Permitted tool adapters"] --- H
 ```
 
-This graph describes a proposed boundary. Retrieval, validation, execution, and evidence storage should have explicit interfaces even when one process initially hosts them. The model can propose a patch; deterministic validation and the harness decide whether it can proceed under the task's established authorization.
+This graph describes a proposed boundary. Retrieval, validation, execution, and any optional evidence storage should have explicit interfaces even when one process initially hosts them. The model can propose a patch; deterministic validation and the harness decide whether it can proceed under the task's established authorization. Reviewing a diff does not itself require an extra user approval for work already authorized; ask before a consequential action outside that scope.
 
 ## Carry a small task envelope
 
@@ -41,21 +49,47 @@ Define a serializable envelope before adding conversational orchestration. The f
 | Resource limits | Input/output allowance, tool-call and repair-attempt limits, wall-clock deadline, and monetary ceiling where billing information is available. |
 | Outcome | Proposed/accepted revision, artifact identity, actual checks, diagnostics, usage, limitations, and terminal or resumable status. |
 
-Do not put credentials in the envelope. Resolve credentials through the host's established secret mechanism. Persist only the information needed for reproducibility, resumption, evaluation, and authorized support; define access and retention before storing prompts or consumer content.
+Do not put credentials in the envelope. Resolve credentials through the host's established secret mechanism. Keep task data local by default where the host permits, and make any data sent to the configured model provider or other external service clear before that transfer. Do not create persistent audit files, manifests, prompt logs, or copies of project content by default. When persistence is requested or required by the host, state the purpose, location, access, retention, and deletion policy; store only what is needed and redact secrets and unnecessary personal data. Do not promise zero transmission when a selected remote provider requires context.
 
 A structured summary records explicit decisions, observed results, and remaining work. It should not request or retain private model reasoning. Preserve evidence links and source identities so a resumed run can verify the summary instead of treating it as permanent truth.
 
 ## Run the bounded loop
 
-1. **Establish scope.** Read the actual user request and applicable project instructions. Preserve explicit target choices and existing work. Reuse authorization already established for this task; surface a new consequential action when it falls outside that scope.
+1. **Understand the need.** Start with the user’s goal, foundation, existing environment, and authorized scope. Do not assume missing requirements. Ask focused questions when their answers affect the solution, reuse what is already known, and continue work that does not depend on the answer.
 2. **Retrieve minimally.** Load the small index, selected contracts, relevant token roles, and one verified example. Confirm availability against current source. Use the [context-efficiency rules](context-efficiency.md) to avoid repeated full-document and tool-output dumps.
 3. **Propose a revision.** Identify the base revision, changed intent, assumptions, and target implications. Defaults must be visible. A stale base produces a conflict; it must not replace newer decisions silently.
 4. **Validate before generation.** Check shape, references, token types, required states, and target capabilities. Distinguish blocking errors, explicit adaptations, warnings, and checks not performed. Schema validity alone does not establish a usable or accessible interface.
-5. **Generate within the agreed boundary.** Start by exporting to a new directory. Resolve output paths against the allowed root, constrain dependencies and fetched assets, and keep incomplete output separate from accepted artifacts. Existing-project regeneration needs an ownership and conflict policy first.
-6. **Check the result.** Run the target's applicable build, contract, behavior, and accessibility checks. Verify the actual rendered or native output. Use bounded repair attempts with specific diagnostics; stop when the limit is reached and retain the useful evidence.
+5. **Generate within the agreed boundary.** For a new standalone export, use a fresh directory when appropriate. For an existing project, inspect its conventions and modify only authorized files, preserving user edits. Detect stale revisions and ownership conflicts before overwriting; surface unresolved conflicts. Resolve paths against the allowed root, constrain dependencies and fetched assets, and identify incomplete output.
+6. **Check the result.** Run the target's applicable build, contract, behavior, and accessibility checks. Verify the actual rendered or native output. Use bounded repair attempts with specific diagnostics; stop when the limit is reached and report the useful evidence without automatically creating an audit record.
 7. **Hand off accurately.** Provide the artifact/diff, input and adapter versions, checks actually run, unresolved requirements, and manual evaluation pending. A failed or cancelled run must not appear as a completed export.
 
 Changing the target profile, accepted intent, dependency set, or relevant contract invalidates affected acceptance and evidence. Revalidate the changed scope; unchanged evidence can be reused only when its input identity and applicability remain valid.
+
+## Illustrative first task
+
+This example describes a possible harness interaction, not an implemented service, schema, or API:
+
+```text
+User: I need a simple contact form for a new web page.
+Agent: What information should the form collect, and where should it submit?
+User: An email address; submit it to my existing server endpoint.
+Agent: Which endpoint and validation requirements should I use?
+User: POST /contact; require a valid email address.
+```
+
+The agent retrieves only the relevant foundation and [input category](../components/categories/inputs.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a claim that a form generator is available.
+
+## Report an honest outcome
+
+| Outcome | What the user receives | Artifact status |
+| --- | --- | --- |
+| Complete | Result or diff, applied defaults, checks actually run, and relevant limitations. | Ready for the stated scope, subject to the reported checks. |
+| Needs a decision | The specific unanswered question and any independent work already completed. | Dependent work remains pending. |
+| Blocked | The missing capability, failed check, or unavailable tool and the impact. | Do not present affected output as complete. |
+| Cancelled | What stopped and any retained partial work. | Clearly marked partial; no further actions. |
+| Partially complete | Completed work, unresolved work and evidence, and a concrete next step. | Distinguish usable portions from unverified or incomplete ones. |
+
+A successful automated check does not establish full accessibility or compatibility. A failed or unperformed check must remain visible in the outcome. The response can carry this information without creating a persistent report unless one is requested or required.
 
 ## Enforce trust boundaries at execution time
 
@@ -101,4 +135,4 @@ stateDiagram-v2
 
 ## Prove the harness before expanding it
 
-Start with the current responsive layout task, then the proposed settings-form journey in the [roadmap](../roadmap.md). Use the [evaluation guide](evaluations.md) to distinguish library regressions, agent effectiveness, execution safety, and complete-product accessibility evidence. Save a compact run report with enough identity to reproduce checks and explain limitations; do not claim deterministic AI output.
+Start with the current responsive layout task, then the proposed settings-form journey in the [roadmap](../roadmap.md). Use the [evaluation guide](evaluations.md) to distinguish library regressions, agent effectiveness, execution safety, and complete-product accessibility evidence. Return enough information to understand the output, checks, and limitations; save a report only when requested or required. Do not claim deterministic AI output.

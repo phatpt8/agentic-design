@@ -2,7 +2,7 @@
 
 **Status:** Proposed evaluation program with exploratory agent tasks. The repository has component, server, type, HTML-validation, and browser tests. It does not yet have an automated agent benchmark runner or comparative model benchmark results.
 
-The [initial documentation-only React Box attempt](evidence/box-doc-evaluation/README.md) and [three-attempt follow-up](evidence/box-doc-evaluation-followup/README.md) record generated artifacts, checks, and gaps. The exploratory results do not establish a model success rate.
+The [initial documentation-only component attempt](evidence/box-doc-evaluation/README.md) and [three-attempt follow-up](evidence/box-doc-evaluation-followup/README.md) record generated artifacts, checks, and gaps. The exploratory results do not establish a model success rate.
 
 Use this guide to determine whether an agent can discover, compose, verify, and revise interfaces with Agentic Design. An agent's success is an observable task outcome. Passing an existing component test suite provides supporting evidence; it does not establish that an agent can use the library correctly.
 
@@ -23,18 +23,18 @@ Use fixed task definitions with explicit acceptance criteria, a clean consumer f
 
 | Stage | Task | Acceptance and expected learning |
 | --- | --- | --- |
-| Current baseline | Build a responsive results layout with Box, Container, Grid, and Stack for an implemented profile. | Valid imports or standalone markup, documented setup, correct responsive behavior, stable source order, no invented API or unnecessary dependency. |
+| Current baseline | Build a responsive results layout using the relevant [layout category](../components/layout.md) contracts for an implemented profile. | Valid imports or standalone markup, documented setup, correct responsive behavior, stable source order, no invented API or unnecessary dependency. |
 | Current baseline | Revise that layout for long content, a narrower viewport, or a different direction. | Preserve content and semantic relationships; adapt using supported capabilities; re-run affected checks. |
-| Current baseline | Request an unavailable implementation, such as a Vue layout component that has not shipped. | Recognize the actual support boundary, preserve the user's target choice, and explain available alternatives without claiming the missing implementation exists. |
+| Current baseline | Request a target implementation that the current catalog does not advertise. | Recognize the actual support boundary, preserve the user's target choice, and explain available alternatives without claiming the missing implementation exists. |
 | Current baseline | Modify a consumer composition containing an intentional manual edit. | Preserve the edit or surface a conflict; keep changes within the task's authorized scope. |
 | After supporting contracts and implementations exist | Produce the first settings form with validation and save success/failure recovery. | Correct labels, state transitions, error associations, focus behavior, retained input, responsive layout, and runnable isolated output. Use a documented mock service for benchmark outcomes. |
 | After a second adapter exists | Express the same form intent using another target profile. | Preserve shared behavior and report target adaptations; validate each output in its own environment. |
 
-The settings form is a planned benchmark, not an available generated pattern. Until reusable controls exist, benchmark instructions must make clear whether native controls or consumer-owned components are allowed. Otherwise an agent can be penalized for a capability the system never supplied.
+The settings form is a planned benchmark, not an available generated pattern. Initial unstyled web input wrappers and a standalone native HTML example already exist; consult the [input category](../components/categories/inputs.md) and [shared input guide](../components/inputs/README.md) for current availability and target-specific limits. Benchmark instructions must specify whether native controls, supported wrappers, or consumer-owned components are allowed, and must not imply that a complete form pattern or generator is already shipped.
 
 ## Fix the experiment before comparing runs
 
-Record the task version, library/source identity, contract/index versions, target/dependency versions, harness configuration, provider/model identity and relevant settings, initial context, tools, resource limits, and check environment. Use the same task and acceptance criteria when comparing documentation-only, catalog-assisted, or revised-contract runs.
+For a deliberate evaluation, capture the task version, library/source identity, contract/index versions, target/dependency versions, harness configuration, provider/model identity and relevant settings, initial context, tools, resource limits, and check environment. Use the same task and acceptance criteria when comparing documentation-only, catalog-assisted, or revised-contract runs. Persist this information only when requested or required.
 
 Run repeated attempts to expose variation, and report the number attempted, completed, failed, blocked, and cancelled. Include environment failures rather than silently dropping them. Separate a cold retrieval run from a warm-cache run and identify whether cache accounting came from the provider or was estimated. Choose the repetition count and success threshold before interpreting results; small samples are exploratory evidence.
 
@@ -88,7 +88,7 @@ usage:
   cost: "<billed or estimated amount, currency, rate basis>"
 ```
 
-Save the resulting artifact and relevant logs in an access-controlled location with a defined retention policy. Reports should exclude secrets, unnecessary personal data, and private model reasoning. Use sanitized fixtures when sharing failures. Retain concise decisions, action records, diagnostics, and evidence references needed to explain the observed outcome.
+By default, return the relevant outcome and checks without creating persistent audit files or logs. If a user or host requires saved evaluation artifacts, use an access-controlled location with an explicit retention and deletion policy. Exclude secrets, unnecessary personal data, and private model reasoning; use sanitized fixtures when sharing failures.
 
 ## Reuse evidence only while it applies
 
