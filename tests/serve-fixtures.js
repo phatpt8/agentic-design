@@ -1,6 +1,11 @@
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
+import React from 'react';
+import {renderToStaticMarkup,renderToString} from 'react-dom/server';
+import {List,ListItem,Table} from '../dist/collections/index.js';
+import {Pagination} from '../dist/navigation/index.js';
+import {VirtualList} from '../dist/virtualized/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const inputsBundle = await build({entryPoints:['tests/fixtures/inputs.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -9,13 +14,39 @@ const feedbackBundle = await build({entryPoints:['tests/fixtures/feedback.jsx'],
 const iconsBundle = await build({entryPoints:['tests/fixtures/icons-divider.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const avatarBundle = await build({entryPoints:['tests/fixtures/avatar-spinner.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const progressBundle = await build({entryPoints:['tests/fixtures/progress-skeleton.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const collectionsBundle = await build({entryPoints:['tests/fixtures/collections.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const hydrateBundle = await build({entryPoints:['tests/fixtures/virtual-hydrate.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const semanticBundle = await build({entryPoints:['tests/fixtures/semantics.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const fixture = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Layout accessibility fixture</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/layout.css"><style>body{font-family:system-ui;margin:0;color:#202a24;background:white}main{padding:1rem}input,button{font:inherit;max-width:100%;box-sizing:border-box}label,p,h1,h2,h3{overflow-wrap:anywhere}:focus-visible{outline:3px solid #005fcc;outline-offset:3px}@media(forced-colors:active){:focus-visible{outline-color:Highlight}}</style></head><body><main><h1>Layout accessibility fixture</h1><div id="react-root"></div><div id="vue-root"></div></main><script type="module" src="/fixture.js"></script></body></html>';
+const fixtureItems = Array.from({length:200},(_,i)=>({id:i,name:`Project ${i+1}`}));
+function ssrCollections(req) {
+  const requested=Number(new URL(req.url,'http://localhost').searchParams.get('page') || 1);
+  const page=Number.isInteger(requested) && requested>=1 && requested<=3 ? requested : 1;
+  const labels={previous:'Previous page',next:'Next page',page:n=>`Page ${n}`};
+  const body=renderToStaticMarkup(React.createElement('main',null,
+    React.createElement('h1',null,'Projects'),
+    React.createElement(List,{'aria-label':'Page results'},React.createElement(ListItem,null,`Page ${page} item`)),
+    React.createElement(Table,null,React.createElement('caption',null,'Project status'),React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',{scope:'col'},'Name'))),React.createElement('tbody',null,React.createElement('tr',null,React.createElement('td',null,'Atlas')))),
+    React.createElement(Pagination,{page,pageCount:3,getPageHref:n=>`?page=${n}`,label:'Project pages',labels}),
+    React.createElement(VirtualList,{items:fixtureItems,getKey:item=>item.id,renderItem:item=>item.name,label:'All projects',enableLabel:'Use virtual view',showAllLabel:'Show all projects',width:300,height:160,rowHeight:40})
+  ));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Collections</title></head><body>${body}</body></html>`;
+}
+function ssrVirtualHydration() {
+  const content=renderToString(React.createElement(VirtualList,{items:fixtureItems,getKey:item=>item.id,renderItem:item=>item.name,label:'All projects',enableLabel:'Use virtual view',showAllLabel:'Show all projects',width:300,height:160,rowHeight:40}));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hydration fixture</title></head><body><main><h1>Projects</h1><div id="root">${content}</div></main><script type="module" src="/virtual-hydrate.js"></script></body></html>`;
+}
 const routes = new Map([
   ['/',()=>fixture],
   ['/fixture.js',()=>bundle.outputFiles[0].text],
   ['/inputs',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Input fixture</title></head><body><div id="root"></div><script type="module" src="/inputs.js"></script></body></html>'],
   ['/inputs.js',()=>inputsBundle.outputFiles[0].text],
+  ['/virtual-hydrated',ssrVirtualHydration],
+  ['/virtual-hydrate.js',()=>hydrateBundle.outputFiles[0].text],
+  ['/collections',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Collections fixture</title><meta name="viewport" content="width=device-width,initial-scale=1"></head><body><div id="root"></div><script type="module" src="/collections.js"></script></body></html>'],
+  ['/collections.js',()=>collectionsBundle.outputFiles[0].text],
+  ['/collections-ssr',ssrCollections],
+  ['/collections-example',()=>readFile('examples/collections.html','utf8')],
   ['/progress-skeleton',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Progress fixture</title><link rel="stylesheet" href="/src/feedback/spinner.css"></head><body><div id="root"></div><script type="module" src="/progress-skeleton.js"></script></body></html>'],
   ['/progress-skeleton.js',()=>progressBundle.outputFiles[0].text],
   ['/progress-skeleton-example',()=>readFile('examples/progress-skeleton.html','utf8')],
@@ -42,6 +73,6 @@ const routes = new Map([
 http.createServer(async(req,res)=>{
   const path = new URL(req.url,'http://localhost').pathname;
   if(!routes.has(path)){res.writeHead(404);res.end();return;}
-  try {res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html');res.end(await routes.get(path)());}
+  try {res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html');res.end(await routes.get(path)(req));}
   catch {res.writeHead(500);res.end('Fixture failed');}
 }).listen(Number(process.env.A11Y_FIXTURE_PORT || 4382),'127.0.0.1');

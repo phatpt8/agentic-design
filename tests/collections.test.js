@@ -1,0 +1,56 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import React from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
+import {List,ListItem,Table} from '../dist/collections/index.js';
+import {Pagination} from '../dist/navigation/index.js';
+import {VirtualList} from '../dist/virtualized/index.js';
+import {assertValidHtml} from './html-validation.js';
+import {readFile} from 'node:fs/promises';
+
+const labels={previous:'Previous page',next:'Next page',page:n=>`Page ${n}`};
+const pagination={page:5,pageCount:10,getPageHref:n=>`?page=${n}`,label:'Results pages',labels};
+test('native list and table preserve semantics and React props',async()=>{
+  const html=renderToStaticMarkup(React.createElement('main',null,
+    React.createElement('h1',null,'Projects'),
+    React.createElement(List,{as:'ol',start:3},React.createElement(ListItem,null,'First')),
+    React.createElement(Table,null,React.createElement('caption',null,'Projects'),React.createElement('thead',null,React.createElement('tr',null,React.createElement('th',{scope:'col'},'Name'))),React.createElement('tbody',null,React.createElement('tr',null,React.createElement('td',null,'Atlas'))))));
+  await assertValidHtml(html,'collections.html');
+  assert.match(html,/<ol start="3"><li>First<\/li><\/ol>/);
+  assert.match(html,/<caption>Projects<\/caption>/);
+  assert.match(html,/<th scope="col">Name<\/th>/);
+});
+test('pagination bounds output, marks current link and supports empty results',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Pagination,pagination));
+  await assertValidHtml(html,'pagination.html');
+  assert.match(html,/<nav aria-label="Results pages">/);
+  assert.match(html,/href="\?page=5" aria-label="Page 5" aria-current="page"/);
+  assert.match(html,/aria-hidden="true">…/);
+  assert.equal((html.match(/aria-current="page"/g)||[]).length,1);
+  assert.equal(renderToStaticMarkup(React.createElement(Pagination,{...pagination,page:1,pageCount:0})), '');
+  const first=renderToStaticMarkup(React.createElement(Pagination,{...pagination,page:1,pageCount:2,getPageHref:n=>`?filter=active&page=${n}`}));
+  assert.doesNotMatch(first,/Previous page/);
+  assert.match(first,/filter=active&amp;page=2/);
+  const last=renderToStaticMarkup(React.createElement(Pagination,{...pagination,page:2,pageCount:2}));
+  assert.doesNotMatch(last,/Next page/);
+
+  const large=renderToStaticMarkup(React.createElement(Pagination,{...pagination,page:500000,pageCount:1000000}));
+  assert.ok((large.match(/<a /g)||[]).length <= 9);
+  for(const props of [{page:0},{page:11},{page:1,pageCount:-1},{page:1,pageCount:0.5},{page:1,pageCount:0,getPageHref:null},{getPageHref:()=>''}]) {
+    assert.throws(()=>renderToStaticMarkup(React.createElement(Pagination,{...pagination,...props})));
+  }
+});
+test('optional virtual list server-renders the complete list without a dead toggle',()=>{
+  const items=Array.from({length:50},(_,i)=>({id:i,name:`Project ${i+1}`}));
+  const html=renderToStaticMarkup(React.createElement(VirtualList,{items,getKey:item=>item.id,renderItem:item=>item.name,label:'Projects',enableLabel:'Use virtual view',showAllLabel:'Show all',width:300,height:160,rowHeight:40}));
+  assert.equal((html.match(/<li>/g)||[]).length,50);
+  assert.doesNotMatch(html,/<button/);
+  assert.match(html,/Project 50/);
+});
+
+
+test('standalone native collections example is valid and script-free',async()=>{
+  const html=await readFile(new URL('../examples/collections.html',import.meta.url),'utf8');
+  await assertValidHtml(html,'examples/collections.html');
+  assert.doesNotMatch(html,/<script\b/);
+});

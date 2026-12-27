@@ -113,6 +113,12 @@ Use native images and HTML/CSS for an avatar and loading message; see [examples/
 
 Use native `<progress>` and a decorative placeholder with visible loading text; see [examples/progress-skeleton.html](examples/progress-skeleton.html). Optional React `Progress` and `Skeleton` wrappers are exported from `agentic-design/feedback`. Skeleton's optional styling is included in `agentic-design/feedback.css`. See the [Progress](docs/components/feedback/progress.md) and [Skeleton](docs/components/feedback/skeleton.md) guides for APIs and examples.
 
+## Lists, tables, and pagination
+
+Use native HTML for lists, tables, and page links; see [examples/collections.html](examples/collections.html). Optional React wrappers are exported from `agentic-design/collections`, and URL-based `Pagination` is exported from `agentic-design/navigation`. The caller provides page data and working URLs. See the [List](docs/components/collections/list.md), [Table](docs/components/collections/table.md), and [Pagination](docs/components/navigation/pagination.md) guides.
+
+For measured large-list needs, an optional [virtualized list](docs/components/collections/virtual-list.md) integration uses `react-virtualized`. Its full native list is the default and no-JavaScript fallback; users can explicitly switch views. Review its accessibility and initial-render limitations before use.
+
 ## React and Vue integration
 
 The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.

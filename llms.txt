@@ -72,8 +72,13 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Initial native-first content atoms are available.
 - [Feedback](docs/components/categories/feedback.md): Status and outcomes; Alert is available.
 - [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
-- [Navigation](docs/components/categories/navigation.md): Moving between locations; Link is available.
+- [Navigation](docs/components/categories/navigation.md): Moving between locations; Link and Pagination are available.
 - [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
+- [List](docs/components/collections/list.md): Native ordered and unordered lists.
+- [List Item](docs/components/collections/list-item.md): Native list item wrapper.
+- [Table](docs/components/collections/table.md): Native table structure and header guidance.
+- [Pagination](docs/components/navigation/pagination.md): Shared URL-based page navigation.
+- [Virtualized list](docs/components/collections/virtual-list.md): Optional react-virtualized integration and accessibility limitations.
 - [Avatar](docs/components/content/avatar.md): Native image with explicit alternative text.
 - [Progress](docs/components/feedback/progress.md): Native measurable or indeterminate progress.
 - [Skeleton](docs/components/feedback/skeleton.md): Static decorative loading placeholder.

@@ -15,6 +15,9 @@
     "src/layout/**/*.ts",
     "src/inputs/**/*.ts",
     "src/content/**/*.ts",
-    "src/feedback/**/*.ts"
+    "src/feedback/**/*.ts",
+    "src/collections/**/*.ts",
+    "src/navigation/**/*.ts",
+    "src/virtualized/**/*.ts"
   ]
 }

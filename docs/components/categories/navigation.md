@@ -10,6 +10,7 @@
 
 ## Component documents
 
+- [Pagination](../navigation/pagination.md) — URL-based navigation shared across data displays.
 - [Link](../content/link.md) — native navigation and an initial unstyled React wrapper.
 
 See the [shared category direction](README.md#shared-direction) and [semantic HTML guide](../../foundation/semantic-html.md).

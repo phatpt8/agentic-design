@@ -8,6 +8,7 @@
     "html-validate": "^11.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-virtualized": "^10.0.2",
     "shadcn": "^4.24.1",
     "typescript": "^7.1.2",
     "vue": "^3.5.48"
@@ -47,17 +48,37 @@
       "types": "./dist/feedback/index.d.ts",
       "import": "./dist/feedback/index.js"
     },
-    "./feedback.css": "./src/feedback/spinner.css"
+    "./feedback.css": "./src/feedback/spinner.css",
+    "./collections": {
+      "types": "./dist/collections/index.d.ts",
+      "import": "./dist/collections/index.js"
+    },
+    "./navigation": {
+      "types": "./dist/navigation/index.d.ts",
+      "import": "./dist/navigation/index.js"
+    },
+    "./virtualized": {
+      "types": "./dist/virtualized/index.d.ts",
+      "import": "./dist/virtualized/index.js"
+    }
   },
   "peerDependencies": {
     "react": ">=18",
-    "vue": ">=3"
+    "vue": ">=3",
+    "react-virtualized": "^10.0.2",
+    "react-dom": ">=18"
   },
   "peerDependenciesMeta": {
     "react": {
       "optional": true
     },
     "vue": {
+      "optional": true
+    },
+    "react-virtualized": {
+      "optional": true
+    },
+    "react-dom": {
       "optional": true
     }
   },

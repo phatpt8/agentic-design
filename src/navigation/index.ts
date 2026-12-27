@@ -1,0 +1,49 @@
+import {createElement, forwardRef} from 'react';
+import type {ComponentPropsWithoutRef, ReactNode} from 'react';
+
+export type PaginationLabels = {
+  previous: string;
+  next: string;
+  page: (page: number) => string;
+};
+export type PaginationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children' | 'dangerouslySetInnerHTML' | 'aria-label' | 'aria-labelledby'> & {
+  page: number;
+  pageCount: number;
+  getPageHref: (page: number) => string;
+  label: string;
+  labels: PaginationLabels;
+  'aria-label'?: never;
+  'aria-labelledby'?: never;
+};
+
+/** Links represent pages; the caller owns data, URL construction and navigation. */
+export const Pagination = forwardRef<HTMLElement, PaginationProps>(function Pagination({page, pageCount, getPageHref, label, labels, ...props}, ref) {
+  if (!Number.isSafeInteger(pageCount) || pageCount < 0 || !Number.isSafeInteger(page) || page < 1 || (pageCount === 0 ? page !== 1 : page > pageCount)) {
+    throw new RangeError('Pagination requires a nonnegative integer pageCount and a valid one-based page');
+  }
+  if (typeof label !== 'string' || !label.trim() || !labels || typeof labels.previous !== 'string' || !labels.previous.trim() || typeof labels.next !== 'string' || !labels.next.trim() || typeof labels.page !== 'function' || typeof getPageHref !== 'function') {
+    throw new TypeError('Pagination requires a label, link labels, and a getPageHref function');
+  }
+  if (pageCount === 0) return null;
+  const href = (n: number) => {
+    const value = getPageHref(n);
+    if (typeof value !== 'string' || !value.trim()) throw new TypeError('getPageHref must return a non-empty URL');
+    return value;
+  };
+  const link = (n: number, content: ReactNode, ariaLabel: string, key: string, current = false) => {
+    if (typeof ariaLabel !== 'string' || !ariaLabel.trim()) throw new TypeError('Page labels must be non-empty strings');
+    return createElement('li', {key}, createElement('a', {href:href(n), 'aria-label':ariaLabel, 'aria-current':current ? 'page' : undefined}, content));
+  };
+  const pages = [...new Set([1, pageCount, page-1, page, page+1].filter(n => n >= 1 && n <= pageCount))].sort((a,b)=>a-b);
+  const items: ReactNode[] = [];
+  if (page > 1) items.push(link(page-1, labels.previous, labels.previous, 'previous'));
+  let previous = 0;
+  for (const n of pages) {
+    if (n - previous === 2) items.push(link(n-1, n-1, labels.page(n-1), `page-${n-1}`));
+    else if (previous > 0 && n - previous > 2) items.push(createElement('li', {key:`gap-${n}`, 'aria-hidden':true}, '…'));
+    items.push(link(n, n, labels.page(n), `page-${n}`, n === page));
+    previous = n;
+  }
+  if (page < pageCount) items.push(link(page+1, labels.next, labels.next, 'next'));
+  return createElement('nav', {...props, 'aria-label':label, ref}, createElement('ul', null, ...items));
+});

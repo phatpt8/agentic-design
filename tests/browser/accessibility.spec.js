@@ -564,3 +564,55 @@ test.describe('native progress and skeleton without JavaScript',()=>{
     await expect(page.locator('.ad-skeleton')).toHaveAttribute('aria-hidden','true');
   });
 });
+
+
+test('native collections, pagination, and optional virtual list compose',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/collections?page=1`);
+  await expect(page.getByRole('table',{name:'Project status'})).toBeVisible();
+  await expect(page.getByRole('columnheader',{name:'Name'})).toBeVisible();
+  const nav=page.getByRole('navigation',{name:'Project pages'});
+  await expect(nav.getByRole('link',{name:'Page 1'})).toHaveAttribute('aria-current','page');
+  await nav.getByRole('link',{name:'Page 2'}).click();
+  await expect(page).toHaveURL(`${base}/collections?page=2`);
+  await expect(page.getByRole('list',{name:'Page results'})).toContainText('Page 2 item');
+  let list=page.getByRole('list',{name:'All projects'});
+  await expect(list.getByRole('listitem')).toHaveCount(200);
+  const toggle=page.getByRole('button',{name:'Use virtual view'}); await toggle.focus(); await page.keyboard.press('Space');
+  await expect(page.getByRole('button',{name:'Show all projects'})).toBeFocused();
+  list=page.getByRole('list',{name:'All projects'});
+  const count=await list.getByRole('listitem').count(); expect(count).toBeGreaterThan(0); expect(count).toBeLessThan(30);
+  await expect(list.getByRole('listitem').first()).toHaveAttribute('aria-setsize','200');
+  await list.evaluate(element => {element.scrollTop=element.scrollHeight; element.dispatchEvent(new Event('scroll'));});
+  await expect(list.getByText('Project 200',{exact:true})).toBeVisible();
+  await expect(list.getByRole('listitem').last()).toHaveAttribute('aria-posinset','200');
+  await scan(page);
+  await page.getByRole('button',{name:'Show all projects'}).click();
+  await expect(page.getByRole('list',{name:'All projects'}).getByRole('listitem')).toHaveCount(200);
+});
+
+test.describe('server-rendered collections without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('page links navigate to server-rendered results and full list remains available',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/collections-ssr?page=1`);
+    await expect(page.getByRole('list',{name:'All projects'}).getByRole('listitem')).toHaveCount(200);
+    await expect(page.getByRole('button',{name:'Use virtual view'})).toHaveCount(0);
+    await page.getByRole('link',{name:'Page 2'}).click();
+    await expect(page).toHaveURL(`${base}/collections-ssr?page=2`);
+    await expect(page.getByRole('list',{name:'Page results'})).toContainText('Page 2 item');
+    await expect(page.getByRole('link',{name:'Page 2'})).toHaveAttribute('aria-current','page');
+  });
+});
+
+
+test('virtual list hydrates the complete server-rendered list before opting in',async({page})=>{
+  const errors=[];page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(message.type()==='error') errors.push(message.text());});
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/virtual-hydrated`);
+  await expect(page.getByRole('button',{name:'Use virtual view'})).toBeVisible();
+  await expect(page.getByRole('list',{name:'All projects'}).getByRole('listitem')).toHaveCount(200);
+  await page.getByRole('button',{name:'Use virtual view'}).click();
+  await expect(page.getByRole('button',{name:'Show all projects'})).toBeVisible();
+  expect(await page.getByRole('list',{name:'All projects'}).getByRole('listitem').count()).toBeLessThan(30);
+  expect(errors).toEqual([]);
+});
