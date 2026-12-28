@@ -58,8 +58,9 @@ Here is a starting prompt you can adapt:
 Use Agentic Design to help me with [describe your goal].
 
 Start with llms.txt and the relevant foundation and component guidance.
-Consider my existing context and choices, and ask focused questions when
-important details are missing. Start with the simplest suitable solution.
+Consider my existing context and choices, and ask a focused question to
+understand or confirm my requirements before generating a solution. Do not
+invent requirements. Start with the simplest suitable solution.
 Use my foundation values if provided; otherwise identify the defaults used.
 Report the result, checks performed, and any remaining limitations.
 ```
@@ -259,7 +260,7 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 | Choose or change technology | [Target profiles](docs/target-profiles.md) |
 | Understand design decisions and token roles | [Foundations](docs/foundation/README.md) |
 | Specify a reusable component | [Component standards](docs/components/README.md) and [contract template](docs/components/template.md) |
-| Compose a complete task | [Design patterns](docs/design-patterns/README.md), whose published catalog is currently empty |
+| Compose a complete task | [Design patterns](docs/design-patterns/README.md), including the draft responsive page-shell pattern |
 | Make agents use less context | [Context and model-token efficiency](docs/agents/context-efficiency.md) |
 | Build agent orchestration | [AI harness](docs/agents/ai-harness.md) |
 | Measure agent success and cost | [Agent evaluations](docs/agents/evaluations.md) |
