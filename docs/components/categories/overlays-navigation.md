@@ -9,6 +9,7 @@
 
 ## Components
 
+- [Navigation](../navigation/navigation.md)
 - [Link](../content/link.md)
 - [Pagination](../navigation/pagination.md)
 

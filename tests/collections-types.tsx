@@ -1,8 +1,9 @@
 import {createRef} from 'react';
 import {List, ListItem, Table} from 'agentic-design/collections';
 import type {ListProps, ListItemProps, TableProps} from 'agentic-design/collections';
-import {Pagination} from 'agentic-design/navigation';
-import type {PaginationProps} from 'agentic-design/navigation';
+import {Pagination, Navigation} from 'agentic-design/navigation';
+import type {PaginationProps, NavigationProps} from 'agentic-design/navigation';
+import type {VirtualListProps} from 'agentic-design/virtualized';
 import {VirtualList} from 'agentic-design/virtualized';
 
 const ul = createRef<HTMLUListElement>(), ol = createRef<HTMLOListElement>();
@@ -32,3 +33,23 @@ const pagination: PaginationProps = {page:1,pageCount:4,getPageHref:n=>`?page=${
 <VirtualList items={[{id:'one',name:'One'}]} getKey={item=>item.id} renderItem={item=>item.name} label="Results" enableLabel="Use virtual view" showAllLabel="Show all" width={300} height={200} rowHeight={40} />;
 // @ts-expect-error generic item inference rejects nonexisting fields
 <VirtualList items={[{id:'one'}]} getKey={item=>item.missing} renderItem={item=>item.id} label="Results" enableLabel="Use virtual view" showAllLabel="Show all" width={300} height={200} rowHeight={40} />;
+
+type Project = {id: string; name: string};
+const projects: readonly Project[] = [{id:'one', name:'One'}];
+const typedList: VirtualListProps<Project> = {items:projects, getKey:item=>item.id, renderItem:item=>item.name, label:'Projects', enableLabel:'Use virtual view', showAllLabel:'Show all', width:300, height:200, rowHeight:40};
+<VirtualList<Project> {...typedList} />;
+// @ts-expect-error key callback receives the item type
+const badKey: VirtualListProps<Project> = {...typedList, getKey: (item: number)=>item};
+// @ts-expect-error key must be a React key
+const badKeyResult: VirtualListProps<Project> = {...typedList, getKey: item=>item};
+// @ts-expect-error item data must match the explicit generic
+<VirtualList<Project> {...typedList} items={[{id:1,name:'One'}]} />;
+const navRef = createRef<HTMLElement>();
+const navProps: NavigationProps = {label:'Main', id:'primary'};
+<Navigation {...navProps} ref={navRef}><a href="/" aria-current="page">Home</a></Navigation>;
+// @ts-expect-error navigation requires its accessible label
+<Navigation><a href="/">Home</a></Navigation>;
+// @ts-expect-error use label for the accessible name
+<Navigation label="Main" aria-label="Other" />;
+// @ts-expect-error the native navigation landmark cannot be replaced
+<Navigation label="Main" role="menu" />;

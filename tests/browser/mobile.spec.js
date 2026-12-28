@@ -184,3 +184,12 @@ test('Image example retains its alternative and reflows on touch screens',async(
   await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
   await noOverflow(page);await scan(page);
 });
+
+test('Navigation example wraps and remains usable on touch screens',async({page})=>{
+  await page.goto('/components/navigation-navigation/');
+  const nav=page.getByRole('navigation',{name:'Example',exact:true});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await nav.getByRole('link',{name:'Component API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

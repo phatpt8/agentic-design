@@ -912,3 +912,32 @@ test.describe('Image without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('Navigation Studio example preserves links, semantics and theme spacing', async ({page}, testInfo) => {
+  await page.goto('/components/navigation-navigation/');
+  const nav=page.getByRole('navigation',{name:'Example',exact:true});
+  const current=nav.getByRole('link',{name:'Overview'});
+  await expect(current).toHaveAttribute('aria-current','page');
+  await expect(nav.getByRole('link',{name:'Component API'})).toHaveAttribute('href','#doc-react-component-api');
+  await page.evaluate(()=>document.documentElement.style.setProperty('--ad-space-16','24px'));
+  expect(await nav.locator('ul').evaluate(element=>getComputedStyle(element).gap)).toBe('24px');
+  await current.focus();
+  await page.keyboard.press(testInfo.project.name==='desktop-webkit' ? 'Alt+Tab' : 'Tab');
+  await expect(nav.getByRole('link',{name:'Component API'})).toBeFocused();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/navigation.md');
+  await reflow(page);
+  await scan(page);
+});
+
+test.describe('Navigation without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('Studio example retains native links and documentation', async ({page}) => {
+    await page.goto('/components/navigation-navigation/');
+    const nav=page.getByRole('navigation',{name:'Example',exact:true});
+    await expect(nav.getByRole('link',{name:'Overview'})).toHaveAttribute('aria-current','page');
+    await nav.getByRole('link',{name:'Component API'}).click();
+    await expect(page).toHaveURL(/#doc-react-component-api$/);
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

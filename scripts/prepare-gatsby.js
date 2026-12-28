@@ -34,6 +34,7 @@ for (const component of catalog.flatMap(category => category.components)) {
   await writeFile(resolve(directory, 'index.html'), renderComponentLibrary(catalog, component.slug));
 }
 await mkdir(resolve(root, 'studio/static/src/content'), {recursive:true});
-for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/content/section.css', 'src/content/heading.css']) {
+await mkdir(resolve(root, 'studio/static/src/navigation'), {recursive:true});
+for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/content/section.css', 'src/content/heading.css', 'src/navigation/navigation.css']) {
   await copyFile(resolve(root, file), resolve(root, 'studio/static', file));
 }

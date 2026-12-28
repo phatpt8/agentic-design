@@ -69,7 +69,8 @@
     },
     "./docs.css": "./src/docs/docs.css",
     "./section.css": "./src/content/section.css",
-    "./heading.css": "./src/content/heading.css"
+    "./heading.css": "./src/content/heading.css",
+    "./navigation.css": "./src/navigation/navigation.css"
   },
   "peerDependencies": {
     "react": ">=18",

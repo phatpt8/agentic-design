@@ -18,7 +18,7 @@ When windowed, only some rows exist in the DOM. Browser find, screen-reader brow
 
 ## Component API
 
-Install compatible `react`, `react-dom`, and `react-virtualized` 10.x in the consuming React application. The last two are optional peers of this project; importing `agentic-design/collections` does not load the virtualizer. Import `VirtualList` and `VirtualListProps<T>` from `agentic-design/virtualized` after building the project. The installed library's MIT license and any applicable notices must be retained.
+Install compatible `react`, `react-dom`, and `react-virtualized` 10.x in the consuming React application. The last two are optional peers of this project; importing `agentic-design/collections` does not load the virtualizer. Import `VirtualList` and `VirtualListProps<T>` from `agentic-design/virtualized` after building the project. The item type `T` is inferred from `items`, or may be supplied explicitly as `<VirtualList<Project> ... />`. Both callbacks receive that same `T`, and `getKey` must return a React key. The installed library's MIT license and any applicable notices must be retained.
 
 | Prop | Type and default | Contract |
 | --- | --- | --- |
@@ -37,10 +37,11 @@ Invalid dimensions, overscan, or empty labels throw `TypeError`. Row dimensions,
 ```tsx
 import { VirtualList } from 'agentic-design/virtualized';
 
-const projects = [{ id: 'a', name: 'Atlas' }, { id: 'b', name: 'Beacon' }];
+type Project = { id: string; name: string };
+const projects: Project[] = [{ id: 'a', name: 'Atlas' }, { id: 'b', name: 'Beacon' }];
 
 export function ProjectList() {
-  return <VirtualList items={projects} getKey={item => item.id} renderItem={item => item.name}
+  return <VirtualList<Project> items={projects} getKey={item => item.id} renderItem={item => item.name}
     label="Projects" enableLabel="Use virtual view (some items are hidden)" showAllLabel="Show all projects"
     width={320} height={200} rowHeight={40} />;
 }

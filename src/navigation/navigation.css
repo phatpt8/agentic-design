@@ -1,0 +1,10 @@
+/* Optional native navigation layout; links keep their browser behavior. */
+.ad-navigation > ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ad-space-16, 1rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

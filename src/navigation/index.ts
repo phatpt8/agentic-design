@@ -1,6 +1,19 @@
 import {createElement, forwardRef} from 'react';
 import type {ComponentPropsWithoutRef, ReactNode} from 'react';
 
+export type NavigationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'aria-label' | 'aria-labelledby' | 'role' | 'dangerouslySetInnerHTML'> & {
+  /** Distinguishes this navigation landmark from others on the page. */
+  label: string;
+  'aria-label'?: never;
+  'aria-labelledby'?: never;
+};
+
+/** A labelled native navigation landmark; callers supply links and current state. */
+export const Navigation = forwardRef<HTMLElement, NavigationProps>(function Navigation({label, className, ...props}, ref) {
+  if (typeof label !== 'string' || !label.trim()) throw new TypeError('Navigation requires a non-empty label');
+  return createElement('nav', {...props, 'aria-label':label, className:['ad-navigation', className].filter(Boolean).join(' '), ref});
+});
+
 export type PaginationLabels = {
   previous: string;
   next: string;
