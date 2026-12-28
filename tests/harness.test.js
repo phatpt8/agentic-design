@@ -38,6 +38,23 @@ test('rejects invalid provider output without changing the prior session', async
   assert.deepEqual(initial.messages,[]);assert.equal(initial.status,'ready');
 });
 
+test('allows exactly twenty successful turns and rejects the next before calling the adapter', async () => {
+  let calls = 0;
+  const adapter = {async complete() {
+    calls++;
+    return {kind:'question',question:'What else is required?'};
+  }};
+  let session = createSession({goal:'Form',guidance:'foundation'});
+  for (let turn = 0; turn < 20; turn++) {
+    session = await advance(session,adapter,turn === 0 ? undefined : 'Continue');
+    assert.equal(session.messages.length,2 * (turn + 1) - 1);
+  }
+  const previous = structuredClone(session);
+  await assert.rejects(() => advance(session,adapter,'Continue'),/Conversation limit reached/);
+  assert.equal(calls,20);
+  assert.deepEqual(session,previous);
+});
+
 test('CLI asks for a goal and adapter question, then prints unverified generated output', async () => {
   const {spawnSync}=await import('node:child_process');
   const run=spawnSync(process.execPath,['scripts/harness.js','--adapter','tests/fixtures/harness-adapter.mjs'],{cwd:new URL('..',import.meta.url),input:'A contact form\n/contact\n',encoding:'utf8',timeout:10000});

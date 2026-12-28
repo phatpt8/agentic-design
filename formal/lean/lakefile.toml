@@ -1,0 +1,6 @@
+name = "agentic-design-contracts"
+version = "0.1.0"
+defaultTargets = ["AgenticDesign"]
+
+[[lean_lib]]
+name = "AgenticDesign"

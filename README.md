@@ -222,7 +222,14 @@ npm run typecheck
 npm test
 ```
 
-These check configured TypeScript source, build output, and Node regressions, including authored/server HTML validation. Install Playwright engines before the browser suite:
+These commands check configured TypeScript source, build output, and Node regressions, including authored/server HTML validation.
+
+Selected harness and token contracts also have executable TLA+ models, Lean
+proofs, and implementation correspondence checks. See [formal contracts](formal/README.md)
+for the exact scope, pinned tools, and `npm run verify:formal`. These checks found
+and now guard the harness's twenty-turn boundary; they do not prove the entire UI.
+
+Install Playwright engines before the browser suite:
 
 ```sh
 npx playwright install chromium firefox webkit

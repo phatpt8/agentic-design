@@ -28,6 +28,15 @@ An adapter is executable local code with the permissions of your user account, n
 
 ## Start simple and discover the need
 
+The current in-memory API allows at most twenty successful completions per
+session lineage: one initial assistant message and two messages per later turn,
+for a maximum of 39. Failed calls leave the supplied session unchanged and do not
+consume that history budget. Callers must adopt the returned session; concurrent
+calls on the same input create separate forks rather than a serialized global
+budget. The [formal contracts](../../formal/README.md) check this lifecycle and
+the integer abstraction of selected token rules. They do not verify model output
+or make the adapter a sandbox.
+
 Begin with the user's goal and the core [foundation](../foundation/README.md), not a preselected framework, component inventory, architecture, or assumption about the finished interface. Inspect any existing project and established user choices first. For a new web task with no specified technology, start with semantic HTML and CSS, adding plain JavaScript only where behavior needs it; use TypeScript when selected for the task, with a JavaScript build or output suitable for the browser. This raw web profile is the default starting point, not a mandatory target for every platform.
 
 For every new design or implementation task, ask the user at least one focused question in natural language to understand or confirm requirements before generating the dependent solution. Identify the goal, content, target, behavior, constraints, and acceptance criteria that matter for that task. When the request is already detailed, briefly confirm the understood scope and invite corrections instead of repeating questions about known facts. Explicit user instructions about whether to ask questions take precedence.

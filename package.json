@@ -96,6 +96,8 @@
     "typecheck": "tsc --noEmit",
     "test": "npm run build && tsc -p tests/tsconfig.json && node --test tests/*.test.js",
     "test:a11y": "npm run build && playwright test",
+    "setup:tlc": "node scripts/setup-tlc.js",
+    "verify:formal": "node scripts/verify-formal.js",
     "sync:studio": "node scripts/sync-studio.js",
     "harness": "node scripts/harness.js",
     "build:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",

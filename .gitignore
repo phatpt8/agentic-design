@@ -42,3 +42,9 @@ studio/static/components/
 studio/static/styles.css
 studio/static/component-library.js
 studio/static/src/
+
+# Formal tool downloads, compiled Lean artifacts, and TLC output
+.formal-tools/
+formal/lean/.lake/
+formal/tla/states/
+formal/tla/*_TTrace_*
