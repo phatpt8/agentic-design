@@ -27,3 +27,15 @@ test('standalone native content example has valid HTML and a local destination',
   await assertValidHtml(html, 'examples/content.html');
   assert.match(html, /href="\.\/inputs\.html"/);
 });
+
+test('Section renders a native disclosure, content container, and fallback summary', async () => {
+  const {Section} = await import('../dist/content/index.js');
+  const html = renderToStaticMarkup(React.createElement(Section, {title:'Shipping', open:true, className:'custom', name:'shipping'}, React.createElement('p', null, 'Ships soon.')));
+  assert.match(html, /<details[^>]*open=""[^>]*name="shipping"[^>]*class="ad-section custom"><summary>Shipping<\/summary><div class="ad-section__content"><p>Ships soon\.<\/p><\/div><\/details>/);
+  for (const title of [undefined, '', '  ']) {
+    const fallback = renderToStaticMarkup(React.createElement(Section, {title}, 'Content'));
+    assert.match(fallback, /<summary>Details<\/summary>/);
+  }
+  const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off'}});
+  assert.equal((await validator.validateString(html)).valid, true);
+});

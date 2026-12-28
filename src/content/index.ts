@@ -1,5 +1,5 @@
 import { createElement, forwardRef } from 'react';
-import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactElement, Ref } from 'react';
+import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactElement, ReactNode, Ref } from 'react';
 
 /** Text semantics are deliberately limited to common native text elements. */
 export type TextElement = 'span' | 'p' | 'strong' | 'em' | 'small';
@@ -61,4 +61,16 @@ export type AvatarProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 
 };
 export const Avatar = forwardRef<HTMLImageElement, AvatarProps>(function Avatar(props, ref) {
   return createElement('img', { ...props, ref });
+});
+
+/** Native disclosure with a visible summary and a token-aware content container. */
+export type SectionProps = Omit<ComponentPropsWithoutRef<'details'>, 'title' | 'children' | 'dangerouslySetInnerHTML'> & {
+  title?: string;
+  children: ReactNode;
+};
+export const Section = forwardRef<HTMLDetailsElement, SectionProps>(function Section({title, children, className, ...props}, ref) {
+  const summary = title?.trim() ? title : 'Details';
+  return createElement('details', {...props, ref, className:['ad-section', className].filter(Boolean).join(' ')},
+    createElement('summary', null, summary),
+    createElement('div', {className:'ad-section__content'}, children));
 });

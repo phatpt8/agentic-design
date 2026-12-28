@@ -11,6 +11,7 @@
 
 ## Components
 
+- [Section](../content/section.md) — a native disclosure with a visible summary.
 - [Text](../content/text.md), [Badge](../content/badge.md), [Avatar](../content/avatar.md), [Icon](../content/icon.md), and [Divider](../content/divider.md)
 - [List](../collections/list.md), [List Item](../collections/list-item.md), [Table](../collections/table.md), and the [optional virtualized list](../collections/virtual-list.md)
 - [Box, Container, Grid, and Stack](../layout/README.md)

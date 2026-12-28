@@ -1,6 +1,7 @@
 import React, {useEffect} from 'react';
 import studioMarkup from '../generated/studio.json';
 import '../../../styles.css';
+import '../../../src/content/section.css';
 
 export default function StudioPage() {
   useEffect(() => { import('../../../scripts/studio-pages-client.js'); }, []);

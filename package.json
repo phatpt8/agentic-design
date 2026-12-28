@@ -66,7 +66,8 @@
       "types": "./dist/docs/index.d.ts",
       "import": "./dist/docs/index.js"
     },
-    "./docs.css": "./src/docs/docs.css"
+    "./docs.css": "./src/docs/docs.css",
+    "./section.css": "./src/content/section.css"
   },
   "peerDependencies": {
     "react": ">=18",

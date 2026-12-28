@@ -6,7 +6,7 @@ import { validateValues, renderNoJsParts } from './no-js.js';
 import { parseTheme, renderThemeParts } from './theme-form.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const files = new Map([['/docs/components/inputs/field-group.md', ['docs/components/inputs/field-group.md', 'text/plain; charset=utf-8']], ['/', ['index.html', 'text/html; charset=utf-8']], ['/index.html', ['index.html', 'text/html; charset=utf-8']], ['/app.js', ['app.js', 'text/javascript; charset=utf-8']], ['/styles.css', ['styles.css', 'text/css; charset=utf-8']], ['/src/tokens.js', ['src/tokens.js', 'text/javascript; charset=utf-8']]]);
+const files = new Map([['/docs/components/content/section.md', ['docs/components/content/section.md', 'text/plain; charset=utf-8']], ['/src/content/section.css', ['src/content/section.css', 'text/css; charset=utf-8']], ['/docs/components/inputs/field-group.md', ['docs/components/inputs/field-group.md', 'text/plain; charset=utf-8']], ['/', ['index.html', 'text/html; charset=utf-8']], ['/index.html', ['index.html', 'text/html; charset=utf-8']], ['/app.js', ['app.js', 'text/javascript; charset=utf-8']], ['/styles.css', ['styles.css', 'text/css; charset=utf-8']], ['/src/tokens.js', ['src/tokens.js', 'text/javascript; charset=utf-8']]]);
 const port = Number(process.env.STUDIO_PORT || 4173);
 const server = http.createServer(async (req, res) => {
   try {

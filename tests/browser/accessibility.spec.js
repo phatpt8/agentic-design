@@ -785,3 +785,54 @@ test.describe('Field Group Studio reference without JavaScript', () => {
     await reflow(page);
   });
 });
+
+
+test('Section Studio example supports keyboard, focus, copying and reflow', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async text => {window.copiedSection = text;}}}));
+  await page.goto('/#section-component');
+  const reference = page.locator('#section-component');
+  await expect(reference.getByRole('link',{name:'Read the Section documentation'})).toHaveAttribute('href', /content\/section\.md$/);
+  const disclosure = reference.locator('details.ad-section');
+  const summary = disclosure.locator('summary');
+  await expect(disclosure).not.toHaveAttribute('open');
+  await expect(disclosure.getByText('Orders ship within two business days.')).toBeHidden();
+  await summary.focus();
+  await expect(summary).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(disclosure).toHaveAttribute('open','');
+  await expect(disclosure.getByText('Orders ship within two business days.')).toBeVisible();
+  await page.keyboard.press('Space');
+  await expect(disclosure).not.toHaveAttribute('open');
+  await page.emulateMedia({forcedColors:'active'});
+  const outline = await summary.evaluate(element => getComputedStyle(element).outlineStyle);
+  expect(outline).not.toBe('none');
+  await page.emulateMedia({forcedColors:'none'});
+  await reference.getByText('Show Section HTML',{exact:true}).click();
+  await expect(reference.getByLabel('Section HTML example')).toBeVisible();
+  await reference.getByRole('button',{name:'Copy Section AI prompt'}).click();
+  await expect(reference.locator('#section-prompt [role=status]')).toHaveText('Copied.');
+  expect(await page.evaluate(() => window.copiedSection)).toContain('docs/components/content/section.md');
+  await reflow(page);
+  await scan(page);
+});
+
+test.describe('Section without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('server-rendered React disclosure and Studio example remain usable', async ({page}) => {
+    const base = `http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/section-ssr`);
+    const disclosure = page.locator('#settings');
+    await expect(disclosure.locator('summary')).toHaveText('Account settings');
+    await expect(disclosure.getByText('Account details')).toBeHidden();
+    await disclosure.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(disclosure.getByText('Account details')).toBeVisible();
+    await expect(page.locator('summary').nth(1)).toHaveText('Details');
+    await page.goto('/#section-component');
+    const reference = page.locator('#section-component');
+    await reference.locator('details.ad-section > summary').click();
+    await expect(reference.locator('details.ad-section').getByText('Orders ship within two business days.')).toBeVisible();
+    await expect(reference.getByRole('button',{name:'Copy Section AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

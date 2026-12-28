@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -66,3 +66,16 @@ const avatarProps: AvatarProps = {src:'/portrait.png', alt:'Alex'};
 <Avatar src="/portrait.png" alt="Alex">Alex</Avatar>;
 // @ts-expect-error avatar ref must target an image
 <Avatar src="/portrait.png" alt="Alex" ref={dividerRef} />;
+
+const detailsRef = createRef<HTMLDetailsElement>();
+const sectionProps: SectionProps = {title:'Account', children:'Account details', open:true};
+<Section {...sectionProps} ref={detailsRef} name="settings" onToggle={event => event.currentTarget.open} />;
+<Section>Default summary</Section>;
+// @ts-expect-error titles must be strings
+<Section title={42}>Content</Section>;
+// @ts-expect-error section children are required
+<Section title="Account" />;
+// @ts-expect-error refs target the native details element
+<Section ref={anchorRef}>Content</Section>;
+// @ts-expect-error a section owns its summary and content
+<Section dangerouslySetInnerHTML={{__html:'text'}}>Content</Section>;
