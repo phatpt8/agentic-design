@@ -18,6 +18,10 @@ test('catalog derives component pages from current category documents',async()=>
     const report=await validator.validateString(html,slug??'index');
     assert.equal(report.valid,true,JSON.stringify(report.results.flatMap(r=>r.messages).slice(0,5)));
   }
+  const page=renderComponentLibrary(catalog,'content-section');
+  const versions=[...page.matchAll(/(?:styles\.css|section\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
+  assert.equal(versions.length,4);
+  assert.equal(new Set(versions).size,1);
   assert.equal(renderComponentLibrary(catalog,'not-a-component'),null);
 });
 test('component documents escape raw HTML and unsafe link schemes',async()=>{
