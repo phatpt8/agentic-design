@@ -41,7 +41,7 @@ function ssrVirtualHydration() {
 }
 function ssrEnhancedDocs() {
   const content=renderToString(React.createElement(EnhancedDocsApp));
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code enhancements</title><style>h1,h2{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/src/docs/docs.css"></head><body><div id="root">${content}</div><script type="module" src="/docs-enhanced.js"></script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code enhancements</title><link rel="icon" href="data:,"><style>h1,h2{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/src/docs/docs.css"></head><body><div id="root">${content}</div><script type="module" src="/docs-enhanced.js"></script></body></html>`;
 }
 let blockedProbeHits=0;
 const routes = new Map([

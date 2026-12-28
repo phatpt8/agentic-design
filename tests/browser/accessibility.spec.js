@@ -660,6 +660,14 @@ test('enhanced code copies current text, highlights, resets, and previews HTML/C
   await expect(page.locator('pre.ad-code .hljs-keyword').first()).toHaveText('const');
   await expect(page.getByRole('status').filter({hasText:'block copied.'})).toBeVisible();
   expect(await page.evaluate(()=>window.__copied)).toBe('const value = "hello";');
+  const blockStatus=page.getByRole('status').filter({hasText:'block copied.'});
+  await blockStatus.evaluate(node=>{window.__copyAnnouncements=[];const observer=new MutationObserver(()=>window.__copyAnnouncements.push(node.textContent));observer.observe(node,{subtree:true,childList:true,characterData:true});});
+  await page.getByRole('button',{name:'Copy block'}).click();
+  await expect.poll(()=>page.evaluate(()=>window.__copyAnnouncements)).toEqual(['','block copied.']);
+  for(const name of ['Copy block','Copy editor','Copy sandbox']) {
+    const box=await page.getByRole('button',{name}).boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);
+  }
   const editor=page.getByRole('textbox',{name:'Edit code'});
   await editor.fill('const changed = 2;');
   await expect(page.locator('.ad-code-editor__preview').first().locator('code')).toHaveText('const changed = 2;');
@@ -714,7 +722,29 @@ test.describe('enhanced documentation without JavaScript',()=>{
     const editor=page.getByRole('textbox',{name:'Edit code'});await editor.fill('Edited without JavaScript');await expect(editor).toHaveValue('Edited without JavaScript');
     await expect(page.getByRole('button',{name:'Copy block'})).toHaveCount(0);
     await expect(page.locator('.ad-code-editor__preview')).toHaveCount(0);
+    for(const placeholder of await page.locator('.ad-code-editor__placeholder, .ad-copy-control--pending').all()) await expect(placeholder).toBeHidden();
     await expect(page.locator('noscript')).toHaveCount(1);
     await expect(page.frameLocator('iframe[title="Live preview"]').getByText('Initial preview')).toBeVisible();
   });
+});
+
+test('copy feedback ignores stale clipboard results after a newer attempt or edit',async({page})=>{
+  await page.addInitScript(()=>{
+    window.__pendingCopies=[];
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>window.__pendingCopies.push({resolve,reject}))}});
+  });
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-enhanced`);
+  const button=page.getByRole('button',{name:'Copy block'});
+  await button.click();await button.click();
+  await expect.poll(()=>page.evaluate(()=>window.__pendingCopies.length)).toBe(2);
+  await page.evaluate(()=>window.__pendingCopies[1].resolve());
+  const status=page.locator('.ad-code-block [role=status]');await expect(status).toHaveText('block copied.');
+  await page.evaluate(async()=>{window.__pendingCopies[0].reject(new Error('late failure'));await new Promise(resolve=>setTimeout(resolve,30));});
+  await expect(status).toHaveText('block copied.');
+  const editor=page.getByRole('textbox',{name:'Edit code'});
+  await page.getByRole('button',{name:'Copy editor'}).click();
+  await expect.poll(()=>page.evaluate(()=>window.__pendingCopies.length)).toBe(3);
+  await editor.fill('Changed while copying');
+  await page.evaluate(async()=>{window.__pendingCopies[2].resolve();await new Promise(resolve=>setTimeout(resolve,30));});
+  await expect(page.locator('.ad-code-editor').first().getByRole('status')).toBeEmpty();
 });

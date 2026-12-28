@@ -55,7 +55,7 @@ export const CodeEditor = forwardRef<HTMLTextAreaElement, CodeEditorProps>(funct
   }});
   if (language === 'text' && !copy) return textarea;
   return createElement('div', {className:'ad-code-editor'}, textarea,
-    language !== 'text' && showPreview ? createElement('div', {'aria-hidden':true, className:'ad-code-editor__preview'},
+    language !== 'text' ? createElement('div', {'aria-hidden':true, className:showPreview ? 'ad-code-editor__preview' : 'ad-code-editor__placeholder', style:showPreview ? undefined : {display:'none'}},
       createElement('span', null, previewLabel),
       current.length > MAX_HIGHLIGHT_LENGTH ? createElement('p', null, previewLimitMessage) : createElement('pre', {className:'ad-code'}, createElement('code', null, tokens))) : null,
     copy ? createElement(CopyControl, {getText:()=>element.current?.value ?? current, resetKey:current, labels:copyLabels}) : null);

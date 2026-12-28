@@ -20,7 +20,7 @@ test('server output retains code and editor, omits unavailable copy controls, an
   assert.match(block,/<pre[^>]*tabindex="0"[^>]*role="region"[^>]*aria-label="Code"[^>]*><code>const n = 1;<\/code><\/pre>/);
   assert.doesNotMatch(block,/<button/);
   const editor=renderToStaticMarkup(React.createElement(CodeEditor,{id:'code',defaultValue:'Initial',language:'html',copy:true}));
-  assert.match(editor,/<textarea[^>]*>Initial<\/textarea>/);assert.doesNotMatch(editor,/<button|ad-code-editor__preview/);
+  assert.match(editor,/<textarea[^>]*>Initial<\/textarea>/);assert.doesNotMatch(editor,/<button|ad-code-editor__preview/);assert.match(editor,/aria-hidden="true"[^>]*ad-code-editor__placeholder/);
   const live=renderToStaticMarkup(React.createElement(LiveSandbox,{id:'example',label:'HTML',previewTitle:'Preview',defaultValue:'<p>Ready</p>'}));
   assert.match(live,/<iframe[^>]*sandbox=""/);assert.match(live,/Content-Security-Policy/);assert.match(live,/<noscript>/);
   assert.doesNotMatch(live,/<button/);

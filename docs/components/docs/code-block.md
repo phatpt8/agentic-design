@@ -21,7 +21,7 @@ Import optional `agentic-design/docs.css` for token colors. Local `--ad-code-key
 
 Highlighting uses [lowlight](https://github.com/wooorm/lowlight) and [highlight.js](https://highlightjs.org/) with only the listed grammars. The highlighter is dynamically imported after hydration, waits 150ms after changes, and renders text until ready. Inputs over 20,000 UTF-16 code units and failed or unsupported highlights remain plain text. Tokenization still occurs on the main thread: measure with representative content and devices; this limit is not a universal performance guarantee. A host bundler may or may not split the dynamically imported code.
 
-Copy requires JavaScript, a secure context, and browser clipboard permission. The button appears only after hydration; success or failure is reported in a polite status. If it fails, select and copy manually. The server-rendered code remains available without JavaScript.
+Copy requires JavaScript, a secure context, and browser clipboard permission. The button appears only after hydration; success or failure is reported in a polite status, including on repeated attempts. The optional stylesheet gives it the foundation’s preferred 44 × 44 CSS-pixel minimum; without the stylesheet, supply an equivalent target in the host. If it fails, select and copy manually. The server-rendered code remains available without JavaScript.
 
 ## Examples
 

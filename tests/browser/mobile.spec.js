@@ -129,3 +129,31 @@ test.describe('JavaScript-disabled touch forms',()=>{
     await expect(page.getByRole('status').filter({hasText:'Theme values updated'})).toBeVisible();
   });
 });
+
+test('enhanced documentation controls work by touch and fit the viewport',async({page})=>{
+  await page.addInitScript(()=>{Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{}}});});
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-enhanced`);
+  for(const name of ['Copy block','Copy editor','Copy sandbox']) {
+    const button=page.getByRole('button',{name});const box=await button.boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(44);expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+  await page.getByRole('button',{name:'Copy block'}).tap();
+  await expect(page.getByRole('status').filter({hasText:'block copied.'})).toBeVisible();
+  const editor=page.getByRole('textbox',{name:'Edit HTML and CSS'});
+  await editor.tap();await editor.fill('<style>p{color:navy}</style><p>Touch preview</p>');
+  await expect(page.frameLocator('iframe[title="Live preview"]').getByText('Touch preview')).toBeVisible();
+  await noOverflow(page);await scan(page);
+});
+
+test.describe('enhanced documentation without JavaScript on touch devices',()=>{
+  test.use({javaScriptEnabled:false});
+  test('editor and initial preview remain usable',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-enhanced`);
+    const editor=page.getByRole('textbox',{name:'Edit HTML and CSS'});
+    await editor.tap();await editor.fill('<p>Edited without JavaScript</p>');
+    await expect(editor).toHaveValue('<p>Edited without JavaScript</p>');
+    await expect(page.getByRole('button',{name:'Copy sandbox'})).toHaveCount(0);
+    await expect(page.frameLocator('iframe[title="Live preview"]').getByText('Initial preview')).toBeVisible();
+    await noOverflow(page);
+  });
+});

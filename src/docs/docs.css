@@ -6,8 +6,15 @@
 .ad-code-editor textarea { box-sizing: border-box; max-width: 100%; }
 .ad-code-editor__preview { overflow: auto; max-width: 100%; }
 .ad-copy-control { display: inline-flex; max-width: 100%; gap: var(--ad-space-8, 8px); align-items: center; flex-wrap: wrap; }
+.ad-copy-control > button { min-inline-size: 44px; min-block-size: 44px; }
 .ad-copy-control [role="status"] { min-width: 0; overflow-wrap: anywhere; }
 .ad-live-sandbox { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--ad-space-8, 8px); }
 .ad-live-sandbox label { overflow-wrap: anywhere; }
 .ad-live-sandbox textarea { box-sizing: border-box; width: 100%; min-height: 10em; }
 .ad-live-sandbox iframe { box-sizing: border-box; width: 100%; min-height: 12em; }
+
+/* Reserve enhancement space only when scripting and this stylesheet are available. */
+@media (scripting: enabled) {
+  .ad-copy-control--pending { display: inline-flex !important; min-block-size: 44px; visibility: hidden; }
+  .ad-code-editor__placeholder { display: block !important; max-width: 100%; overflow: auto; visibility: hidden; }
+}
