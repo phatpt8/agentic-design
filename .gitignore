@@ -38,3 +38,9 @@ docs/superpowers/
 public/
 studio/static/docs/
 studio/src/generated/
+
+# Formal tool downloads, compiled Lean artifacts, and TLC output
+.formal-tools/
+formal/lean/.lake/
+formal/tla/states/
+formal/tla/*_TTrace_*

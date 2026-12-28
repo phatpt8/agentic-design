@@ -55,7 +55,9 @@ export function createSession({goal, foundation, theme, guidance} = {}) {
 export async function advance(session, adapter, answer) {
   if (!session || !['ready','awaiting-answer','generated','blocked'].includes(session.status)) throw new TypeError('Session is not ready for another turn');
   if (!adapter || typeof adapter.complete !== 'function') throw new TypeError('A model adapter with complete(request) is required');
-  if (!Array.isArray(session.messages) || session.messages.length >= MAX_TURNS * 2) throw new RangeError('Conversation limit reached');
+  // The first turn appends one message; each following turn appends two.
+  const appendedMessages = session.status === 'ready' ? 1 : 2;
+  if (!Array.isArray(session.messages) || session.messages.length + appendedMessages > MAX_TURNS * 2 - 1) throw new RangeError('Conversation limit reached');
   if (session.status === 'ready' && answer !== undefined) throw new TypeError('The first turn does not accept an answer');
   if (session.status !== 'ready' && answer === undefined) throw new TypeError('An answer is required');
   const messages = session.status !== 'ready' ? [...session.messages,{role:'user',content:requireText(answer,'Answer')}] : [...session.messages];
