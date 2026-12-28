@@ -95,6 +95,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Divider](docs/components/content/divider.md): Native horizontal thematic break.
 - [Badge](docs/components/content/badge.md): Static inline label and unstyled React wrapper.
 - [Alert](docs/components/feedback/alert.md): Static message with opt-in live-region roles and unstyled React wrapper.
+- [Heading](docs/components/content/heading.md): Semantic heading levels with independently configurable typography.
 - [Section](docs/components/content/section.md): Native disclosure with an optional title, content container, and focus styling.
 - [Text](docs/components/content/text.md): Native text semantics and initial unstyled React wrapper.
 - [Link](docs/components/content/link.md): Native navigation and initial unstyled React wrapper.

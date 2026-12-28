@@ -74,3 +74,22 @@ export const Section = forwardRef<HTMLDetailsElement, SectionProps>(function Sec
     createElement('summary', null, summary),
     createElement('div', {className:'ad-section__content'}, children));
 });
+
+/** Heading hierarchy is explicit; typography is independent of semantic level. */
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+export type HeadingSize = 'display' | 'heading' | 'title';
+export type HeadingProps = Omit<ComponentPropsWithoutRef<'h1'>, 'children' | 'dangerouslySetInnerHTML' | 'role' | 'aria-level'> & {
+  level: HeadingLevel;
+  size?: HeadingSize;
+  children: ReactNode;
+  role?: never;
+  'aria-level'?: never;
+};
+export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Heading(
+  {level, size, className, children, role: _role, 'aria-level': _ariaLevel, ...props}, ref,
+) {
+  if (!Number.isInteger(level) || level < 1 || level > 6) throw new RangeError('Heading level must be an integer from 1 to 6.');
+  if (size !== undefined && !['display', 'heading', 'title'].includes(size)) throw new RangeError('Invalid Heading size.');
+  const visualSize = size ?? (level === 1 ? 'display' : level === 2 ? 'heading' : 'title');
+  return createElement(`h${level}`, {...props, ref, className:['ad-heading', className].filter(Boolean).join(' '), 'data-ad-heading-size':visualSize}, children);
+});

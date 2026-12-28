@@ -39,3 +39,18 @@ test('Section renders a native disclosure, content container, and fallback summa
   const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off'}});
   assert.equal((await validator.validateString(html)).valid, true);
 });
+
+
+test('Heading renders each native level independently of its typography role', async () => {
+  const {Heading} = await import('../dist/content/index.js');
+  for (let level=1; level<=6; level++) {
+    const html=renderToStaticMarkup(React.createElement(Heading,{level, size:'title', id:`heading-${level}`, className:'custom'},'Heading'));
+    assert.match(html, new RegExp(`<h${level}[^>]*id="heading-${level}"[^>]*class="ad-heading custom"[^>]*data-ad-heading-size="title">Heading</h${level}>`));
+  }
+  const defaults=[['1','display'],['2','heading'],['3','title']];
+  for (const [level,size] of defaults) assert.match(renderToStaticMarkup(React.createElement(Heading,{level:Number(level)},'Heading')),new RegExp(`data-ad-heading-size="${size}"`));
+  assert.throws(()=>renderToStaticMarkup(React.createElement(Heading,{level:7},'Heading')),/level/i);
+  assert.throws(()=>renderToStaticMarkup(React.createElement(Heading,{level:2,size:'large'},'Heading')),/size/i);
+  const guarded=renderToStaticMarkup(React.createElement(Heading,{level:2,role:'button','aria-level':4},'Heading'));
+  assert.doesNotMatch(guarded, /role=|aria-level=/);
+});

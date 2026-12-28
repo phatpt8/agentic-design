@@ -169,3 +169,12 @@ test('component library remains usable on touch screens',async({page})=>{
   await expect(page.getByRole('radio',{name:'Post'})).toBeChecked();
   await noOverflow(page);await scan(page);
 });
+
+test('Heading example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/content-heading/');
+  const heading=page.getByRole('heading',{name:'Account settings',level:3});
+  await expect(heading).toBeVisible();
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  expect(await heading.evaluate(element=>getComputedStyle(element).fontSize)).toBe('40px');
+  await noOverflow(page);await scan(page);
+});

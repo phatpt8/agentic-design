@@ -834,3 +834,36 @@ test.describe('component library without JavaScript', () => {
     await expect(page.locator('summary').nth(1)).toHaveText('Details');
   });
 });
+
+test('Heading Studio document keeps semantics independent of theme typography', async ({page}) => {
+  await page.goto('/components/content-heading/');
+  await expect(page.getByRole('heading',{name:'Heading',level:1,exact:true})).toBeVisible();
+  const example=page.getByRole('heading',{name:'Account settings',level:3,exact:true});
+  await expect(example).toHaveAttribute('data-ad-heading-size','title');
+  await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/heading.md');
+  expect(await example.evaluate(element=>getComputedStyle(element).fontSize)).toBe('20px');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  expect(await example.evaluate(element=>getComputedStyle(element).fontSize)).toBe('40px');
+  await page.evaluate(()=>{document.documentElement.style.setProperty('--ad-heading-title-size','2rem');document.documentElement.style.setProperty('--ad-heading-title-line-height','2.5rem');document.documentElement.style.setProperty('--ad-color-text','#234567');});
+  expect(await example.evaluate(element=>getComputedStyle(element).fontSize)).toBe('64px');
+  expect(await example.evaluate(element=>getComputedStyle(element).lineHeight)).toBe('80px');
+  expect(await example.evaluate(element=>getComputedStyle(element).color)).toBe('rgb(35, 69, 103)');
+  await reflow(page);
+  await scan(page);
+});
+
+test.describe('Heading without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('server-rendered headings and Studio documentation retain native semantics', async ({page}) => {
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/heading-ssr`);
+    await expect(page.getByRole('heading',{name:'Account',level:1})).toHaveAttribute('data-ad-heading-size','title');
+    await expect(page.getByRole('heading',{name:'Preferences',level:2})).toHaveAttribute('data-ad-heading-size','display');
+    await page.goto('/components/content-heading/');
+    await expect(page.getByRole('heading',{name:'Account settings',level:3})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

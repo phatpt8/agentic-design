@@ -68,7 +68,8 @@
       "import": "./dist/docs/index.js"
     },
     "./docs.css": "./src/docs/docs.css",
-    "./section.css": "./src/content/section.css"
+    "./section.css": "./src/content/section.css",
+    "./heading.css": "./src/content/heading.css"
   },
   "peerDependencies": {
     "react": ">=18",

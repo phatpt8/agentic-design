@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -79,3 +79,24 @@ const sectionProps: SectionProps = {title:'Account', children:'Account details',
 <Section ref={anchorRef}>Content</Section>;
 // @ts-expect-error a section owns its summary and content
 <Section dangerouslySetInnerHTML={{__html:'text'}}>Content</Section>;
+
+const headingRef = createRef<HTMLHeadingElement>();
+const headingLevel: HeadingLevel = 2;
+const headingSize: HeadingSize = 'title';
+const headingProps: HeadingProps = {level:headingLevel, size:headingSize, children:'Settings'};
+<Heading {...headingProps} ref={headingRef} id="settings" lang="en" />;
+<Heading level={1}>Page title</Heading>;
+// @ts-expect-error a semantic level is required
+<Heading>Title</Heading>;
+// @ts-expect-error semantic levels must be between 1 and 6
+<Heading level={7}>Title</Heading>;
+// @ts-expect-error visual role must be supported
+<Heading level={2} size="large">Title</Heading>;
+// @ts-expect-error the native heading element supplies its own level
+<Heading level={2} aria-level={3}>Title</Heading>;
+// @ts-expect-error changing the role would override the native semantics
+<Heading level={2} role="button">Title</Heading>;
+// @ts-expect-error the ref targets a native heading
+<Heading level={2} ref={anchorRef}>Title</Heading>;
+// @ts-expect-error heading children must be passed normally
+<Heading level={2} dangerouslySetInnerHTML={{__html:'text'}}>Title</Heading>;

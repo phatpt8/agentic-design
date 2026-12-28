@@ -7,7 +7,7 @@ import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
 import {Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
-import {Section} from '../dist/content/index.js';
+import {Section, Heading} from '../dist/content/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const inputsBundle = await build({entryPoints:['tests/fixtures/inputs.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -46,6 +46,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/heading-ssr',()=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heading fixture</title><link rel="stylesheet" href="/src/content/heading.css"></head><body><main>${renderToStaticMarkup(React.createElement(Heading, {level:1, size:'title'}, 'Account'))}${renderToStaticMarkup(React.createElement(Heading, {level:2, size:'display'}, 'Preferences'))}</main></body></html>`],
+  ['/src/content/heading.css',()=>readFile('src/content/heading.css','utf8')],
   ['/section-ssr',()=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Section fixture</title><link rel="stylesheet" href="/src/content/section.css"></head><body><main><h1>Section fixture</h1>${renderToStaticMarkup(React.createElement(Section, {title:'Account settings', id:'settings'}, React.createElement('p',null,'Account details')))}${renderToStaticMarkup(React.createElement(Section, null, React.createElement('p',null,'Fallback content')))}</main></body></html>`],
   ['/src/content/section.css',()=>readFile('src/content/section.css','utf8')],
   ['/blocked-probe',()=>{blockedProbeHits++;return 'probe';}],

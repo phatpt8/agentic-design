@@ -10,6 +10,7 @@ test('catalog derives component pages from current category documents',async()=>
   assert.equal(catalog.at(-1).components.length,0);
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='inputs-field-group')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-section')));
+  assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-heading')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='layout-box')));
   const slugs=catalog.flatMap(category=>category.components.map(item=>item.slug));
   assert.equal(new Set(slugs).size,slugs.length);
@@ -19,8 +20,8 @@ test('catalog derives component pages from current category documents',async()=>
     assert.equal(report.valid,true,JSON.stringify(report.results.flatMap(r=>r.messages).slice(0,5)));
   }
   const page=renderComponentLibrary(catalog,'content-section');
-  const versions=[...page.matchAll(/(?:styles\.css|section\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
-  assert.equal(versions.length,4);
+  const versions=[...page.matchAll(/(?:styles\.css|section\.css|heading\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
+  assert.equal(versions.length,5);
   assert.equal(new Set(versions).size,1);
   assert.equal(renderComponentLibrary(catalog,'not-a-component'),null);
 });
