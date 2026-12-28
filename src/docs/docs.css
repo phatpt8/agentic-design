@@ -1,0 +1,13 @@
+.ad-code { overflow: auto; max-width: 100%; }
+.ad-code .hljs-keyword, .ad-code .hljs-selector-tag, .ad-code .hljs-tag { color: var(--ad-code-keyword, currentColor); font-weight: 700; }
+.ad-code .hljs-string, .ad-code .hljs-attr { color: var(--ad-code-string, currentColor); text-decoration: underline; text-decoration-thickness: 1px; }
+.ad-code .hljs-comment { color: var(--ad-code-comment, currentColor); font-style: italic; }
+.ad-code-editor { min-width: 0; max-width: 100%; }
+.ad-code-editor textarea { box-sizing: border-box; max-width: 100%; }
+.ad-code-editor__preview { overflow: auto; max-width: 100%; }
+.ad-copy-control { display: inline-flex; max-width: 100%; gap: var(--ad-space-8, 8px); align-items: center; flex-wrap: wrap; }
+.ad-copy-control [role="status"] { min-width: 0; overflow-wrap: anywhere; }
+.ad-live-sandbox { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--ad-space-8, 8px); }
+.ad-live-sandbox label { overflow-wrap: anywhere; }
+.ad-live-sandbox textarea { box-sizing: border-box; width: 100%; min-height: 10em; }
+.ad-live-sandbox iframe { box-sizing: border-box; width: 100%; min-height: 12em; }

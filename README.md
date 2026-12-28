@@ -121,7 +121,7 @@ For measured large-list needs, an optional [virtualized list](docs/components/co
 
 ## Documentation components
 
-Native HTML and optional unstyled React wrappers from `agentic-design/docs` support documentation content, code input, reference tables, and static previews. See [documentation components](docs/components/docs/README.md) and [examples/docs-components.html](examples/docs-components.html). The Sandbox wrapper displays trusted static HTML; it does not execute code or isolate untrusted content.
+Native HTML and React components from `agentic-design/docs` support documentation content, code input, reference tables, and previews. See [documentation components](docs/components/docs/README.md) and [examples/docs-components.html](examples/docs-components.html). Sandbox offers a trusted static preview and an HTML/CSS-only live preview; neither executes scripts or provides a complete isolation boundary for untrusted content.
 
 ## React and Vue integration
 

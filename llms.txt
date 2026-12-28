@@ -74,12 +74,12 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [AI](docs/components/categories/ai.md): Reserved for future AI-specific components.
 - [Documentation components](docs/components/docs/README.md): Native-first code, anatomy, tables, prose, and static preview contracts.
 - [Anatomy](docs/components/docs/anatomy.md): Captioned figure wrapper.
-- [Code Block](docs/components/docs/code-block.md): Literal preformatted source.
-- [Code Editor](docs/components/docs/code-editor.md): Native textarea for code input.
+- [Code Block](docs/components/docs/code-block.md): Literal source with optional syntax highlighting and copy.
+- [Code Editor](docs/components/docs/code-editor.md): Native textarea with optional syntax preview and copy.
 - [Kbd](docs/components/docs/kbd.md): Semantic user-input text.
 - [Keyboard Table](docs/components/docs/keyboard-table.md): Captioned key/action table.
 - [Prose](docs/components/docs/prose.md): Neutral semantic-content wrapper.
-- [Sandbox](docs/components/docs/sandbox.md): Restricted static preview of trusted HTML.
+- [Sandbox](docs/components/docs/sandbox.md): Restricted static or HTML/CSS-only live preview of trusted content.
 - [Type Table](docs/components/docs/type-table.md): Captioned API reference table.
 - [List](docs/components/collections/list.md): Native ordered and unordered lists.
 - [List Item](docs/components/collections/list-item.md): Native list item wrapper.

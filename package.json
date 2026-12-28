@@ -64,13 +64,14 @@
     "./docs": {
       "types": "./dist/docs/index.d.ts",
       "import": "./dist/docs/index.js"
-    }
+    },
+    "./docs.css": "./src/docs/docs.css"
   },
   "peerDependencies": {
     "react": ">=18",
-    "vue": ">=3",
+    "react-dom": ">=18",
     "react-virtualized": "^10.0.2",
-    "react-dom": ">=18"
+    "vue": ">=3"
   },
   "peerDependenciesMeta": {
     "react": {
@@ -95,5 +96,9 @@
     "sync:studio": "node scripts/sync-studio.js",
     "harness": "node scripts/harness.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "highlight.js": "~11.11.0",
+    "lowlight": "^3.3.0"
+  }
 }

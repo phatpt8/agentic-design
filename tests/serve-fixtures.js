@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
+import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
 import {Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
@@ -17,6 +18,7 @@ const progressBundle = await build({entryPoints:['tests/fixtures/progress-skelet
 const collectionsBundle = await build({entryPoints:['tests/fixtures/collections.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const hydrateBundle = await build({entryPoints:['tests/fixtures/virtual-hydrate.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const docsBundle = await build({entryPoints:['tests/fixtures/docs-components.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const enhancedDocsBundle = await build({entryPoints:['tests/fixtures/docs-enhanced.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const semanticBundle = await build({entryPoints:['tests/fixtures/semantics.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const fixture = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Layout accessibility fixture</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/dist/layout.css"><style>body{font-family:system-ui;margin:0;color:#202a24;background:white}main{padding:1rem}input,button{font:inherit;max-width:100%;box-sizing:border-box}label,p,h1,h2,h3{overflow-wrap:anywhere}:focus-visible{outline:3px solid #005fcc;outline-offset:3px}@media(forced-colors:active){:focus-visible{outline-color:Highlight}}</style></head><body><main><h1>Layout accessibility fixture</h1><div id="react-root"></div><div id="vue-root"></div></main><script type="module" src="/fixture.js"></script></body></html>';
 const fixtureItems = Array.from({length:200},(_,i)=>({id:i,name:`Project ${i+1}`}));
@@ -37,11 +39,21 @@ function ssrVirtualHydration() {
   const content=renderToString(React.createElement(VirtualList,{items:fixtureItems,getKey:item=>item.id,renderItem:item=>item.name,label:'All projects',enableLabel:'Use virtual view',showAllLabel:'Show all projects',width:300,height:160,rowHeight:40}));
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hydration fixture</title></head><body><main><h1>Projects</h1><div id="root">${content}</div></main><script type="module" src="/virtual-hydrate.js"></script></body></html>`;
 }
+function ssrEnhancedDocs() {
+  const content=renderToString(React.createElement(EnhancedDocsApp));
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Code enhancements</title><style>h1,h2{overflow-wrap:anywhere}</style><link rel="stylesheet" href="/src/docs/docs.css"></head><body><div id="root">${content}</div><script type="module" src="/docs-enhanced.js"></script></body></html>`;
+}
+let blockedProbeHits=0;
 const routes = new Map([
+  ['/blocked-probe',()=>{blockedProbeHits++;return 'probe';}],
+  ['/probe-count',()=>String(blockedProbeHits)],
   ['/',()=>fixture],
   ['/fixture.js',()=>bundle.outputFiles[0].text],
   ['/inputs',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Input fixture</title></head><body><div id="root"></div><script type="module" src="/inputs.js"></script></body></html>'],
   ['/inputs.js',()=>inputsBundle.outputFiles[0].text],
+  ['/docs-enhanced',ssrEnhancedDocs],
+  ['/docs-enhanced.js',()=>enhancedDocsBundle.outputFiles[0].text],
+  ['/src/docs/docs.css',()=>readFile('src/docs/docs.css','utf8')],
   ['/docs-components',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Documentation fixture</title></head><body><div id="root"></div><script type="module" src="/docs-components.js"></script></body></html>'],
   ['/docs-components.js',()=>docsBundle.outputFiles[0].text],
   ['/docs-components-example',()=>readFile('examples/docs-components.html','utf8')],

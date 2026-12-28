@@ -1,20 +1,27 @@
 # Code Editor
 
-**Status:** Initial unstyled native textarea wrapper for React web and native HTML. Syntax highlighting, execution, line numbers, and native-mobile implementations are not provided.
+**Status:** A native textarea and an optional React web enhancement are available. It does not execute code, intercept Tab, or provide a full IDE, line numbers, or native-mobile implementations.
 
-Code Editor accepts text using a native `textarea`; the browser owns editing, selection, undo, keyboard navigation, and form behavior. Provide a persistent visible label, a unique ID, and a form name when submitting. A placeholder is not a label. Native form submission without JavaScript requires a working endpoint. See the [shared input rules](../inputs/README.md).
+The browser owns textarea editing, selection, undo, keyboard navigation, and form behavior. Provide a persistent visible label, a unique ID, and a form name when submitting. A placeholder is not a label. Native form submission without JavaScript requires a working endpoint. See the [shared input rules](../inputs/README.md).
 
 ## API
 
-Import `CodeEditor` and `CodeEditorProps` from `agentic-design/docs`. The type is native React textarea props without `children` or `dangerouslySetInnerHTML`; native attributes and events are forwarded.
+Import `CodeEditor`, `CodeEditorProps`, `CodeLanguage`, and `CopyLabels` from `agentic-design/docs`. Native React textarea attributes and events are forwarded; `children` and `dangerouslySetInnerHTML` are excluded.
 
 | Prop | Type and default | Meaning |
 | --- | --- | --- |
 | `id`, `name`, `form` | `string`; optional | Label association, submission key, and form owner. |
 | `defaultValue`, `value` | Native React textarea values | Use `defaultValue` for uncontrolled input; `value` requires controlled state. Do not switch modes. |
-| `spellCheck` | Native React `Booleanish`; default `false` | May be overridden by the consumer. |
-| `rows`, `cols`, `required`, `disabled`, `readOnly`, `onChange` | Native textarea attributes | Forwarded; preserve native behavior. |
-| `ref` | `Ref<HTMLTextAreaElement>` | The native textarea. |
+| `language` | `'text' \| 'html' \| 'css' \| 'javascript' \| 'typescript'`; default `'text'` | Adds a separate visual syntax preview after hydration when not `text`. The textarea remains the accessible editor. |
+| `copy` | `boolean`; default `false` | Shows a copy control after hydration that reads the current textarea value. |
+| `copyLabels` | `{ copy: string; copied: string; failed: string }`; optional | Localized button and status text; default English. |
+| `previewLabel` | `string`; default `'Syntax preview'` | Visible label for the separate, accessibility-hidden mirror. |
+| `previewLimitMessage` | `string`; optional | Localizable notice shown instead of the mirror when the source exceeds 20,000 UTF-16 code units. |
+| `spellCheck` | Native React `Booleanish`; default `false` | May be overridden. |
+| `rows`, `cols`, `required`, `disabled`, `readOnly`, `onChange`, `onInput` | Native textarea attributes | Forwarded; reset restores the textarea and updates the mirror. |
+| `ref` | `Ref<HTMLTextAreaElement>` | The native textarea, including when enhancements add a wrapping `div`. |
+
+The syntax preview is separate from the editable control, not an overlay; it is hidden from assistive technology to avoid repeating the same content. It appears only after hydration, so no stale mirror appears when JavaScript is unavailable. For source over 20,000 UTF-16 code units, the mirror is replaced by a notice to avoid duplicating a large document on every edit; the textarea and copy control remain usable. Highlighting, size limits, CSS, clipboard behavior, and fallback match [Code Block](code-block.md). Copy failure leaves manual selection available. A client-only React page still needs server-rendered or static markup for no-JavaScript use.
 
 ## Examples
 
@@ -25,9 +32,10 @@ Import `CodeEditor` and `CodeEditorProps` from `agentic-design/docs`. The type i
 
 ```tsx
 import { CodeEditor } from 'agentic-design/docs';
+import 'agentic-design/docs.css';
 export function Example() {
-  return <><label htmlFor="code">Code</label><CodeEditor id="code" name="code" defaultValue="const value = 1;" /></>;
+  return <><label htmlFor="code">Code</label><CodeEditor id="code" name="code" defaultValue="const value = 1;" language="javascript" copy /></>;
 }
 ```
 
-This component does not run code or intercept Tab. [shadcn.io Code Editor](https://www.shadcn.io/ui/code-editor) describes a richer editor; choose and evaluate one separately when those capabilities are needed.
+[shadcn.io Code Editor](https://www.shadcn.io/ui/code-editor) describes a richer editor; evaluate a dedicated editor separately if more advanced features are required.

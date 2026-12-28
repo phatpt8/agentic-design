@@ -645,3 +645,76 @@ test.describe('native documentation components without JavaScript',()=>{
     await expect(page.frameLocator('iframe[title="Static preview"]').getByText('Preview')).toBeVisible();
   });
 });
+
+test('enhanced code copies current text, highlights, resets, and previews HTML/CSS without scripts or resource requests',async({page,browserName})=>{
+  const errors=[];const requests=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('response',response=>{if(response.url().includes('/blocked-probe')) requests.push(response.url());});
+  await page.addInitScript(()=>{
+    window.__copied='';window.__copyFail=false;window.__sandboxScript=false;
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{if(window.__copyFail) throw new Error('denied');window.__copied=text;}}});
+    window.addEventListener('message',event=>{if(event.data==='sandbox-script-ran') window.__sandboxScript=true;});
+  });
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-enhanced`);
+  await page.getByRole('button',{name:'Copy block'}).click();
+  await expect(page.locator('pre.ad-code .hljs-keyword').first()).toHaveText('const');
+  await expect(page.getByRole('status').filter({hasText:'block copied.'})).toBeVisible();
+  expect(await page.evaluate(()=>window.__copied)).toBe('const value = "hello";');
+  const editor=page.getByRole('textbox',{name:'Edit code'});
+  await editor.fill('const changed = 2;');
+  await expect(page.locator('.ad-code-editor__preview').first().locator('code')).toHaveText('const changed = 2;');
+  await expect(page.locator('.ad-code-editor__preview').first().locator('.hljs-keyword')).toHaveText('const');
+  await expect(editor).toHaveAttribute('data-forwarded','yes');
+  await page.getByRole('button',{name:'Copy editor'}).click();
+  expect(await page.evaluate(()=>window.__copied)).toBe('const changed = 2;');
+  await expect(page.getByRole('status').filter({hasText:'editor copied.'})).toBeVisible();
+  await editor.fill('const changed = 3;');
+  await expect(page.getByRole('status').filter({hasText:'editor copied.'})).toHaveCount(0);
+  await editor.fill('x'.repeat(20001));
+  await expect(page.locator('.ad-code-editor__preview').first()).toContainText('Syntax preview is unavailable for long content.');
+  await page.getByRole('button',{name:'Reset editor'}).click();
+  await expect(editor).toHaveValue('const value = 1;');
+  await expect(page.locator('.ad-code-editor__preview').first().locator('code')).toHaveText('const value = 1;');
+  await page.evaluate(()=>{window.__copyFail=true;});
+  await page.getByRole('button',{name:'Copy block'}).click();
+  await expect(page.getByRole('status').filter({hasText:'Could not copy block.'})).toBeVisible();
+  const live=page.getByRole('textbox',{name:'Edit HTML and CSS'});
+  await live.fill('<style>p{color:rgb(0, 100, 0)}</style><p>Updated preview</p><img src="/blocked-probe"><script>parent.postMessage("sandbox-script-ran", "*")</script>');
+  const frame=page.frameLocator('iframe[title="Live preview"]');
+  await expect(frame.getByText('Updated preview')).toBeVisible();
+  await expect(frame.getByText('Updated preview')).toHaveCSS('color','rgb(0, 100, 0)');
+  await expect(page.locator('iframe[title="Live preview"]')).toHaveAttribute('sandbox','');
+  await expect(frame.locator('img')).toHaveJSProperty('complete',true);
+  expect(await page.evaluate(()=>window.__sandboxScript)).toBe(false);expect(requests).toEqual([]);
+  const probe=await page.request.get(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/probe-count`);
+  expect(await probe.text()).toBe('0');
+  await page.getByRole('button',{name:'Reset sandbox'}).click();
+  await expect(live).toHaveValue('<style>p{color:rgb(0, 100, 0)}</style><p>Initial preview</p>');
+  await expect(frame.getByText('Initial preview')).toBeVisible();
+  await page.getByRole('button',{name:'Focus editor'}).click();await expect(editor).toBeFocused();
+  await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');await expect(page.getByRole('button',{name:'Copy editor'})).toBeFocused();
+  await page.setViewportSize({width:320,height:800});
+  await expect(page.locator('main')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  await page.evaluate(()=>{document.documentElement.style.fontSize='200%';});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+  if(browserName==='chromium') {
+    await page.emulateMedia({forcedColors:'active'});
+    const keyword=page.locator('pre.ad-code .hljs-keyword').first();
+    expect(await keyword.evaluate(node=>getComputedStyle(node).color)).toBe(await keyword.locator('..').evaluate(node=>getComputedStyle(node).color));
+  }
+  await scan(page);expect(errors).toEqual([]);
+});
+
+test.describe('enhanced documentation without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered code and editor remain usable with the initial static preview',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-enhanced`);
+    await expect(page.locator('pre code').first()).toHaveText('const value = "hello";');
+    const editor=page.getByRole('textbox',{name:'Edit code'});await editor.fill('Edited without JavaScript');await expect(editor).toHaveValue('Edited without JavaScript');
+    await expect(page.getByRole('button',{name:'Copy block'})).toHaveCount(0);
+    await expect(page.locator('.ad-code-editor__preview')).toHaveCount(0);
+    await expect(page.locator('noscript')).toHaveCount(1);
+    await expect(page.frameLocator('iframe[title="Live preview"]').getByText('Initial preview')).toBeVisible();
+  });
+});
