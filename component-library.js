@@ -34,6 +34,7 @@
   const revisions=new WeakMap();
   for (const copy of document.querySelectorAll('#copy-component-prompt, .copy-component-code')) {
     copy.hidden=false;
+    copy.closest('.component-code')?.classList.add('has-copy');
     copy.addEventListener('click',async()=>{
       const target=document.getElementById(copy.dataset.copyTarget || 'component-prompt');
       const message=copy.id==='copy-component-prompt' ? document.querySelector('#copy-component-status') : copy.nextElementSibling;

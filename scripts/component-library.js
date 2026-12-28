@@ -71,7 +71,7 @@ function renderMarkdown(item, catalog) {
   let count=0, codeCount=0;
   return markdown.parse(item.markdown).replace(/<pre>([\s\S]*?)<\/pre>/g,(_match,content)=>{
     const number=++codeCount;
-    return `<pre id="doc-code-${number}" role="region" tabindex="0" aria-label="${esc(item.title)} code example ${number}">${content}</pre><button type="button" class="copy-component-code" data-copy-target="doc-code-${number}" hidden>Copy code example ${number}</button> <span role="status"></span>`;
+    return `<div class="component-code"><pre id="doc-code-${number}" role="region" tabindex="0" aria-label="${esc(item.title)} code example ${number}">${content}</pre><button type="button" class="copy-component-code" data-copy-target="doc-code-${number}" aria-label="Copy code example ${number}" hidden>Copy</button><span role="status"></span></div>`;
   }).replace(/<table>/g,()=>`<div class="component-table" role="region" tabindex="0" aria-label="${esc(item.title)} reference table ${++count}"><table>`).replace(/<\/table>/g,'</table></div>');
 }
 function interactiveExample(item) {
