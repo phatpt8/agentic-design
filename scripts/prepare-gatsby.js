@@ -2,6 +2,7 @@ import {readFile, writeFile, mkdir, copyFile, rm} from 'node:fs/promises';
 import {execFileSync} from 'node:child_process';
 import {dirname, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {loadComponentCatalog, renderComponentLibrary} from './component-library.js';
 
 // Reuse the authored Studio markup and token defaults as the single source.
 let html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
@@ -19,4 +20,20 @@ for (const file of execFileSync('git', ['ls-files', '-z', '--', 'docs'], {cwd:ro
   const target = resolve(destination, file.slice('docs/'.length));
   await mkdir(dirname(target), {recursive:true});
   await copyFile(resolve(root, file), target);
+}
+
+// Produce static component documents so navigation also works without JavaScript.
+const catalog = await loadComponentCatalog();
+const componentRoot = resolve(root, 'studio/static/components');
+await rm(componentRoot, {recursive:true, force:true});
+await mkdir(componentRoot, {recursive:true});
+await writeFile(resolve(componentRoot, 'index.html'), renderComponentLibrary(catalog));
+for (const component of catalog.flatMap(category => category.components)) {
+  const directory = resolve(componentRoot, component.slug);
+  await mkdir(directory, {recursive:true});
+  await writeFile(resolve(directory, 'index.html'), renderComponentLibrary(catalog, component.slug));
+}
+await mkdir(resolve(root, 'studio/static/src/content'), {recursive:true});
+for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/content/section.css']) {
+  await copyFile(resolve(root, file), resolve(root, 'studio/static', file));
 }

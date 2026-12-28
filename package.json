@@ -7,6 +7,7 @@
     "esbuild": "^0.28.2",
     "gatsby": "^5.16.2",
     "html-validate": "^11.30.0",
+    "marked": "^18.4.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-virtualized": "^10.0.2",

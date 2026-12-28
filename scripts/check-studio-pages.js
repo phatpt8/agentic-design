@@ -37,7 +37,13 @@ try {
   const nojs = await nojsContext.newPage();
   await nojs.goto(url, {waitUntil:'load'});
   expect(await nojs.locator('#configuration').first().innerText()).toContain('Custom configuration requires JavaScript on this static site.');
+  await expect(nojs.getByRole('link',{name:'Component library',exact:true})).toBeVisible();
+  await nojs.getByRole('link',{name:'Component library',exact:true}).click();
+  await nojs.getByText('Browse components by category',{exact:true}).click();
+  await nojs.getByRole('link',{name:'Field Group',exact:true}).click();
   await expect(nojs.getByRole('heading',{name:'Field Group',exact:true})).toBeVisible();
+  await nojs.goBack();
+  await nojs.goBack();
   await expect(nojs.locator('#theme form')).toBeHidden();
   const [defaultDownload] = await Promise.all([nojs.waitForEvent('download'), nojs.locator('a[download="foundation.tokens.json"]').click()]);
   expect(JSON.parse(await readFile(await defaultDownload.path(), 'utf8')).accent).toBe('#596e53');

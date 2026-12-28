@@ -750,89 +750,70 @@ test('copy feedback ignores stale clipboard results after a newer attempt or edi
 });
 
 
-test('Field Group Studio reference supports keyboard, copying and reflow', async ({page, browserName}) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async text => {window.copiedFieldGroup = text;}}}));
-  await page.goto('/#components');
-  const section = page.locator('#components');
-  await expect(section.getByRole('link',{name:'Read the Field Group documentation'})).toHaveAttribute('href', /field-group\.md$/);
-  const group = section.getByRole('group',{name:'Delivery method'});
-  await expect(group.getByRole('radio',{name:'Email'})).toBeChecked();
-  await group.getByRole('radio',{name:'Email'}).focus();
-  await page.keyboard.press('ArrowRight');
-  await expect(group.getByRole('radio',{name:'Post'})).toBeChecked();
-  await section.getByText('Show HTML',{exact:true}).focus();
+test('component library selectors open complete component documents', async ({page}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async text => {window.copiedComponent = text;}}}));
+  await page.goto('/');
+  await expect(page.getByRole('heading',{name:'Field Group',exact:true})).toHaveCount(0);
+  await page.locator('#accent-custom').fill('#234567');
+  await page.getByRole('link',{name:'Component library',exact:true}).click();
+  await expect(page.getByRole('heading',{name:'Component library',exact:true})).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--studio-accent'))).toBe('#234567');
+  await page.getByLabel('Category').selectOption('ai');
+  await expect(page.getByRole('status').filter({hasText:'No components documented'})).toBeVisible();
+  await expect(page.getByLabel('Component', {exact:true})).toBeDisabled();
+  await page.getByLabel('Category').selectOption('display-content');
+  await page.getByLabel('Component',{exact:true}).selectOption({label:'Section'});
+  await page.getByRole('button',{name:'Show component'}).click();
+  await expect(page).toHaveURL(/\/components\/content-section\/$/);
+  await expect(page.getByRole('heading',{name:'Section',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+  const disclosure=page.locator('details.ad-section');
+  await disclosure.locator('summary').focus();
   await page.keyboard.press('Enter');
-  await expect(section.getByLabel('Field Group HTML example')).toBeVisible();
-  await section.getByRole('button',{name:'Copy Field Group AI prompt'}).click();
-  await expect(section.locator('#field-group-prompt [role=status]')).toHaveText('Copied.');
-  expect(await page.evaluate(() => window.copiedFieldGroup)).toContain('docs/components/inputs/field-group.md');
+  await expect(disclosure.locator('.ad-section__content')).toBeVisible();
+  await page.emulateMedia({forcedColors:'active'});
+  expect(await disclosure.locator('summary').evaluate(e=>getComputedStyle(e).outlineStyle)).not.toBe('none');
+  await page.emulateMedia({forcedColors:'none'});
+  await page.getByRole('button',{name:'Copy code example 1'}).click();
+  await expect(page.locator('.copy-component-code').first().locator(' + [role=status]')).toHaveText('Copied.');
+  expect(await page.evaluate(()=>window.copiedComponent)).toContain('<details');
+  await page.getByRole('button',{name:'Copy AI prompt'}).click();
+  await expect(page.locator('#copy-component-status')).toHaveText('Copied.');
+  expect(await page.evaluate(()=>window.copiedComponent)).toContain('docs/components/content/section.md');
   await reflow(page);
   await scan(page);
 });
 
-test.describe('Field Group Studio reference without JavaScript', () => {
+test.describe('component library without JavaScript', () => {
   test.use({javaScriptEnabled:false});
-  test('shows examples, API and prompt without inactive copy controls', async ({page}) => {
-    await page.goto('/#components');
-    const section = page.locator('#components');
-    await expect(section.getByRole('heading',{name:'Component API'})).toBeVisible();
-    await expect(section.getByLabel('Field Group AI prompt')).toBeVisible();
-    await expect(section.getByRole('button',{name:'Copy Field Group AI prompt'})).toBeHidden();
-    await section.getByText('Show HTML',{exact:true}).click();
-    await expect(section.getByLabel('Field Group HTML example')).toBeVisible();
-    await section.getByRole('radio',{name:'Post'}).check();
-    await expect(section.getByRole('radio',{name:'Post'})).toBeChecked();
+  test('category links and server-rendered component documents remain usable', async ({page}) => {
+    await page.goto('/');
+    await page.getByRole('link',{name:'Component library',exact:true}).click();
+    await expect(page.locator('#component-picker')).toBeHidden();
+    await page.getByText('Browse components by category',{exact:true}).click();
+    await page.getByRole('link',{name:'Field Group',exact:true}).click();
+    await expect(page.getByRole('heading',{name:'Field Group',exact:true})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await page.getByRole('radio',{name:'Post'}).check();
+    await expect(page.getByRole('radio',{name:'Post'})).toBeChecked();
+    await page.getByText('Browse components by category',{exact:true}).click();
+    await page.getByRole('link',{name:'Section',exact:true}).click();
+    const disclosure=page.locator('details.ad-section');
+    await disclosure.locator('summary').focus();
+    await page.keyboard.press('Enter');
+    await expect(disclosure.locator('.ad-section__content')).toBeVisible();
     await reflow(page);
   });
-});
-
-
-test('Section Studio example supports keyboard, focus, copying and reflow', async ({page}) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async text => {window.copiedSection = text;}}}));
-  await page.goto('/#section-component');
-  const reference = page.locator('#section-component');
-  await expect(reference.getByRole('link',{name:'Read the Section documentation'})).toHaveAttribute('href', /content\/section\.md$/);
-  const disclosure = reference.locator('details.ad-section');
-  const summary = disclosure.locator('summary');
-  await expect(disclosure).not.toHaveAttribute('open');
-  await expect(disclosure.getByText('Orders ship within two business days.')).toBeHidden();
-  await summary.focus();
-  await expect(summary).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect(disclosure).toHaveAttribute('open','');
-  await expect(disclosure.getByText('Orders ship within two business days.')).toBeVisible();
-  await page.keyboard.press('Space');
-  await expect(disclosure).not.toHaveAttribute('open');
-  await page.emulateMedia({forcedColors:'active'});
-  const outline = await summary.evaluate(element => getComputedStyle(element).outlineStyle);
-  expect(outline).not.toBe('none');
-  await page.emulateMedia({forcedColors:'none'});
-  await reference.getByText('Show Section HTML',{exact:true}).click();
-  await expect(reference.getByLabel('Section HTML example')).toBeVisible();
-  await reference.getByRole('button',{name:'Copy Section AI prompt'}).click();
-  await expect(reference.locator('#section-prompt [role=status]')).toHaveText('Copied.');
-  expect(await page.evaluate(() => window.copiedSection)).toContain('docs/components/content/section.md');
-  await reflow(page);
-  await scan(page);
-});
-
-test.describe('Section without JavaScript', () => {
-  test.use({javaScriptEnabled:false});
-  test('server-rendered React disclosure and Studio example remain usable', async ({page}) => {
-    const base = `http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  test('server-rendered React Section disclosure works without JavaScript', async ({page}) => {
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
     await page.goto(`${base}/section-ssr`);
-    const disclosure = page.locator('#settings');
+    const disclosure=page.locator('#settings');
     await expect(disclosure.locator('summary')).toHaveText('Account settings');
     await expect(disclosure.getByText('Account details')).toBeHidden();
     await disclosure.locator('summary').focus();
     await page.keyboard.press('Enter');
     await expect(disclosure.getByText('Account details')).toBeVisible();
     await expect(page.locator('summary').nth(1)).toHaveText('Details');
-    await page.goto('/#section-component');
-    const reference = page.locator('#section-component');
-    await reference.locator('details.ad-section > summary').click();
-    await expect(reference.locator('details.ad-section').getByText('Orders ship within two business days.')).toBeVisible();
-    await expect(reference.getByRole('button',{name:'Copy Section AI prompt'})).toBeHidden();
-    await reflow(page);
   });
 });

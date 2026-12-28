@@ -2,12 +2,16 @@ import http from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
+import {execFileSync} from 'node:child_process';
 import { validateValues, renderNoJsParts } from './no-js.js';
 import { parseTheme, renderThemeParts } from './theme-form.js';
+import {loadComponentCatalog, renderComponentLibrary} from './component-library.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const files = new Map([['/docs/components/content/section.md', ['docs/components/content/section.md', 'text/plain; charset=utf-8']], ['/src/content/section.css', ['src/content/section.css', 'text/css; charset=utf-8']], ['/docs/components/inputs/field-group.md', ['docs/components/inputs/field-group.md', 'text/plain; charset=utf-8']], ['/', ['index.html', 'text/html; charset=utf-8']], ['/index.html', ['index.html', 'text/html; charset=utf-8']], ['/app.js', ['app.js', 'text/javascript; charset=utf-8']], ['/styles.css', ['styles.css', 'text/css; charset=utf-8']], ['/src/tokens.js', ['src/tokens.js', 'text/javascript; charset=utf-8']]]);
+const files = new Map([['/component-library.js', ['component-library.js', 'text/javascript; charset=utf-8']], ['/docs/components/content/section.md', ['docs/components/content/section.md', 'text/plain; charset=utf-8']], ['/src/content/section.css', ['src/content/section.css', 'text/css; charset=utf-8']], ['/docs/components/inputs/field-group.md', ['docs/components/inputs/field-group.md', 'text/plain; charset=utf-8']], ['/', ['index.html', 'text/html; charset=utf-8']], ['/index.html', ['index.html', 'text/html; charset=utf-8']], ['/app.js', ['app.js', 'text/javascript; charset=utf-8']], ['/styles.css', ['styles.css', 'text/css; charset=utf-8']], ['/src/tokens.js', ['src/tokens.js', 'text/javascript; charset=utf-8']]]);
 const port = Number(process.env.STUDIO_PORT || 4173);
+const catalog = await loadComponentCatalog();
+const trackedDocs = new Set(execFileSync('git', ['ls-files', '-z', '--', 'docs'], {cwd:root, encoding:'utf8'}).split('\0').filter(Boolean));
 const server = http.createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
@@ -33,6 +37,15 @@ const server = http.createServer(async (req, res) => {
       rendered=rendered.replace(/<title>[^<]*<\/title>/, `<title>${values ? 'Foundation updated' : 'Check foundation values'} · Foundation Studio</title>`);
       if(!values) rendered=rendered.replace(/<a\b[^>]*\bdownload=[^>]*>[\s\S]*?<\/a>/g,'');
       res.writeHead(values ? 200 : 422, {'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store'}); res.end(rendered); return;
+    }
+    if (req.method === 'GET' && trackedDocs.has(path.slice(1))) {
+      res.writeHead(200, {'Content-Type':'text/plain; charset=utf-8'}); res.end(await readFile(resolve(root, path.slice(1)))); return;
+    }
+    if (req.method === 'GET' && /^\/components\/(?:[a-z0-9-]+\/)?$/.test(path)) {
+      const slug = path.slice('/components/'.length).replace(/\/$/, '') || undefined;
+      const html = renderComponentLibrary(catalog, slug);
+      if (!html) { res.writeHead(404); res.end('Not found'); return; }
+      res.writeHead(200, {'Content-Type':'text/html; charset=utf-8'}); res.end(html); return;
     }
     if (req.method !== 'GET' || !files.has(path)) { res.writeHead(404); res.end('Not found'); return; }
     const [file, type] = files.get(path);

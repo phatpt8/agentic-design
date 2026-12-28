@@ -157,3 +157,15 @@ test.describe('enhanced documentation without JavaScript on touch devices',()=>{
     await noOverflow(page);
   });
 });
+
+test('component library remains usable on touch screens',async({page})=>{
+  await page.goto('/components/');
+  await page.getByLabel('Category').selectOption('actions-input');
+  await page.getByLabel('Component',{exact:true}).selectOption({label:'Field Group'});
+  await page.getByRole('button',{name:'Show component'}).tap();
+  await expect(page.getByRole('heading',{name:'Field Group',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+  await page.getByRole('radio',{name:'Post'}).check();
+  await expect(page.getByRole('radio',{name:'Post'})).toBeChecked();
+  await noOverflow(page);await scan(page);
+});

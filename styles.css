@@ -154,3 +154,20 @@ label, summary, p, li { overflow-wrap: anywhere; }
 .component-table table { border-collapse: collapse; width: 100%; text-align: left; }
 .component-table th, .component-table td { border-bottom: 1px solid var(--line); padding: .75rem; vertical-align: top; }
 .component-table caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }
+
+/* The component catalog keeps the selected document and its controls together. */
+#component-picker { display: flex; flex-wrap: wrap; align-items: end; gap: var(--ad-space-16, 1rem); margin-block: 1.5rem; }
+#component-picker p { margin: 0; }
+#component-picker[hidden] { display: none; }
+#component-picker-status:empty { display: none; }
+.component-directory { margin-block: 1.5rem; }
+.component-directory summary { cursor: pointer; font-weight: 700; }
+.component-directory nav ul { display: block; }
+.component-directory nav li { margin-block: .35rem; }
+.component-document { min-width: 0; overflow-wrap: anywhere; }
+.component-document h2 { margin-top: 2rem; }
+.component-document pre { white-space: pre; }
+.component-document .component-table { margin-block: 1rem; }
+.component-document th, .component-document td { border: 1px solid var(--line); padding: .6rem; text-align: left; vertical-align: top; }
+
+.component-jumps { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-block: 1rem; }

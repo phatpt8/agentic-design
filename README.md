@@ -271,4 +271,6 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 
 The [Foundation Studio](https://phatpt8.github.io/agentic-design/) is built with Gatsby and deployed to GitHub Pages from `main`. Use Node.js 22.18 or newer (below 26). Run `npm run build:studio` to build the static site into `studio/public`; the `/agentic-design/` path prefix is required for repository hosting. The existing `npm start` server continues to support local no-JavaScript form submission.
 
+Open the **Component library** from Studio to browse categories and read component documents, examples, APIs, and AI prompts. The category and component selectors use JavaScript; the category links work without it.
+
 GitHub Pages cannot process form submissions. On the published site, editing and exporting custom values requires JavaScript; with JavaScript disabled, the Studio still shows its documentation, examples, and downloadable default tokens. Theme settings and base foundation settings have separate exports. The component library and generated code do not depend on Gatsby.

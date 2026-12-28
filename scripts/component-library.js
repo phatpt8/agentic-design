@@ -1,0 +1,98 @@
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {Marked, Renderer} from 'marked';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugFor = file => file.replace(/^docs\/components\//,'').replace(/\.md$/,'').replaceAll('/','-');
+const headingSlug = text => String(text).toLowerCase().replace(/[`*_~]/g,'').replace(/[^\p{L}\p{N}\s-]/gu,'').trim().replace(/\s+/g,'-');
+async function readComponent(file) {
+  if (!file.startsWith('docs/components/') || !file.endsWith('.md') || file.includes('..')) throw new Error(`Invalid component path: ${file}`);
+  return readFile(path.join(root, file), 'utf8');
+}
+function bulletLinks(source, dir) {
+  return source.split('\n').filter(line => /^- /.test(line)).flatMap(line => [...line.matchAll(/\[([^\]]+)\]\(([^)#]+)(?:#[^)]*)?\)/g)]
+    .map(match => ({label:match[1], file:path.posix.normalize(path.posix.join(dir, match[2]))})));
+}
+export async function loadComponentCatalog() {
+  const overview=await readFile(path.join(root,'docs/components/categories/README.md'),'utf8');
+  const definitions=[...overview.matchAll(/^\| \[([^\]]+)\]\(([a-z0-9-]+)\.md\) \|/gm)].map(match=>[match[2],match[1]]);
+  if (!definitions.length) throw new Error('No component categories found in category overview');
+  const categories=[];
+  for (const [id,label] of definitions) {
+    const source=await readFile(path.join(root,`docs/components/categories/${id}.md`),'utf8');
+    const body=source.split(/^## Components\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+    const links=bulletLinks(body,'docs/components/categories');
+    const entries=[];
+    for (const link of links) {
+      if (link.file==='docs/components/layout/README.md') {
+        const layout=await readComponent(link.file);
+        entries.push(...bulletLinks(layout.split(/^## /m)[0],'docs/components/layout'));
+      } else entries.push(link);
+    }
+    const components=[];
+    for (const entry of entries) {
+      const markdown=await readComponent(entry.file);
+      const title=markdown.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? entry.label;
+      const slug=slugFor(entry.file);
+      if (categories.some(category=>category.components.some(item=>item.slug===slug)) || components.some(item=>item.slug===slug)) throw new Error(`Duplicate component: ${entry.file}`);
+      components.push({slug,title,file:entry.file,markdown});
+    }
+    categories.push({id,label,components});
+  }
+  return categories;
+}
+function renderMarkdown(item, catalog) {
+  const renderer=new Renderer();
+  const ids=new Map();
+  renderer.html=({text})=>esc(text);
+  renderer.heading=function({tokens,depth,text}) {
+    if(depth===1) return '';
+    const base=headingSlug(text);
+    const count=ids.get(base) ?? 0; ids.set(base,count+1);
+    return `<h${depth} id="doc-${esc(base)}${count ? `-${count}` : ''}">${this.parser.parseInline(tokens)}</h${depth}>\n`;
+  };
+  renderer.link=function({href,title,tokens}) {
+    const text=this.parser.parseInline(tokens);
+    if (/^(?:javascript|data|vbscript):/i.test(href.replace(/[\u0000-\u0020]/g,''))) return text;
+    let target=href;
+    if (href.startsWith('#')) target=`#doc-${href.slice(1)}`;
+    else if (!/^(?:https?:|mailto:)/i.test(href)) {
+      const [pathname,fragment='']=href.split('#');
+      const dest=path.posix.normalize(path.posix.join(path.posix.dirname(item.file),pathname));
+      const linked=catalog.flatMap(category=>category.components).find(component=>component.file===dest);
+      target=linked ? `../${linked.slug}/${fragment ? `#doc-${fragment}` : ''}` : dest.startsWith('docs/') ? `../../${dest}${fragment ? `#${fragment}` : ''}` : `https://github.com/phatpt8/agentic-design/blob/main/${dest}${fragment ? `#${fragment}` : ''}`;
+    }
+    return `<a href="${esc(target)}"${title ? ` title="${esc(title)}"` : ''}>${text}</a>`;
+  };
+  renderer.image=({text})=>esc(text);
+  const markdown=new Marked({renderer, gfm:true});
+  let count=0, codeCount=0;
+  return markdown.parse(item.markdown).replace(/<pre>([\s\S]*?)<\/pre>/g,(_match,content)=>{
+    const number=++codeCount;
+    return `<pre id="doc-code-${number}" role="region" tabindex="0" aria-label="${esc(item.title)} code example ${number}">${content}</pre><button type="button" class="copy-component-code" data-copy-target="doc-code-${number}" hidden>Copy code example ${number}</button> <span role="status"></span>`;
+  }).replace(/<table>/g,()=>`<div class="component-table" role="region" tabindex="0" aria-label="${esc(item.title)} reference table ${++count}"><table>`).replace(/<\/table>/g,'</table></div>');
+}
+function interactiveExample(item) {
+  if (item.file==='docs/components/inputs/field-group.md') return '<section aria-labelledby="demo-title"><h2 id="demo-title">Interactive example</h2><fieldset><legend>Delivery method</legend><label><input type="radio" name="demo-delivery" value="email" checked> Email</label> <label><input type="radio" name="demo-delivery" value="post"> Post</label></fieldset></section>';
+  if (item.file==='docs/components/content/section.md') return '<section aria-labelledby="demo-title"><h2 id="demo-title">Interactive example</h2><details class="ad-section"><summary>Shipping information</summary><div class="ad-section__content"><p>Orders ship within two business days.</p></div></details></section>';
+  return '';
+}
+export function renderComponentLibrary(catalog, slug) {
+  const selected=catalog.flatMap(category=>category.components.map(item=>({...item,category}))).find(item=>item.slug===slug);
+  if (slug && !selected) return null;
+  const prefix=selected ? '../../' : '../';
+  const componentPrefix=selected ? '../' : './';
+  const title=selected ? `${selected.title} · Component library` : 'Component library';
+  const categories=catalog.map(category=>`<option value="${esc(category.id)}"${selected?.category.id===category.id?' selected':''}>${esc(category.label)}</option>`).join('');
+  const options=catalog.flatMap(category=>category.components.map(item=>`<option data-category="${esc(category.id)}" value="${componentPrefix}${esc(item.slug)}/"${selected?.slug===item.slug?' selected':''}>${esc(item.title)}</option>`)).join('');
+  const browse=catalog.map(category=>`<li><strong>${esc(category.label)}</strong>${category.components.length ? `<ul>${category.components.map(item=>`<li><a href="${componentPrefix}${esc(item.slug)}/"${item.slug===selected?.slug?' aria-current="page"':''}>${esc(item.title)}</a></li>`).join('')}</ul>` : '<p>No components documented yet.</p>'}</li>`).join('');
+  const prompt=selected ? `Help me use ${selected.title}. First read docs/foundation/README.md, the relevant foundation documents, docs/accessibility/README.md, and ${selected.file}. Ask focused questions to understand my requirements; do not invent them. Follow the component contract, preserve semantic and accessible behavior, and use my existing project conventions and foundation values. Start with the simplest suitable solution and explain how to verify it.` : '';
+  const headings=selected ? [...selected.markdown.matchAll(/^##\s+(.+)$/gm)].map(match=>match[1]) : [];
+  const exampleHeading=headings.find(heading=>/example/i.test(heading));
+  const apiHeading=headings.find(heading=>/\bapi\b/i.test(heading));
+  const documentNav=selected ? `<nav class="component-jumps" aria-label="In this document">${exampleHeading ? `<a href="#doc-${esc(headingSlug(exampleHeading))}">Examples</a> ` : ''}${apiHeading ? `<a href="#doc-${esc(headingSlug(apiHeading))}">Component API</a> ` : ''}<a href="#prompt-title">AI prompt</a></nav>` : '';
+  const article=selected ? `<article aria-labelledby="component-title"><h1 id="component-title">${esc(selected.title)}</h1><p><a href="${prefix}${esc(selected.file)}">View source document</a></p>${documentNav}${interactiveExample(selected)}<div class="component-document"><noscript><p>Select code examples and use your browser’s copy command.</p></noscript>${renderMarkdown(selected,catalog)}</div><section aria-labelledby="prompt-title"><h2 id="prompt-title">AI prompt</h2><p>Share this prompt with your coding agent and add your requirements.</p><pre role="region" tabindex="0" aria-label="${esc(selected.title)} AI prompt"><code id="component-prompt">${esc(prompt)}</code></pre><button type="button" id="copy-component-prompt" hidden>Copy AI prompt</button> <span id="copy-component-status" role="status"></span><noscript><p>Select the prompt and use your browser’s copy command.</p></noscript></section></article>` : '<h1>Component library</h1><p>Choose a category and component to view its complete document, examples, and API.</p>';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)} · Agentic Design</title><link rel="icon" href="data:,"><link rel="stylesheet" href="${prefix}styles.css"><link rel="stylesheet" href="${prefix}src/content/section.css"></head><body><a class="skip-link" href="#main">Skip to main content</a><header><p><strong>Agentic Design</strong> | Component library</p><nav aria-label="Project"><a href="${prefix}">Foundation Studio</a> · <a href="https://github.com/phatpt8/agentic-design#readme">GitHub documentation</a></nav></header><main id="main" tabindex="-1"><div class="component-library"><nav aria-label="Component library"><a href="${componentPrefix}">Component library</a> / ${selected ? esc(selected.title) : 'Browse'}</nav><form id="component-picker" hidden><p><label for="component-category">Category</label><br><select id="component-category"><option value="">Choose a category</option>${categories}</select></p><p><label for="component-choice">Component</label><br><select id="component-choice"><option value="">Choose a component</option>${options}</select></p><p id="component-picker-status" role="status"></p><button type="submit">Show component</button></form><noscript><p>Choose a component from the links below.</p></noscript><details class="component-directory"><summary>Browse components by category</summary><nav aria-label="All documented components"><ul>${browse}</ul></nav></details>${article}</div></main><footer class="studio-footer"><hr><p>Foundation Studio | Agentic Design</p></footer><script src="${prefix}src/tokens.js"></script><script src="${prefix}component-library.js"></script></body></html>`;
+}
