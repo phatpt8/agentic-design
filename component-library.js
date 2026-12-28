@@ -31,14 +31,23 @@
   choice.addEventListener('change',updateOptions);
   form.addEventListener('submit',event=>{event.preventDefault();if(choice.value) window.location.assign(choice.value);});
   updateOptions(); form.hidden=false;
+  const revisions=new WeakMap();
   for (const copy of document.querySelectorAll('#copy-component-prompt, .copy-component-code')) {
     copy.hidden=false;
     copy.addEventListener('click',async()=>{
       const target=document.getElementById(copy.dataset.copyTarget || 'component-prompt');
       const message=copy.id==='copy-component-prompt' ? document.querySelector('#copy-component-status') : copy.nextElementSibling;
+      const attempt=(revisions.get(copy) || 0)+1; revisions.set(copy,attempt);
       message.textContent='';
-      try { if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable'); await navigator.clipboard.writeText(target.textContent); message.textContent='Copied.'; }
-      catch {const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);message.textContent='Copy unavailable. The text is selected; use your browser copy command.';}
+      try {
+        if(!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(target.textContent);
+        setTimeout(()=>{if(revisions.get(copy)===attempt) message.textContent='Copied.';},0);
+      } catch {
+        if(revisions.get(copy)!==attempt) return;
+        const range=document.createRange();range.selectNodeContents(target);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+        setTimeout(()=>{if(revisions.get(copy)===attempt) message.textContent='Copy unavailable. The text is selected; use your browser copy command.';},0);
+      }
     });
   }
 })();

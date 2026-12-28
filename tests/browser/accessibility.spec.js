@@ -779,6 +779,9 @@ test('component library selectors open complete component documents', async ({pa
   expect(await page.evaluate(()=>window.copiedComponent)).toContain('<details');
   await page.getByRole('button',{name:'Copy AI prompt'}).click();
   await expect(page.locator('#copy-component-status')).toHaveText('Copied.');
+  await page.evaluate(()=>{window.copyAnnouncements=[];const status=document.querySelector('#copy-component-status');new MutationObserver(()=>window.copyAnnouncements.push(status.textContent)).observe(status,{childList:true,characterData:true,subtree:true});});
+  await page.getByRole('button',{name:'Copy AI prompt'}).click();
+  await expect.poll(()=>page.evaluate(()=>window.copyAnnouncements)).toEqual(['','Copied.']);
   expect(await page.evaluate(()=>window.copiedComponent)).toContain('docs/components/content/section.md');
   await reflow(page);
   await scan(page);
