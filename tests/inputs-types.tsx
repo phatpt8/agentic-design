@@ -1,5 +1,5 @@
 import {createRef} from 'react';
-import {TextField, Checkbox, Radio, Select, Button, Label, Textarea} from '../src/inputs/index.js';
+import {TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup} from '../src/inputs/index.js';
 const input = createRef<HTMLInputElement>();
 const select = createRef<HTMLSelectElement>();
 <TextField ref={input} name="email" type="email" defaultValue="person@example.com" autoComplete="email" />;
@@ -31,3 +31,14 @@ const textarea = createRef<HTMLTextAreaElement>();
 <Textarea>Message</Textarea>;
 // @ts-expect-error a label ref must point to a label
 <Label ref={button}>Message</Label>;
+
+const group = createRef<HTMLFieldSetElement>();
+<FieldGroup ref={group} legend="Contact preference" disabled aria-describedby="hint"><Radio name="contact" value="email" /></FieldGroup>;
+// @ts-expect-error a visible legend is required
+<FieldGroup><Radio /></FieldGroup>;
+// @ts-expect-error legend must be a string
+<FieldGroup legend={42}><Radio /></FieldGroup>;
+// @ts-expect-error fieldset refs must target a fieldset
+<FieldGroup ref={input} legend="Contact"><Radio /></FieldGroup>;
+// @ts-expect-error raw HTML would conflict with the legend and children
+<FieldGroup legend="Contact" dangerouslySetInnerHTML={{__html: 'x'}}>Content</FieldGroup>;

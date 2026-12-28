@@ -11,7 +11,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <header><p><strong>Agentic Design</strong> | Foundation Studio</p><p class="status" role="status" aria-live="polite" hidden></p><nav aria-label="Project"><a class="github-link" href="https://github.com/phatpt8/agentic-design#readme"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.8 1.31 3.49 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.6-2.8 5.62-5.48 5.92.43.37.81 1.1.81 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>GitHub documentation</a></nav><hr></header>
   <main id="main" class="page" tabindex="-1">
-    <nav aria-label="On this page"><ul><li><a href="#configuration">Foundation values</a></li><li><a href="#color">Color</a></li><li><a href="#spacing">Spacing</a></li><li><a href="#typography">Typography</a></li><li><a href="#effects">Effects</a></li><li><a href="#layout">Layout</a></li><li><a href="#layers">Layers</a></li><li><a href="#motion">Motion</a></li><li><a href="#preview">Token output</a></li><li><a href="#exports">Downloads</a></li></ul></nav>
+    <nav aria-label="On this page"><ul><li><a href="#configuration">Foundation values</a></li><li><a href="#color">Color</a></li><li><a href="#spacing">Spacing</a></li><li><a href="#typography">Typography</a></li><li><a href="#effects">Effects</a></li><li><a href="#layout">Layout</a></li><li><a href="#layers">Layers</a></li><li><a href="#motion">Motion</a></li><li><a href="#preview">Token output</a></li><li><a href="#exports">Downloads</a></li><li><a href="#components">Components</a></li></ul></nav>
     <div class="heading"><div><p class="section-label">Foundation Studio</p><h1>Define your foundation</h1><p>Set the base values your interfaces will share, then review and export your tokens.</p></div><button hidden id="reset" class="button secondary" type="button">Reset defaults</button></div>
     <div class="studio-layout">
       <section id="configuration" class="configuration" aria-labelledby="foundations-title">
@@ -134,6 +134,48 @@ First read the design system foundation index at docs/foundation/README.md and t
 Use the configured foundation tokens, semantic native elements, accessible interactions and the requested platform conventions. Preserve no-JavaScript behavior where applicable. Verify the implementation against the component contract and accessibility requirements. Ask for the target technology and platform if they have not been specified.</code></pre><button type="button" class="copy-preview" data-copy-target="agent-message" hidden>Copy agent message</button><span class="copy-status" role="status"></span><noscript><p>Select the message and use your browser’s copy command. Replace Box and its document path with the component you need.</p></noscript></section>
       </aside>
     </div>
+    <section id="components" class="component-library" aria-labelledby="components-title">
+      <p class="section-label">Component library</p>
+      <h2 id="components-title">Field Group</h2>
+      <p>Group related form controls under a visible legend. <a href="docs/components/inputs/field-group.md">Read the Field Group documentation</a>.</p>
+      <nav aria-label="Field Group sections"><ul><li><a href="#field-group-examples">Examples</a></li><li><a href="#field-group-api">Component API</a></li><li><a href="#field-group-prompt">AI prompt</a></li></ul></nav>
+      <section id="field-group-examples" aria-labelledby="field-group-examples-title">
+        <h3 id="field-group-examples-title">Examples</h3>
+        <p>Try the native radio group. No information is submitted.</p>
+        <fieldset><legend>Delivery method</legend>
+          <label><input type="radio" name="studio-delivery" value="email" checked> Email</label>
+          <label><input type="radio" name="studio-delivery" value="post"> Post</label>
+        </fieldset>
+        <details class="output-panel"><summary>Show HTML</summary><pre role="region" tabindex="0" aria-label="Field Group HTML example"><code id="field-group-html">&lt;fieldset&gt;
+  &lt;legend&gt;Delivery method&lt;/legend&gt;
+  &lt;label&gt;&lt;input type="radio" name="delivery" value="email" checked&gt; Email&lt;/label&gt;
+  &lt;label&gt;&lt;input type="radio" name="delivery" value="post"&gt; Post&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre><button type="button" class="copy-preview" data-copy-target="field-group-html" hidden>Copy Field Group HTML</button><span class="copy-status" role="status"></span></details>
+        <details class="output-panel"><summary>Show React</summary><pre role="region" tabindex="0" aria-label="Field Group React example"><code id="field-group-react">import { FieldGroup, Radio } from 'agentic-design/inputs';
+
+&lt;FieldGroup legend="Delivery method"&gt;
+  &lt;label&gt;&lt;Radio name="delivery" value="email" defaultChecked /&gt; Email&lt;/label&gt;
+  &lt;label&gt;&lt;Radio name="delivery" value="post" /&gt; Post&lt;/label&gt;
+&lt;/FieldGroup&gt;</code></pre><button type="button" class="copy-preview" data-copy-target="field-group-react" hidden>Copy Field Group React</button><span class="copy-status" role="status"></span></details>
+      </section>
+      <section id="field-group-api" aria-labelledby="field-group-api-title">
+        <h3 id="field-group-api-title">Component API</h3>
+        <p>The React wrapper is unstyled and forwards native fieldset attributes and an <code>HTMLFieldSetElement</code> ref.</p>
+        <div class="component-table" role="region" tabindex="0" aria-label="Field Group API table"><table><caption>Field Group React props</caption><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Purpose</th></tr></thead><tbody>
+          <tr><th scope="row"><code>legend</code></th><td><code>string</code> (required)</td><td>Visible, meaningful group name.</td></tr>
+          <tr><th scope="row"><code>children</code></th><td><code>ReactNode</code> (required)</td><td>Related controls and supporting content.</td></tr>
+          <tr><th scope="row">Native fieldset props</th><td>React fieldset attributes</td><td>Includes <code>disabled</code>, <code>form</code>, and <code>aria-describedby</code>.</td></tr>
+        </tbody></table></div>
+        <p>Each control still needs its own label. See the documentation for disabled behavior, types and the React example.</p>
+      </section>
+      <section id="field-group-prompt" aria-labelledby="field-group-prompt-title">
+        <h3 id="field-group-prompt-title">AI prompt</h3>
+        <p>Share this prompt with your coding agent and add your requirements.</p>
+        <pre role="region" tabindex="0" aria-label="Field Group AI prompt"><code id="field-group-agent-message">Help me create a field group for my interface. First read docs/foundation/README.md, the relevant foundation documents, docs/accessibility/README.md, and docs/components/inputs/field-group.md. Follow the component contract and preserve native fieldset, legend, labels, form and keyboard behavior. Use my existing project conventions and foundation values. Start with the simplest suitable solution; ask focused questions when essential requirements are missing. Default to semantic HTML, CSS and JavaScript only where needed, unless my context requests another technology. Explain how to verify the result.</code></pre>
+        <button type="button" class="copy-preview" data-copy-target="field-group-agent-message" hidden>Copy Field Group AI prompt</button><span class="copy-status" role="status"></span>
+        <noscript><p>Select the prompt and use your browser’s copy command.</p></noscript>
+      </section>
+    </section>
   </main>
   <footer class="studio-footer"><hr><p>Foundation Studio | Agentic Design</p></footer>
 <script src="src/tokens.js"></script><script src="app.js"></script>

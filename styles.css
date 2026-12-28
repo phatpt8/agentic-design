@@ -143,3 +143,14 @@ label, summary, p, li { overflow-wrap: anywhere; }
 
 /* The page footer is a document landmark, outside the main content region. */
 .studio-footer { max-width: 90.5rem; margin-inline: auto; padding: .5rem 1.25rem 3rem; }
+
+/* Component reference remains readable and navigable without JavaScript. */
+.component-library { background: var(--paper); border: 1px solid var(--line); border-radius: .8rem; padding: clamp(1.25rem, 3vw, 2rem); margin-block: 1.25rem; min-width: 0; }
+.component-library nav ul { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-left: 1.25rem; }
+.component-library section { margin-block: 2rem; }
+.component-library fieldset label { display: inline-flex; align-items: center; gap: .4rem; margin: .4rem 1rem .4rem 0; }
+.component-library .output-panel { margin-top: 1rem; }
+.component-table { max-width: 100%; overflow-x: auto; }
+.component-table table { border-collapse: collapse; width: 100%; text-align: left; }
+.component-table th, .component-table td { border-bottom: 1px solid var(--line); padding: .75rem; vertical-align: top; }
+.component-table caption { text-align: left; font-weight: 700; margin-bottom: .5rem; }

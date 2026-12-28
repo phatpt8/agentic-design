@@ -11,6 +11,7 @@
 ## Components
 
 - [Button](../button.md)
+- [Field Group](../inputs/field-group.md)
 - [Label](../inputs/label.md)
 - [Text field](../inputs/text-field.md)
 - [Textarea](../inputs/textarea.md)

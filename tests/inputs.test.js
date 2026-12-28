@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { TextField, Checkbox, Radio, Select, Button, Label, Textarea } from '../dist/inputs/index.js';
+import { TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup } from '../dist/inputs/index.js';
 import { HtmlValidate } from 'html-validate';
 
 test('input controls server-render native fields with defaults and preserved attributes', async () => {
@@ -32,4 +32,11 @@ test('new form atoms render native elements, safe button default, and textarea d
   assert.match(html, /<textarea[^>]*name="message"[^>]*>Hello<\/textarea>/);
   assert.match(html, /<button type="button">Preview<\/button>/);
   assert.match(html, /<button[^>]*type="submit"[^>]*>Send<\/button>/);
+});
+
+test('FieldGroup renders a named native fieldset and forwards native attributes', async () => {
+  const html = renderToStaticMarkup(React.createElement(FieldGroup, {legend:'Contact method', disabled:true, 'aria-describedby':'hint', id:'contact'}, React.createElement('p', {id:'hint'}, 'Choose one'), React.createElement('label', null, React.createElement(Radio, {name:'contact', value:'email'}), 'Email')));
+  assert.match(html, /<fieldset[^>]*disabled=""[^>]*aria-describedby="hint"[^>]*id="contact"><legend>Contact method<\/legend>/);
+  const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off','void-style':'off'}});
+  assert.equal((await validator.validateString(html)).valid, true);
 });

@@ -748,3 +748,40 @@ test('copy feedback ignores stale clipboard results after a newer attempt or edi
   await page.evaluate(async()=>{window.__pendingCopies[2].resolve();await new Promise(resolve=>setTimeout(resolve,30));});
   await expect(page.locator('.ad-code-editor').first().getByRole('status')).toBeEmpty();
 });
+
+
+test('Field Group Studio reference supports keyboard, copying and reflow', async ({page, browserName}) => {
+  await page.addInitScript(() => Object.defineProperty(navigator, 'clipboard', {configurable:true, value:{writeText:async text => {window.copiedFieldGroup = text;}}}));
+  await page.goto('/#components');
+  const section = page.locator('#components');
+  await expect(section.getByRole('link',{name:'Read the Field Group documentation'})).toHaveAttribute('href', /field-group\.md$/);
+  const group = section.getByRole('group',{name:'Delivery method'});
+  await expect(group.getByRole('radio',{name:'Email'})).toBeChecked();
+  await group.getByRole('radio',{name:'Email'}).focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(group.getByRole('radio',{name:'Post'})).toBeChecked();
+  await section.getByText('Show HTML',{exact:true}).focus();
+  await page.keyboard.press('Enter');
+  await expect(section.getByLabel('Field Group HTML example')).toBeVisible();
+  await section.getByRole('button',{name:'Copy Field Group AI prompt'}).click();
+  await expect(section.locator('#field-group-prompt [role=status]')).toHaveText('Copied.');
+  expect(await page.evaluate(() => window.copiedFieldGroup)).toContain('docs/components/inputs/field-group.md');
+  await reflow(page);
+  await scan(page);
+});
+
+test.describe('Field Group Studio reference without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('shows examples, API and prompt without inactive copy controls', async ({page}) => {
+    await page.goto('/#components');
+    const section = page.locator('#components');
+    await expect(section.getByRole('heading',{name:'Component API'})).toBeVisible();
+    await expect(section.getByLabel('Field Group AI prompt')).toBeVisible();
+    await expect(section.getByRole('button',{name:'Copy Field Group AI prompt'})).toBeHidden();
+    await section.getByText('Show HTML',{exact:true}).click();
+    await expect(section.getByLabel('Field Group HTML example')).toBeVisible();
+    await section.getByRole('radio',{name:'Post'}).check();
+    await expect(section.getByRole('radio',{name:'Post'})).toBeChecked();
+    await reflow(page);
+  });
+});

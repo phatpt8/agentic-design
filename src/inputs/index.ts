@@ -1,5 +1,5 @@
 import { createElement, forwardRef } from 'react';
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 /** Native React attributes with an optional set of component-owned attributes removed. */
 type NativeProps<Tag extends 'input' | 'button' | 'label' | 'textarea', Owned extends PropertyKey = never> =
@@ -7,6 +7,11 @@ type NativeProps<Tag extends 'input' | 'button' | 'label' | 'textarea', Owned ex
 
 export type ButtonProps = NativeProps<'button'>;
 export type LabelProps = NativeProps<'label'>;
+/** A visible legend names the group; children remain native form controls. */
+export type FieldGroupProps = Omit<ComponentPropsWithoutRef<'fieldset'>, 'children' | 'dangerouslySetInnerHTML'> & {
+  legend: string;
+  children: ReactNode;
+};
 /** Use defaultValue for uncontrolled text; React does not support textarea children. */
 export type TextareaProps = NativeProps<'textarea', 'children' | 'dangerouslySetInnerHTML'>;
 
@@ -46,4 +51,9 @@ export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(pro
 });
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(props, ref) {
   return createElement('textarea', { ...props, ref });
+});
+
+/** Groups related controls using the browser's fieldset and legend semantics. */
+export const FieldGroup = forwardRef<HTMLFieldSetElement, FieldGroupProps>(function FieldGroup({ legend, children, ...props }, ref) {
+  return createElement('fieldset', { ...props, ref }, createElement('legend', null, legend), children);
 });

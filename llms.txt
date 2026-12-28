@@ -98,6 +98,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Link](docs/components/content/link.md): Native navigation and initial unstyled React wrapper.
 - [Button](docs/components/button.md): Native action control and initial unstyled React wrapper.
 - [Shared input rules](docs/components/inputs/README.md): Native semantics, uncontrolled state, naming, form submission, validation, and acceptance checks.
+- [Field Group](docs/components/inputs/field-group.md): Native fieldset and visible legend with an unstyled React wrapper.
 - [Label](docs/components/inputs/label.md): Native label and initial unstyled React wrapper.
 - [Textarea](docs/components/inputs/textarea.md): Native multiline control and initial unstyled React wrapper.
 - [Text field](docs/components/inputs/text-field.md): Initial unstyled React wrapper and native HTML guidance.

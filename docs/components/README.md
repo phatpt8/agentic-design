@@ -31,6 +31,7 @@ Find component families and their current availability in the [category overview
 
 - [Documentation components](docs/README.md) — code, reference, text, and restricted static preview primitives.
 
+- [Field Group](inputs/field-group.md) — native grouping and a visible legend.
 - [Button](button.md), [Label](inputs/label.md), and [Textarea](inputs/textarea.md) — native-first form atoms with initial unstyled React wrappers.
 - [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.
 - [List](collections/list.md), [List Item](collections/list-item.md), [Table](collections/table.md), and [Pagination](navigation/pagination.md) — native data display and page navigation. An [optional virtualized list](collections/virtual-list.md) has separate accessibility and performance limits.
