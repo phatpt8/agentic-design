@@ -15,6 +15,23 @@ const TextImpl = forwardRef<HTMLElement, { as?: TextElement } & ComponentPropsWi
 /** `as` chooses native semantics; no typography or role is added. */
 export const Text = TextImpl as TextComponent;
 
+export type CardElement = 'div' | 'article';
+export type CardElevation = 'none' | 'raised';
+export type CardProps<E extends CardElement = 'div'> =
+  (E extends 'div' ? {as?: E} : {as: E}) &
+  {elevation?: CardElevation} & Omit<ComponentPropsWithRef<E>, 'as' | 'elevation' | 'dangerouslySetInnerHTML'>;
+export type CardComponent = <E extends CardElement = 'div'>(props: CardProps<E>) => ReactElement | null;
+
+const CardImpl = forwardRef<HTMLElement, {as?: CardElement; elevation?: CardElevation} & Omit<ComponentPropsWithoutRef<'div'>, 'dangerouslySetInnerHTML'>>(
+  function Card({as = 'div', elevation = 'none', className, ...props}, ref) {
+    if (as !== 'div' && as !== 'article') throw new TypeError('Card requires a div or article element');
+    if (elevation !== 'none' && elevation !== 'raised') throw new TypeError('Invalid Card elevation');
+    return createElement(as, {...props, ref, className:['ad-card', className].filter(Boolean).join(' '), 'data-ad-card-elevation':elevation});
+  },
+);
+/** A static surface; the caller selects semantics and owns its contents. */
+export const Card = CardImpl as CardComponent;
+
 /** A Link is always a native anchor with a destination. */
 export type LinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'> & { href: string };
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ href, ...props }, ref: Ref<HTMLAnchorElement>) {

@@ -70,7 +70,8 @@
     "./docs.css": "./src/docs/docs.css",
     "./section.css": "./src/content/section.css",
     "./heading.css": "./src/content/heading.css",
-    "./navigation.css": "./src/navigation/navigation.css"
+    "./navigation.css": "./src/navigation/navigation.css",
+    "./card.css": "./src/content/card.css"
   },
   "peerDependencies": {
     "react": ">=18",

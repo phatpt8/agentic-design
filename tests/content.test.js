@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HtmlValidate } from 'html-validate';
 import {readFile} from 'node:fs/promises';
 import {assertValidHtml} from './html-validation.js';
-import { Link, Text } from '../dist/content/index.js';
+import { Card, Link, Text } from '../dist/content/index.js';
 
 test('Text and Link render semantic elements and forward native attributes', async () => {
   const html = renderToStaticMarkup(React.createElement('main', null,
@@ -70,4 +70,16 @@ test('Image renders native informative and decorative images with explicit alter
   const validator=new HtmlValidate({extends:['html-validate:recommended'],rules:{'void-style':'off','attribute-boolean-style':'off','attr-case':'off'}});
   const report=await validator.validateString(html);
   assert.equal(report.valid,true,JSON.stringify(report.results));
+});
+
+test('Card preserves native semantics and forwards its content', async () => {
+  const html=renderToStaticMarkup(React.createElement('main',null,
+    React.createElement(Card,{id:'plain'},'Plain'),
+    React.createElement(Card,{as:'article',elevation:'raised',className:'custom'},
+      React.createElement('h2',null,'Account'),React.createElement('a',{href:'/settings/'},'Settings'))));
+  await assertValidHtml(html,'card.html');
+  assert.match(html,/<div id="plain" class="ad-card" data-ad-card-elevation="none">Plain<\/div>/);
+  assert.match(html,/<article class="ad-card custom" data-ad-card-elevation="raised">/);
+  assert.match(html,/<a href="\/settings\/">Settings<\/a>/);
+  for(const props of [{as:'button'},{elevation:'high'}]) assert.throws(()=>renderToStaticMarkup(React.createElement(Card,props)));
 });

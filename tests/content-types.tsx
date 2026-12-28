@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -119,3 +119,23 @@ const imageProps: ImageProps = {src:'/park.jpg', alt:'A path through a park', wi
 <Image src="/park.jpg" alt="Park" ref={headingRef} />;
 // @ts-expect-error loading follows the browser attribute vocabulary
 <Image src="/park.jpg" alt="Park" loading="later" />;
+
+const cardDivRef = createRef<HTMLDivElement>();
+const cardArticleRef = createRef<HTMLElement>();
+<Card ref={cardDivRef} id="profile">Profile</Card>;
+<Card as="article" elevation="raised" ref={cardArticleRef}><h2>Profile</h2></Card>;
+<Card<'article'> as="article">Article</Card>;
+const articleCard: CardProps<'article'> = {as:'article', children:'Article'};
+<Card {...articleCard} />;
+// @ts-expect-error a non-default element must be specified
+<Card<'article'>>Article</Card>;
+// @ts-expect-error only div and article are supported
+<Card as="button">Button</Card>;
+// @ts-expect-error anchors are not card elements
+<Card href="/">Link</Card>;
+// @ts-expect-error unsupported elevation
+<Card elevation="high">Card</Card>;
+// @ts-expect-error ref must match selected div
+<Card ref={anchorRef}>Card</Card>;
+// @ts-expect-error Card does not accept raw HTML
+<Card dangerouslySetInnerHTML={{__html:'unsafe'}} />;

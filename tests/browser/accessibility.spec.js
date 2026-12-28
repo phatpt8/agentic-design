@@ -941,3 +941,39 @@ test.describe('Navigation without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('Card Studio example applies theme tokens and retains native link behavior', async ({page}) => {
+  await page.goto('/components/content-card/');
+  const card=page.locator('article.ad-card');
+  await expect(card.getByRole('heading',{name:'Account settings',level:3})).toBeVisible();
+  await page.evaluate(()=>{
+    const style=document.documentElement.style;
+    style.setProperty('--ad-space-16','24px');
+    style.setProperty('--ad-radius-8','12px');
+    style.setProperty('--ad-elevation','rgb(0, 0, 0) 0px 3px 4px 0px');
+  });
+  expect(await card.evaluate(element=>getComputedStyle(element).paddingTop)).toBe('24px');
+  expect(await card.evaluate(element=>getComputedStyle(element).borderTopLeftRadius)).toBe('12px');
+  expect(await card.evaluate(element=>getComputedStyle(element).boxShadow)).not.toBe('none');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/card.md');
+  const link=card.getByRole('link',{name:'Explore the Card API'});
+  await link.focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await page.emulateMedia({forcedColors:'active'});
+  expect(await card.evaluate(element=>getComputedStyle(element).borderTopStyle)).toBe('solid');
+  await page.emulateMedia({forcedColors:'none'});
+  await reflow(page);await scan(page);
+});
+
+test.describe('Card without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('Studio card and its native link remain available',async({page})=>{
+    await page.goto('/components/content-card/');
+    const card=page.locator('article.ad-card');
+    await expect(card.getByRole('heading',{name:'Account settings'})).toBeVisible();
+    await card.getByRole('link',{name:'Explore the Card API'}).click();
+    await expect(page).toHaveURL(/#doc-react-component-api$/);
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

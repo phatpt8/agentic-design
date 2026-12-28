@@ -193,3 +193,13 @@ test('Navigation example wraps and remains usable on touch screens',async({page}
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Card example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/content-card/');
+  const card=page.locator('article.ad-card');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(card.getByRole('heading',{name:'Account settings'})).toBeVisible();
+  await card.getByRole('link',{name:'Explore the Card API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

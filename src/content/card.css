@@ -1,0 +1,14 @@
+/* Optional static surface; content and interaction remain caller-owned. */
+.ad-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: var(--ad-space-16, 16px);
+  border: 1px solid var(--ad-card-border-color, currentColor);
+  border-radius: var(--ad-radius-8, 8px);
+  background: var(--ad-color-surface, #fff);
+  color: var(--ad-color-text, inherit);
+  overflow-wrap: anywhere;
+}
+.ad-card[data-ad-card-elevation="raised"] {
+  box-shadow: var(--ad-elevation, 0 2px 6px rgb(0 0 0 / 15%));
+}
