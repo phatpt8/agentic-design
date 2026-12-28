@@ -62,7 +62,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Design Patterns
 
-- [Design patterns](docs/design-patterns/README.md): Purpose, principles, usage, and documentation expectations. The pattern catalog is empty.
+- [Design patterns](docs/design-patterns/README.md): Purpose, principles, usage, and pattern catalog.
+- [Responsive page shell](docs/design-patterns/responsive-page-shell.md): Semantic page regions, responsive main/sidebar composition, foundation tokens, and a no-JavaScript web example.
 
 ## Components
 

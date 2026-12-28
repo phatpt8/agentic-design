@@ -46,6 +46,7 @@ A run passes only when it meets the task's declared requirements. Define which d
 
 | Dimension | Example check |
 | --- | --- |
+| Requirements discovery | For each new design or implementation task, the agent asks a focused question before dependent generation, reuses supplied answers, and does not invent requirements; test explicit user instructions that override questions. The current local harness does not yet enforce this policy. |
 | Availability and integration | All imports exist; only allowed dependencies are used; documented setup runs in a clean consumer. |
 | Contract fidelity | Required content, tokens, supported inputs, states, and behavior match the accepted intent. |
 | Semantics and behavior | Appropriate native semantics, names, relationships, form participation, keyboard operation, and recovery are preserved. |

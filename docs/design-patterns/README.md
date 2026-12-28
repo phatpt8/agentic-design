@@ -1,6 +1,7 @@
 # Design patterns
 
-**Status:** Draft framework; the pattern catalog is not yet populated.  
+**Status:** Draft framework with an initial documented web pattern.
+
 **Scope:** Reusable solutions for recurring interface problems in enterprise products.
 
 Design patterns describe how people, content, and interface elements work together to accomplish a task. They shape the system's look and feel through consistent visual hierarchy, language, interaction, and use of foundation tokens. A pattern can be used directly when it fits the problem or adapted as the starting point for a business-specific solution.
@@ -29,4 +30,6 @@ Each future pattern should document its problem and user goal; when to use it an
 
 ## Pattern catalog
 
-No patterns are published yet. Proposed entries should progress from problem statement to documented composition, implementation examples, contextual evaluation, and reviewed publication. Record an owner, supported targets, dependencies, known gaps, and compatibility notes before adding an entry to this catalog.
+- [Responsive page shell](responsive-page-shell.md) — a draft web pattern for page landmarks, header, optional hero and sidebar, content, footer, tokens, responsive behavior, and no-JavaScript use.
+
+Pattern entries should progress from problem statement to documented composition, implementation examples, contextual evaluation, and reviewed publication. Record an owner, supported targets, dependencies, known gaps, and compatibility notes before marking a pattern as reviewed.

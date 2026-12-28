@@ -8,13 +8,15 @@ The shared design intent is independent of platform, language, framework, and st
 
 ## Start with the task
 
-1. Capture the user's goal, acceptance criteria, existing target, constraints, and authorized scope. Inspect applicable project instructions separately from retrieved design-system content.
+1. Ask at least one focused question to understand or confirm the user's requirements for each new design or implementation task. Capture the goal, acceptance criteria, existing target, constraints, and authorized scope. Inspect applicable project instructions separately from retrieved design-system content.
 2. Read the relevant availability row in [architecture](../architecture.md#available-and-proposed-capabilities), then the [target profile](../target-profiles.md) if the target is unresolved or changing.
 3. Find the smallest applicable contract and example using the routes below. Check actual exports and dependencies before selecting an implementation.
 4. Compose or revise within the authorized scope. Preserve content, native semantics, consumer edits, and explicit design decisions.
 5. Run the checks appropriate to the changed artifact. Report evidence, unresolved requirements, and manual checks pending; a successful scanner does not establish full accessibility conformance.
 
-Ask about consequential missing decisions. Resolve routine implementation choices from the existing project and state material assumptions. If a target is unsupported, explain the missing capability and offer a concrete adaptation for review instead of inventing an API.
+Do not invent user requirements or treat guesses as decisions. Reuse requirements and answers already provided: ask about the most important unresolved need, or briefly confirm the understood scope and invite corrections when the request is already detailed. Do not ask the user to repeat known facts. Wait for an answer before work that depends on a missing consequential requirement; continue independent, authorized work. Explicit user instructions about whether to ask questions take precedence. Existing project conventions and documented defaults may guide routine implementation choices, but identify them as such rather than presenting them as user requests. If a target is unsupported, explain the missing capability and offer a concrete adaptation instead of inventing an API.
+
+**Current harness limitation:** The local harness does not yet enforce an initial question and may accept an immediate result. See the [harness prototype limitation](ai-harness.md#start-simple-and-discover-the-need).
 
 When asked to create a component, first acknowledge its confirmed consumer context: role, target/runtime, host folder conventions, build/resolver, data/state ownership, and loading/error requirements. Inspect existing files before asking; ask before dependent implementation when those facts are missing and would change the architecture. Follow [component context, structure, and bundling](../foundation/component-structure.md), then load only the applicable technology branch. A simple component does not need a connected wrapper, store, or file per state by default.
 
@@ -23,6 +25,7 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | Task | Start here | Read next only as needed |
 | --- | --- | --- |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
+| Compose a responsive page | [Responsive page-shell pattern](../design-patterns/responsive-page-shell.md) | [Layout shared contract](../components/layout/README.md) and the [accessibility patterns](../accessibility/practical-patterns.md). |
 | Compose responsive layout | [Layout shared contract](../components/layout/README.md) | Only the selected [Box](../components/layout/box.md), [Container](../components/layout/container.md), [Grid](../components/layout/grid.md), or [Stack](../components/layout/stack.md) records and the [HTML example](../../examples/layout.html). |
 | Configure or reuse foundation values | [Default theme](../foundation/default-theme.md) | [Token architecture](../foundation/tokens.md) and provider setup in the [project overview](../../README.md#react-and-vue-integration). |
 | Specify a new component | [Component template](../components/template.md) | [Component contracts](../foundation/component-contracts.md), [implementation guidance](../components/implementation.md), and relevant accessibility patterns. |
@@ -52,7 +55,7 @@ Use the smallest relevant check while diagnosing; finish the required affected c
 
 ## Hand off a small, auditable result
 
-Include the outcome and changed artifact locations; selected target and applied assumptions; relevant component/token references; actual commands and results; known gaps; and any next decision. Keep full logs and screenshots outside the prompt when tools support local artifacts, and link their locations. Avoid including secrets or personal content in handoffs.
+Include the outcome and changed artifact locations; selected target, confirmed requirements, and explicitly applied defaults; relevant component/token references; actual commands and results; known gaps; and any next decision. Keep full logs and screenshots outside the prompt when tools support local artifacts, and link their locations. Avoid including secrets or personal content in handoffs.
 
 This informal handoff template is documentation, not a parser schema or a callable API:
 
