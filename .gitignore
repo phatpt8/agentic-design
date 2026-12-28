@@ -32,3 +32,9 @@ test-results/
 
 # Local implementation plans
 docs/superpowers/
+
+# Gatsby-generated files
+.cache/
+public/
+studio/static/docs/
+studio/src/generated/

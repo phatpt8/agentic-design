@@ -1,0 +1,22 @@
+import {readFile, writeFile, mkdir, copyFile, rm} from 'node:fs/promises';
+import {execFileSync} from 'node:child_process';
+import {dirname, resolve} from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+// Reuse the authored Studio markup and token defaults as the single source.
+let html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+html = html.slice(html.indexOf('<body>') + 6, html.lastIndexOf('<script src="src/tokens.js"'));
+html = html.replace(/<!-- no-js-start -->[\s\S]*?<!-- no-js-end -->/, '<!-- no-js-start --><p>Custom configuration requires JavaScript on this static site. Default values and downloads are available below.</p><!-- no-js-end -->');
+html = html.replace('<button type="submit">Update theme</button>', '<button type="submit" disabled>Update theme</button>');
+html = html.replace('<div id="theme">', '<div id="theme"><noscript><style>#theme form { display: none; }</style><p>Editing theme values requires JavaScript on this static site. Default theme downloads remain available.</p></noscript>');
+await mkdir(new URL('../studio/src/generated/', import.meta.url), {recursive:true});
+await writeFile(new URL('../studio/src/generated/studio.json', import.meta.url), JSON.stringify(html));
+// Publish only tracked documentation, never local planning or generated files.
+const root = fileURLToPath(new URL('../', import.meta.url));
+const destination = resolve(root, 'studio/static/docs');
+await rm(destination, {recursive:true, force:true});
+for (const file of execFileSync('git', ['ls-files', '-z', '--', 'docs'], {cwd:root, encoding:'utf8'}).split('\0').filter(Boolean)) {
+  const target = resolve(destination, file.slice('docs/'.length));
+  await mkdir(dirname(target), {recursive:true});
+  await copyFile(resolve(root, file), target);
+}
