@@ -758,12 +758,7 @@ test('component library selectors open complete component documents', async ({pa
   await page.getByRole('link',{name:'Component library',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Component library',exact:true})).toBeVisible();
   await expect.poll(()=>page.evaluate(()=>document.documentElement.style.getPropertyValue('--studio-accent'))).toBe('#234567');
-  await page.getByLabel('Category').selectOption('ai');
-  await expect(page.getByRole('status').filter({hasText:'No components documented'})).toBeVisible();
-  await expect(page.getByLabel('Component', {exact:true})).toBeDisabled();
-  await page.getByLabel('Category').selectOption('display-content');
   await page.getByLabel('Component',{exact:true}).selectOption({label:'Section'});
-  await page.getByRole('button',{name:'Show component'}).click();
   await expect(page).toHaveURL(/\/components\/content-section\/$/);
   await expect(page.getByRole('heading',{name:'Section',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
@@ -789,7 +784,13 @@ test('component library selectors open complete component documents', async ({pa
   await copyCode.click();
   await expect(page.locator('.copy-component-code').first().locator(' + [role=status]')).toHaveText('Copied.');
   expect(await page.evaluate(()=>window.copiedComponent)).toContain('<details');
-  await page.getByRole('button',{name:'Copy AI prompt'}).click();
+  const copyPrompt=page.getByRole('button',{name:'Copy AI prompt'});
+  await expect(copyPrompt).toHaveText('Copy');
+  const promptBox=await page.locator('#component-prompt').locator('..').boundingBox();
+  const promptButtonBox=await copyPrompt.boundingBox();
+  expect(promptButtonBox.x+promptButtonBox.width).toBeLessThanOrEqual(promptBox.x+promptBox.width);
+  expect(promptButtonBox.y).toBeGreaterThanOrEqual(promptBox.y);
+  await copyPrompt.click();
   await expect(page.locator('#copy-component-status')).toHaveText('Copied.');
   await page.evaluate(()=>{window.copyAnnouncements=[];const status=document.querySelector('#copy-component-status');new MutationObserver(()=>window.copyAnnouncements.push(status.textContent)).observe(status,{childList:true,characterData:true,subtree:true});});
   await page.getByRole('button',{name:'Copy AI prompt'}).click();
@@ -862,6 +863,50 @@ test.describe('Heading without JavaScript', () => {
     await expect(page.getByRole('heading',{name:'Preferences',level:2})).toHaveAttribute('data-ad-heading-size','display');
     await page.goto('/components/content-heading/');
     await expect(page.getByRole('heading',{name:'Account settings',level:3})).toBeVisible();
+    await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});
+
+test('Image keeps native React loading, errors, ref and alternatives', async ({page}) => {
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/image-react`);
+  const image=page.getByRole('img',{name:'A green rectangle'});
+  await expect(image).toHaveJSProperty('naturalWidth',160);
+  await expect(page.getByText('Loaded: true; failed: true; ref: false')).toBeVisible();
+  await page.getByRole('button',{name:'Check ref'}).click();
+  await expect(page.getByText('Loaded: true; failed: true; ref: true')).toBeVisible();
+  await expect(page.getByRole('img',{name:'Unavailable chart'})).toHaveJSProperty('naturalWidth',0);
+  await expect(page.locator('img[alt=""]')).toHaveCount(1);
+  await scan(page);
+});
+
+test('Image Studio reference displays the accessible example and documentation', async ({page}) => {
+  await page.goto('/components/content-image/');
+  const image=page.getByRole('img',{name:'A yellow sun above a green field'});
+  await expect(image).toHaveJSProperty('naturalWidth',160);
+  await expect(image).toHaveAttribute('width','160');
+  await expect(image).toHaveAttribute('height','90');
+  await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/image.md');
+  await reflow(page);
+  await scan(page);
+});
+
+test.describe('Image without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('server-rendered Image and Studio example retain alternatives and load', async ({page}) => {
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/image-ssr`);
+    const rendered=page.locator('img[alt="A green rectangle"]');
+    await expect(rendered).toBeVisible();
+    await expect(rendered).toHaveAttribute('src',/^data:image\/svg/);
+    await expect(page.locator('img[alt=""]')).toHaveCount(1);
+    await page.goto('/components/content-image/');
+    const example=page.locator('img[alt="A yellow sun above a green field"]');
+    await expect(example).toBeVisible();
+    await expect(example).toHaveAttribute('src',/^data:image\/svg/);
     await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
     await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
     await reflow(page);

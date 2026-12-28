@@ -11,6 +11,7 @@ test('catalog derives component pages from current category documents',async()=>
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='inputs-field-group')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-section')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-heading')));
+  assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-image')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='layout-box')));
   const slugs=catalog.flatMap(category=>category.components.map(item=>item.slug));
   assert.equal(new Set(slugs).size,slugs.length);

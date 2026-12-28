@@ -10,27 +10,9 @@
     }
   } catch { /* The documented default palette remains usable. */ }
   const form=document.querySelector('#component-picker');
-  const category=document.querySelector('#component-category');
   const choice=document.querySelector('#component-choice');
-  const status=document.querySelector('#component-picker-status');
-  const submit=form.querySelector('button');
-  function updateOptions() {
-    let available=0;
-    for (const option of choice.options) {
-      if (!option.value) continue;
-      const visible=option.dataset.category===category.value;
-      option.hidden=!visible; option.disabled=!visible;
-      if (visible) available++;
-    }
-    if (choice.selectedOptions[0]?.disabled) choice.value='';
-    choice.disabled=!available;
-    submit.disabled=!available || !choice.value;
-    status.textContent=category.value && !available ? 'No components documented in this category yet.' : '';
-  }
-  category.addEventListener('change',()=>{choice.value='';updateOptions();});
-  choice.addEventListener('change',updateOptions);
-  form.addEventListener('submit',event=>{event.preventDefault();if(choice.value) window.location.assign(choice.value);});
-  updateOptions(); form.hidden=false;
+  choice.addEventListener('change',()=>{if(choice.value) window.location.assign(choice.value);});
+  form.hidden=false;
   const revisions=new WeakMap();
   for (const copy of document.querySelectorAll('#copy-component-prompt, .copy-component-code')) {
     copy.hidden=false;

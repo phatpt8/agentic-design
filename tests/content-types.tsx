@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -100,3 +100,22 @@ const headingProps: HeadingProps = {level:headingLevel, size:headingSize, childr
 <Heading level={2} ref={anchorRef}>Title</Heading>;
 // @ts-expect-error heading children must be passed normally
 <Heading level={2} dangerouslySetInnerHTML={{__html:'text'}}>Title</Heading>;
+
+const imageRef = createRef<HTMLImageElement>();
+const imageProps: ImageProps = {src:'/park.jpg', alt:'A path through a park', width:800, height:450};
+<Image {...imageProps} ref={imageRef} srcSet="/park-small.jpg 400w, /park.jpg 800w" sizes="(max-width: 600px) 100vw, 800px" loading="lazy" decoding="async" />;
+<Image src="/check.svg" alt="" />;
+// @ts-expect-error a source is required
+<Image alt="A park" />;
+// @ts-expect-error the alternative must be explicit, including an empty decorative alternative
+<Image src="/park.jpg" />;
+// @ts-expect-error alternative text must be a string
+<Image src="/park.jpg" alt={42} />;
+// @ts-expect-error image elements cannot contain children
+<Image src="/park.jpg" alt="Park">Park</Image>;
+// @ts-expect-error image elements cannot contain injected HTML
+<Image src="/park.jpg" alt="Park" dangerouslySetInnerHTML={{__html:'text'}} />;
+// @ts-expect-error a ref must target an image element
+<Image src="/park.jpg" alt="Park" ref={headingRef} />;
+// @ts-expect-error loading follows the browser attribute vocabulary
+<Image src="/park.jpg" alt="Park" loading="later" />;

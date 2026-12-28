@@ -87,6 +87,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Table](docs/components/collections/table.md): Native table structure and header guidance.
 - [Pagination](docs/components/navigation/pagination.md): Shared URL-based page navigation.
 - [Virtualized list](docs/components/collections/virtual-list.md): Optional react-virtualized integration and accessibility limitations.
+- [Image](docs/components/content/image.md): Native images with an explicit alternative text and responsive image attributes.
 - [Avatar](docs/components/content/avatar.md): Native image with explicit alternative text.
 - [Progress](docs/components/feedback/progress.md): Native measurable or indeterminate progress.
 - [Skeleton](docs/components/feedback/skeleton.md): Static decorative loading placeholder.

@@ -54,3 +54,20 @@ test('Heading renders each native level independently of its typography role', a
   const guarded=renderToStaticMarkup(React.createElement(Heading,{level:2,role:'button','aria-level':4},'Heading'));
   assert.doesNotMatch(guarded, /role=|aria-level=/);
 });
+
+
+test('Image renders native informative and decorative images with explicit alternatives', async () => {
+  const {Image}=await import('../dist/content/index.js');
+  const html=renderToStaticMarkup(React.createElement('main',null,
+    React.createElement(Image,{src:'/park.jpg',alt:'A path through a park',width:800,height:450,srcSet:'/small.jpg 400w, /park.jpg 800w',sizes:'(max-width: 600px) 100vw, 800px',loading:'lazy',decoding:'async'}),
+    React.createElement('p',null,React.createElement(Image,{src:'/check.svg',alt:'',width:24,height:24}),' Saved')));
+  assert.match(html,/<img[^>]*alt="A path through a park"/);
+  assert.match(html,/<img[^>]*srcSet="\/small\.jpg 400w, \/park\.jpg 800w"/);
+  assert.match(html,/<img[^>]*loading="lazy"/);
+  assert.match(html,/<img[^>]*alt=""/);
+  assert.throws(()=>renderToStaticMarkup(React.createElement(Image,{src:'/park.jpg'})),/explicit alt/i);
+  assert.throws(()=>renderToStaticMarkup(React.createElement(Image,{src:' ',alt:'Park'})),/non-empty src/i);
+  const validator=new HtmlValidate({extends:['html-validate:recommended'],rules:{'void-style':'off','attribute-boolean-style':'off','attr-case':'off'}});
+  const report=await validator.validateString(html);
+  assert.equal(report.valid,true,JSON.stringify(report.results));
+});

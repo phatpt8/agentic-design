@@ -11,6 +11,7 @@
 
 ## Components
 
+- [Image](../content/image.md) — a native image with an explicit text alternative.
 - [Heading](../content/heading.md) — a semantic heading with independent typography.
 - [Section](../content/section.md) — a native disclosure with a visible summary.
 - [Text](../content/text.md), [Badge](../content/badge.md), [Avatar](../content/avatar.md), [Icon](../content/icon.md), and [Divider](../content/divider.md)

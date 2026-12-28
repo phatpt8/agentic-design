@@ -203,3 +203,5 @@ label, summary, p, li { overflow-wrap: anywhere; }
 #component-picker > p { min-inline-size: 0; max-inline-size: 100%; }
 #component-picker > button { max-inline-size: 100%; overflow-wrap: anywhere; }
 .component-library :is(h1, h2, h3, nav) { overflow-wrap: anywhere; }
+
+.component-demo-image { max-inline-size: 100%; height: auto; }

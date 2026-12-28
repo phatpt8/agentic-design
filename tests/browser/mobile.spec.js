@@ -160,9 +160,7 @@ test.describe('enhanced documentation without JavaScript on touch devices',()=>{
 
 test('component library remains usable on touch screens',async({page})=>{
   await page.goto('/components/');
-  await page.getByLabel('Category').selectOption('actions-input');
   await page.getByLabel('Component',{exact:true}).selectOption({label:'Field Group'});
-  await page.getByRole('button',{name:'Show component'}).tap();
   await expect(page.getByRole('heading',{name:'Field Group',exact:true})).toBeVisible();
   await expect(page.getByRole('heading',{name:'React component API'})).toBeVisible();
   await page.getByRole('radio',{name:'Post'}).check();
@@ -176,5 +174,13 @@ test('Heading example reflows with enlarged text on touch screens',async({page})
   await expect(heading).toBeVisible();
   await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
   expect(await heading.evaluate(element=>getComputedStyle(element).fontSize)).toBe('40px');
+  await noOverflow(page);await scan(page);
+});
+
+test('Image example retains its alternative and reflows on touch screens',async({page})=>{
+  await page.goto('/components/content-image/');
+  const image=page.getByRole('img',{name:'A yellow sun above a green field'});
+  await expect(image).toHaveJSProperty('naturalWidth',160);
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
   await noOverflow(page);await scan(page);
 });

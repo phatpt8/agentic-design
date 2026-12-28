@@ -7,10 +7,11 @@ import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
 import {Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
-import {Section, Heading} from '../dist/content/index.js';
+import {Section, Heading, Image} from '../dist/content/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const inputsBundle = await build({entryPoints:['tests/fixtures/inputs.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const imageBundle = await build({entryPoints:['tests/fixtures/image.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const contentBundle = await build({entryPoints:['tests/fixtures/content.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const feedbackBundle = await build({entryPoints:['tests/fixtures/feedback.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const iconsBundle = await build({entryPoints:['tests/fixtures/icons-divider.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -46,6 +47,9 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/image-react',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image fixture</title><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/image-react.js"></script></body></html>'],
+  ['/image-react.js',()=>imageBundle.outputFiles[0].text],
+  ['/image-ssr',()=>{const src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="green"/></svg>');const body=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Image fixture'),React.createElement(Image,{src,alt:'A green rectangle',width:160,height:90}),React.createElement('p',null,React.createElement(Image,{src,alt:'',width:24,height:14}),' Saved')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Image fixture</title></head><body>${body}</body></html>`;}],
   ['/heading-ssr',()=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Heading fixture</title><link rel="stylesheet" href="/src/content/heading.css"></head><body><main>${renderToStaticMarkup(React.createElement(Heading, {level:1, size:'title'}, 'Account'))}${renderToStaticMarkup(React.createElement(Heading, {level:2, size:'display'}, 'Preferences'))}</main></body></html>`],
   ['/src/content/heading.css',()=>readFile('src/content/heading.css','utf8')],
   ['/section-ssr',()=>`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Section fixture</title><link rel="stylesheet" href="/src/content/section.css"></head><body><main><h1>Section fixture</h1>${renderToStaticMarkup(React.createElement(Section, {title:'Account settings', id:'settings'}, React.createElement('p',null,'Account details')))}${renderToStaticMarkup(React.createElement(Section, null, React.createElement('p',null,'Fallback content')))}</main></body></html>`],

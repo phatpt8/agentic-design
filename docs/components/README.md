@@ -35,6 +35,7 @@ Find component families and their current availability in the [category overview
 - [Button](button.md), [Label](inputs/label.md), and [Textarea](inputs/textarea.md) — native-first form atoms with initial unstyled React wrappers.
 - [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.
 - [List](collections/list.md), [List Item](collections/list-item.md), [Table](collections/table.md), and [Pagination](navigation/pagination.md) — native data display and page navigation. An [optional virtualized list](collections/virtual-list.md) has separate accessibility and performance limits.
+- [Image](content/image.md) — native images with explicit text alternatives.
 - [Heading](content/heading.md) — semantic heading levels and theme-aware typography.
 - [Section](content/section.md) — native disclosure and optional theme-aware styling.
 - [Text](content/text.md), [Link](content/link.md), [Badge](content/badge.md), [Icon](content/icon.md), [Divider](content/divider.md), [Avatar](content/avatar.md), [Alert](feedback/alert.md), [Spinner](feedback/spinner.md), [Progress](feedback/progress.md), and [Skeleton](feedback/skeleton.md) — native content and feedback atoms with initial React wrappers.

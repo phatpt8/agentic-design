@@ -54,11 +54,19 @@ export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(
   return createElement('hr', { ...props, ref });
 });
 
-/** A native image with explicit source and alternative text; no image assets are bundled. */
-export type AvatarProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 'children' | 'dangerouslySetInnerHTML'> & {
+/** A native image requires an explicit source and text alternative. */
+export type ImageProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 'children' | 'dangerouslySetInnerHTML'> & {
   src: string;
   alt: string;
 };
+export const Image = forwardRef<HTMLImageElement, ImageProps>(function Image({src, alt, ...props}, ref) {
+  if (typeof src !== 'string' || !src.trim()) throw new TypeError('Image requires a non-empty src.');
+  if (typeof alt !== 'string') throw new TypeError('Image requires an explicit alt string.');
+  return createElement('img', { ...props, src, alt, ref });
+});
+
+/** An avatar shares the native image attributes but has an identity-specific purpose. */
+export type AvatarProps = ImageProps;
 export const Avatar = forwardRef<HTMLImageElement, AvatarProps>(function Avatar(props, ref) {
   return createElement('img', { ...props, ref });
 });
