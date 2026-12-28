@@ -29,7 +29,23 @@ jobs:
           test: 'false'
           lint: 'false'
           use-github-cache: 'false'
-      # Formal checks use only Node built-ins; no npm packages are needed here.
+      - run: npm ci
       - run: npm run setup:tlc
       - run: npm run verify:formal
-      - run: node --test tests/harness.test.js
+      - run: npm test
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:formal:browser
+      - run: npm run build:studio
+      - name: Check the static Studio under its deployment prefix
+        shell: bash
+        run: |
+          studio_preview_root=$(mktemp -d)
+          ln -s "$PWD/studio/public" "$studio_preview_root/agentic-design"
+          python3 -m http.server 4491 --bind 127.0.0.1 --directory "$studio_preview_root" >/tmp/studio-preview.log 2>&1 &
+          studio_preview_pid=$!
+          trap 'kill "$studio_preview_pid"; rm -rf "$studio_preview_root"' EXIT
+          for ((attempt=0; attempt<20; attempt++)); do
+            if curl --fail --silent http://127.0.0.1:4491/agentic-design/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node scripts/check-studio-pages.js http://127.0.0.1:4491/agentic-design/

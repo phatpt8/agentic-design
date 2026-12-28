@@ -224,10 +224,11 @@ npm test
 
 These commands check configured TypeScript source, build output, and Node regressions, including authored/server HTML validation.
 
-Selected harness and token contracts also have executable TLA+ models, Lean
-proofs, and implementation correspondence checks. See [formal contracts](formal/README.md)
-for the exact scope, pinned tools, and `npm run verify:formal`. These checks found
-and now guard the harness's twenty-turn boundary; they do not prove the entire UI.
+Selected harness, token, component, Studio, and library-interaction contracts
+also have executable TLA+ models, Lean proofs, and implementation correspondence
+checks. See [formal contracts](formal/README.md) for scope, pinned tools,
+`npm run verify:formal`, and `npm run test:formal:browser`. They cover selected
+safety properties and regressions rather than prove the entire UI.
 
 Install Playwright engines before the browser suite:
 

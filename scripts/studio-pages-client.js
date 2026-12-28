@@ -1,4 +1,5 @@
 import {parseTheme} from './theme-form.js';
+import '../src/studio/state.js';
 import '../app.js';
 
 // GitHub Pages cannot accept POSTs. Validate with the same contract as the server.

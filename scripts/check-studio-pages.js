@@ -7,6 +7,12 @@ if (!url) throw new Error('Provide the deployed Studio URL.');
 const browser = await chromium.launch({headless:true});
 try {
   const context = await browser.newContext({viewport:{width:320,height:800}, acceptDownloads:true});
+  await context.addInitScript(()=>{
+    window.__pagesCopies=[];
+    Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:()=>new Promise((resolve,reject)=>{
+      window.__pagesCopies.push({resolve,reject});
+    })}});
+  });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -16,6 +22,13 @@ try {
   const [foundationDownload] = await Promise.all([page.waitForEvent('download'), page.locator('#export-json').click()]);
   const foundation = JSON.parse(await readFile(await foundationDownload.path(), 'utf8'));
   expect(foundation.accent).toBe('#234567');
+  await page.getByText('Show foundation CSS',{exact:true}).click();
+  const foundationCopy=page.locator('[data-copy-target="token-output"]');
+  await foundationCopy.click();
+  await page.evaluate(()=>window.__pagesCopies.at(-1).resolve());
+  await expect(foundationCopy.locator('xpath=following-sibling::span')).toHaveText('Copied.');
+  await page.locator('#reset').click();
+  await expect(foundationCopy.locator('xpath=following-sibling::span')).toHaveText('');
   await page.getByRole('radio',{name:'Spacing',exact:true}).check();
   const spacing = page.locator('#theme-spacing');
   await spacing.locator('summary').click();
@@ -25,10 +38,29 @@ try {
   const [themeDownload] = await Promise.all([page.waitForEvent('download'), page.locator('a[download="agentic-theme.json"]').click()]);
   const theme = JSON.parse(await readFile(await themeDownload.path(), 'utf8'));
   expect(theme.spacing[0]).toBe(0);
+  await page.getByText('Show theme CSS',{exact:true}).click();
+  const themeCopy=page.locator('[data-copy-target="theme-css-output"]');
+  await themeCopy.click();
   await page.locator('#spacing-0').selectOption('8');
   await page.getByRole('button',{name:'Update theme'}).click();
   await expect(page.locator('#theme [role=status]')).toContainText('must increase');
   await expect(page.locator('a[download="agentic-theme.json"]')).not.toHaveAttribute('href');
+  await expect(themeCopy).toBeDisabled();
+  await page.evaluate(()=>window.__pagesCopies.at(-1).reject(new Error('Old theme copy failed')));
+  await expect(themeCopy.locator('xpath=following-sibling::span')).toHaveText('');
+  expect(await page.evaluate(()=>window.getSelection().toString())).toBe('');
+  await page.locator('#spacing-0').selectOption('0');
+  await page.getByRole('radio',{name:'Effects',exact:true}).check();
+  await page.locator('#theme-hover-and-focus-effects summary').click();
+  await page.locator('#hoverShadow').selectOption('custom');
+  await page.locator('#hoverShadow-custom').fill('0 2px -6px rgba(0,0,0,.2)');
+  await page.getByRole('button',{name:'Update theme'}).click();
+  await expect(page.locator('#hoverShadow-custom')).toHaveAttribute('aria-invalid','true');
+  await expect(page.locator('a[download="agentic-theme.json"]')).not.toHaveAttribute('href');
+  await page.locator('#hoverShadow-custom').fill('0 2px 6px -4px rgba(0,0,0,.2)');
+  await page.getByRole('button',{name:'Update theme'}).click();
+  await expect(themeCopy).toBeEnabled();
+  await expect(page.locator('#theme-css-output')).toContainText('0 2px 6px -4px rgba(0,0,0,.2)');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({page}).analyze()).violations.map(v=>v.id)).toEqual([]);
   expect(errors).toEqual([]);

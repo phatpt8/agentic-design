@@ -1,3 +1,5 @@
 import AgenticDesign.Normalization
 import AgenticDesign.Harness
 import AgenticDesign.Tokens
+import AgenticDesign.Components
+import AgenticDesign.Studio

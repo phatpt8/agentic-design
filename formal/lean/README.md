@@ -19,6 +19,8 @@ and `Quot.sound` appear in some proof terms; other theorems use no axioms.
 | `Normalization` | For arbitrary integer bounds and a valid fallback, numeric normalization produces a bounded value, preserves valid input, rejects invalid input to the fallback, and is idempotent. For lists of arbitrary length, scale normalization preserves required length, bounds, and strict order, preserves valid lists, rejects invalid lists, and is idempotent. |
 | `Tokens` | The concrete numeric and ordered-scale defaults corresponding to `src/tokens.js` satisfy those predicates. Their normalizers always produce valid results and are idempotent. |
 | `Harness` | The first completion has one message and subsequent completions add two. The prospective message-budget guard implies the completed-turn limit for every positive natural-number maximum. |
+| `Components` | Integer Progress acceptance implies positive maximum and a bounded optional value, including endpoint/default validity. Skeleton key filtering excludes forbidden keys, preserves safe membership, is idempotent, and forces hidden output in its projection. |
+| `Studio` | Supported single-shadow length vectors have two through four entries and a nonnegative third entry when present. Negative blur is rejected; offsets and spread can be negative. |
 
 The predicates, algorithms, and theorems are mathematical abstractions. They do
 not execute or formally translate JavaScript. In particular, numeric proofs use
@@ -55,3 +57,12 @@ Spacing/radius arrays use all-or-default validation.
 Use the interpreter for the oracle instead of generating a native executable;
 this also avoids relying on the pinned toolchain's native linker compatibility
 with the host operating system.
+
+The component/Studio oracle is `lake env lean --run ComponentsMain.lean`. It
+accepts `{"op":"progress","max":100,"value":60}` (Boolean result),
+`{"op":"skeleton","keys":["id","role","onClick"]}` (retained keys), and
+`{"op":"shadow","lengths":[0,2,-6]}` (Boolean result). A null or omitted
+Progress value represents an omitted JavaScript prop; actual runtime null and
+other nonnumber JavaScript values are not reinterpreted as indeterminate.
+The Skeleton projection concerns input key membership; className is rebuilt and
+aria-hidden is forced separately. These are not proofs of DOM or a11y behavior.

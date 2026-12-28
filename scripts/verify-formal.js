@@ -7,6 +7,9 @@ import {fileURLToPath} from 'node:url';
 import {tlcJar,verifyTlc} from './setup-tlc.js';
 import {checkHarnessConformance} from '../formal/harness-conformance.js';
 import {tokenCases,checkTokenConformance,checkJavaScriptNumbers} from '../formal/token-conformance.js';
+import {componentCases,checkComponentConformance} from '../formal/component-conformance.js';
+import {checkStudioConformance} from '../formal/studio-conformance.js';
+import {checkLibraryPickerConformance,checkLibraryCopyConformance} from '../formal/library-conformance.js';
 
 const root = fileURLToPath(new URL('../',import.meta.url));
 const leanDir = join(root,'formal/lean');
@@ -26,23 +29,28 @@ function passed(result,label) {
 const temporary = await mkdtemp(join(tmpdir(),'agentic-formal-'));
 try {
   verifyTlc(await readFile(jar));
-  const tlc = (config,...extra) => run(java,['-XX:+UseParallelGC','-Xmx512m','-cp',jar,'tlc2.TLC',
+  const tlc = (module,config,...extra) => run(java,['-XX:+UseParallelGC','-Xmx512m','-cp',jar,'tlc2.TLC',
     '-workers','1','-noGenerateSpecTE','-metadir',join(temporary,config),
-    '-config',`${config}.cfg`,...extra,'Harness.tla'],{cwd:join(root,'formal/tla')});
-  let fullStates;
-  for (const config of ['Harness.small','Harness']) {
-    const output = passed(tlc(config,...(config==='Harness' ? ['-dump',join(temporary,'states')] : [])),config);
+    '-config',`${config}.cfg`,...extra,`${module}.tla`],{cwd:join(root,'formal/tla')});
+  passed(tlc('Harness','Harness.small'),'Harness smoke model');
+  const models=[
+    ['Harness',checkHarnessConformance,'TurnBudget'],
+    ['Studio',checkStudioConformance,'NoStaleNotice'],
+    ['ComponentLibraryPicker',checkLibraryPickerConformance,'NavigationWithinCategory'],
+    ['ComponentLibraryCopy',checkLibraryCopyConformance,'NoStaleCopyEffects'],
+  ];
+  for (const [module,replay,invariant] of models) {
+    const output = passed(tlc(module,module,'-dump',join(temporary,module)),module);
     assert.match(output,/Model checking completed\. No error has been found/);
-    if (config==='Harness') fullStates = Number(output.match(/(\d+) distinct states found/)?.[1]);
-    console.log(output.split('\n').filter(line=>/states generated|distinct states found|queue/.test(line)).join('\n'));
+    const states=Number(output.match(/(\d+) distinct states found/)?.[1]);
+    console.log(`[${module}] ${output.split('\n').filter(line=>/states generated|distinct states found|queue/.test(line)).join('\n')}`);
+    const negative=tlc(module,`${module}.legacy`);
+    assert.equal(negative.status,12,`${module} negative control must violate an invariant:\n${negative.stdout}\n${negative.stderr}`);
+    assert.ok(negative.stdout.includes(`Invariant ${invariant} is violated`),negative.stdout);
+    const result=await replay(await readFile(join(temporary,`${module}.dump`),'utf8'));
+    assert.equal(result.states,states,`${module} replay must cover the complete TLC state dump`);
+    console.log(`[${module}] ${result.witnesses} implementation transition witnesses; historical ${invariant} violation detected`);
   }
-  const negative = tlc('Harness.legacy');
-  assert.equal(negative.status,12,`Legacy guard must violate an invariant, not fail to start:\n${negative.stdout}\n${negative.stderr}`);
-  assert.match(negative.stdout,/Invariant TurnBudget is violated/);
-  console.log('TLC negative control: historical guard violates TurnBudget as expected');
-  const harness = await checkHarnessConformance(await readFile(join(temporary,'states.dump'),'utf8'));
-  assert.equal(harness.states,fullStates,'Replay must cover the complete TLC state dump');
-  console.log(`JavaScript/TLC conformance: ${harness.witnesses} transition witnesses across ${harness.states} model states`);
 
   const version = passed(run(lake,['env','lean','--version'],{cwd:leanDir}),'Lean version');
   assert.match(version,/version 4\.19\.0[, )]/);
@@ -65,18 +73,29 @@ try {
     }
     declarations += names.length;
   }
-  const falseClaim = join(temporary,'FalseClaim.lean');
-  await writeFile(falseClaim,'import AgenticDesign\nopen AgenticDesign\nexample : normalizeNumeric .gap 33 = 33 := by decide\n');
-  const rejected = run(lake,['env','lean',falseClaim],{cwd:leanDir});
-  assert.equal(rejected.status,1,`Lean must reject the false normalization claim:\n${rejected.stdout}\n${rejected.stderr}`);
-  assert.match(rejected.stdout,/tactic 'decide' proved that the proposition/);
-  console.log(`Lean: ${declarations} kernel-checked theorems; axiom allowlist passed; false-claim control rejected`);
+  for (const [label,claim] of [
+    ['normalization','normalizeNumeric .gap 33 = 33'],
+    ['progress','acceptsProgress 0 none = true'],
+    ['shadow','acceptsShadowLengths [0, 2, -6] = true'],
+  ]) {
+    const falseClaim=join(temporary,`False_${label}.lean`);
+    await writeFile(falseClaim,`import AgenticDesign\nopen AgenticDesign\nexample : ${claim} := by decide\n`);
+    const rejected=run(lake,['env','lean',falseClaim],{cwd:leanDir});
+    assert.equal(rejected.status,1,`Lean must reject the false ${label} claim:\n${rejected.stdout}\n${rejected.stderr}`);
+    assert.match(rejected.stdout,/tactic 'decide' proved that the proposition/);
+  }
+  console.log(`Lean: ${declarations} kernel-checked theorems; axiom allowlist passed; three false-claim controls rejected`);
 
   const cases = tokenCases();
   const output = passed(run(lake,['env','lean','--run','Main.lean'],{
     cwd:leanDir,input:cases.map(value=>JSON.stringify(value)).join('\n')+'\n',
   }),'Lean differential oracle');
   console.log(`JavaScript/Lean conformance: ${checkTokenConformance(cases,output)} token cases`);
+  const components=componentCases();
+  const componentOutput=passed(run(lake,['env','lean','--run','ComponentsMain.lean'],{
+    cwd:leanDir,input:components.map(value=>JSON.stringify(value)).join('\n')+'\n',
+  }),'Lean component/Studio oracle');
+  console.log(`JavaScript/Lean component and Studio cases: ${JSON.stringify(checkComponentConformance(components,componentOutput))}`);
   checkJavaScriptNumbers();
   console.log('JavaScript-only non-finite/fractional number regressions passed');
   console.log('Formal checks passed. Scope and refinement limits: formal/README.md');

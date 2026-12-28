@@ -45,7 +45,7 @@ export function parseTheme(params) {
   const interaction={hoverShadow:values.hoverShadow,focusShadow:values.focusShadow,focusOutline:values.focusOutline};
   const length='(?:0|-?\\d+(?:\\.\\d+)?px)';
   const color='(#[0-9a-f]{3}(?:[0-9a-f]{3})?|rgba?\\([\\d.,%\\s]+\\))';
-  const shadow=new RegExp(`^(?:none|${length}\\s+${length}(?:\\s+${length}){0,2}\\s+${color})$`,'i');
+  const shadow=new RegExp(`^(?:none|${length}\\s+${length}(?:\\s+(${length})(?:\\s+${length})?)?\\s+${color})$`,'i');
   const outline=new RegExp(`^(\\d+(?:\\.\\d+)?)px\\s+(?:solid|dashed|dotted|double)\\s+${color}$`,'i');
   function validColor(value, opaque = false) {
     if (!value) return true; // "none" is valid for shadows.
@@ -60,8 +60,9 @@ export function parseTheme(params) {
   }
   const hover=interaction.hoverShadow.match(shadow), focus=interaction.focusShadow.match(shadow), ring=interaction.focusOutline.match(outline);
   const invalidEffects=[];
-  if(!hover || !validColor(hover[1])) invalidEffects.push('hoverShadow');
-  if(!focus || !validColor(focus[1])) invalidEffects.push('focusShadow');
+  const validShadow=match=>match && (match[1]===undefined || Number.parseFloat(match[1])>=0) && validColor(match[2]);
+  if(!validShadow(hover)) invalidEffects.push('hoverShadow');
+  if(!validShadow(focus)) invalidEffects.push('focusShadow');
   if(!ring || Number(ring[1])<=0 || !validColor(ring[2],true)) invalidEffects.push('focusOutline');
   if(invalidEffects.length) return failure('Use one CSS shadow such as 0 2px 6px rgba(0,0,0,.2), or a visible opaque outline such as 2px solid #005fcc.',invalidEffects);
   return {theme:tokens.normalizeTheme({spacing,radius,zIndex,breakpoints,interaction})};

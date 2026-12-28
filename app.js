@@ -16,8 +16,15 @@ const groups = {
   motion: {title:'Motion', description:'Tune how quickly visual changes settle into place.', fields:[['duration','Transition duration','Sets the base duration for transitions.','number',0,600,'ms']]}
 };
 const drafts = new Map();
+const studioState = globalThis.AgenticStudioState;
 const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let active = Object.hasOwn(groups, location.hash.slice(1)) ? location.hash.slice(1) : 'color';
+let editor = studioState.create(values,storageAvailable,active);
+function changeDraft(key,value,valid) {
+  editor = studioState.edit(editor,{key,value,valid});
+  values = editor.values;
+  document.querySelectorAll('.copy-status').forEach(status=>{status.textContent='';});
+}
 function updatePalette() {
   for (const [property,key] of [['accent','accent'],['source-surface','surface'],['source-text','text'],['source-muted','muted']]) {
     document.documentElement.style.setProperty(`--studio-${property}`, values[key]);
@@ -52,7 +59,7 @@ function updateExportState() {
     document.getElementById(`${editKey}-custom`).focus();
   }));
   if (errors.length) document.querySelector('.status').textContent = `Correct ${errors.length} invalid ${errors.length === 1 ? 'value' : 'values'} before exporting. Invalid edits are not saved.`;
-  return errors.length === 0;
+  return studioState.canExport(editor);
 }
 function apply() {
   updatePalette();
@@ -60,6 +67,7 @@ function apply() {
   showContrast();
   try { localStorage.setItem('agentic-foundations', JSON.stringify(values)); storageAvailable = true; }
   catch { storageAvailable = false; }
+  editor = studioState.persist(editor,storageAvailable);
   document.querySelector('.status').textContent = storageAvailable ? 'Saved valid values in this browser' : 'Changes are not saved in this browser';
   updateExportState();
 }
@@ -84,11 +92,21 @@ document.querySelectorAll('.copy-preview').forEach(button => {
   button.addEventListener('click', async () => {
     const target = document.getElementById(button.dataset.copyTarget);
     const status = button.nextElementSibling;
+    const {state,ticket} = studioState.beginCopy(editor,button.dataset.copyTarget === 'token-output');
+    editor = state;
+    if (!ticket) { updateExportState(); return; }
+    const text = target.textContent;
+    status.textContent = '';
+    const current = () => !button.disabled && studioState.currentCopy(editor,ticket) && target.isConnected && target.textContent === text;
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
-      await navigator.clipboard.writeText(target.textContent);
+      await navigator.clipboard.writeText(text);
+      if (!current()) return;
+      editor = studioState.finishCopy(editor,ticket,'copied');
       status.textContent = 'Copied.';
     } catch {
+      if (!current()) return;
+      editor = studioState.finishCopy(editor,ticket,'fallback');
       const range = document.createRange(); range.selectNodeContents(target);
       const selection = window.getSelection(); selection.removeAllRanges(); selection.addRange(range);
       status.textContent = 'Copy unavailable. The text is selected; use your browser copy command.';
@@ -101,6 +119,7 @@ function fieldPresets(key,type,min,max) {
   return type === 'color' ? choices : choices.sort((a,b) => Number(a)-Number(b));
 }
 function render() {
+  editor = studioState.category(editor,active);
   const group = groups[active];
   const showAllThemeErrors = Boolean(document.querySelector('#theme [data-error-summary]'));
   const theme = document.querySelector('#theme');
@@ -136,16 +155,28 @@ function render() {
         input.setCustomValidity(error);
         if (error) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid');
         errorNode.textContent = error; copyStatus.textContent = '';
+        changeDraft(key,raw.toLowerCase(),valid);
         if (!valid) { updateExportState(); return; }
-        values[key] = raw.toLowerCase(); picker.value = values[key]; apply();
+        picker.value = values[key]; apply();
       };
       input.setCustomValidity(drafts.get(key)?.error ?? '');
       input.addEventListener('input', () => updateColor(input.value));
       picker.addEventListener('input', () => { input.value = picker.value; updateColor(input.value); });
       document.querySelector(`[data-copy-color="${key}"]`).addEventListener('click', async () => {
         if (!/^#[0-9a-f]{6}$/i.test(input.value)) { copyStatus.textContent = 'Enter a valid hex value first.'; input.focus(); return; }
-        try { if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable'); await navigator.clipboard.writeText(input.value); copyStatus.textContent = 'Hex value copied.'; }
-        catch { input.focus(); input.select(); copyStatus.textContent = 'Copy unavailable. The hex value is selected; use your browser copy command.'; }
+        const {state,ticket} = studioState.beginCopy(editor,false); editor = state;
+        const text = input.value;
+        copyStatus.textContent = '';
+        const current = () => studioState.currentCopy(editor,ticket) && input.isConnected && input.value === text;
+        try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
+          await navigator.clipboard.writeText(text);
+          if (!current()) return;
+          editor = studioState.finishCopy(editor,ticket,'copied'); copyStatus.textContent = 'Hex value copied.';
+        } catch {
+          if (!current()) return;
+          editor = studioState.finishCopy(editor,ticket,'fallback'); input.focus(); input.select(); copyStatus.textContent = 'Copy unavailable. The hex value is selected; use your browser copy command.';
+        }
       });
       return;
     }
@@ -158,7 +189,8 @@ function render() {
       input.setCustomValidity(error);
       if (error) input.setAttribute('aria-invalid','true'); else input.removeAttribute('aria-invalid');
       document.getElementById(`${key}-error`).textContent = error;
-      if (invalid) updateExportState(); else { values[key] = value; apply(); }
+      changeDraft(key,value,!invalid);
+      if (invalid) updateExportState(); else apply();
     };
     input.setCustomValidity(drafts.get(key)?.error ?? '');
     select.addEventListener('change', () => {
@@ -183,7 +215,9 @@ document.querySelectorAll('[name=foundation-category]').forEach(option => option
 }));
 window.addEventListener('hashchange', event => { if (new URL(event.newURL).hash === location.hash) syncCategory(); });
 document.querySelector('#reset').addEventListener('click', () => {
-  values = {...defaults}; drafts.clear(); apply(); render(); document.querySelector('.status').textContent = storageAvailable ? 'Defaults restored and saved in this browser' : 'Defaults restored; changes are not saved in this browser';
+  editor = studioState.reset(editor,defaults); values = editor.values; drafts.clear();
+  document.querySelectorAll('.copy-status').forEach(status=>{status.textContent='';});
+  apply(); render(); document.querySelector('.status').textContent = storageAvailable ? 'Defaults restored and saved in this browser' : 'Defaults restored; changes are not saved in this browser';
 });
 updatePalette();
 document.querySelectorAll('[data-anchor]').forEach(element => { element.id = element.dataset.anchor; });

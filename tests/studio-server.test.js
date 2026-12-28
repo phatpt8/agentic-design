@@ -116,6 +116,21 @@ test('theme scalar and effect errors report active custom controls',()=>{
   assert.equal(parseTheme(blank).errors[0].id,'radius-1-custom');
 });
 
+test('theme shadows reject negative blur while retaining valid negative offsets and spread',async()=>{
+  for (const field of ['hoverShadow','focusShadow']) {
+    const invalid=theme();invalid.set(field,'custom');invalid.set(`${field}-custom`,'0 2px -6px rgba(0,0,0,.2)');
+    assert.equal(parseTheme(invalid).errors?.[0].id,`${field}-custom`);
+    const {response,html}=await post('/theme',invalid);
+    assert.equal(response.status,422);
+    assert.match(html,/value="0 2px -6px rgba\(0,0,0,.2\)"/);
+    assert.doesNotMatch(html,/<a\b[^>]*\bdownload=/);
+    for (const value of ['-2px -3px #000000','-2px 3px 0 #000000','0 2px 6px -4px rgba(0,0,0,.2)']) {
+      invalid.set(`${field}-custom`,value);
+      assert.equal(parseTheme(invalid).error,undefined,value);
+    }
+  }
+});
+
 test('rendered no-JS defaults expose contrast results and keyboard-reachable output',()=>{
   const html=renderNoJs();
   assert.match(html,/Color contrast/);

@@ -12,6 +12,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Context and model-token efficiency](docs/agents/context-efficiency.md): Progressive retrieval, bounded tool output, reusable context identity, summaries, and correctness-aware cost measurement. Distinguishes model tokens from design tokens.
 - [AI harness](docs/agents/ai-harness.md): Initial provider-independent local workflow and adapter interface, plus proposed orchestration, trust boundaries, budgets, and recovery. Includes an optional Codex CLI adapter; no model is bundled.
 - [Agent evaluations](docs/agents/evaluations.md): Proposed task suite, current versus future scenarios, correctness gates, comparable runs, and evidence records.
+- [Executable formal contracts](formal/README.md): TLA+ safety models, Lean component/token/Studio theorems, production correspondence checks, browser regressions, and explicit proof boundaries.
 - [Prioritized roadmap](docs/roadmap.md): Research gaps, dependencies, first end-to-end workflow diagrams, milestone acceptance, and deferred expansion. Planned capabilities are identified explicitly.
 
 ## Target Selection

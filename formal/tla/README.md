@@ -1,5 +1,10 @@
 # Harness lifecycle model
 
+This document describes the harness model. The same runner also checks
+[Studio](Studio.tla), [library selection](ComponentLibraryPicker.tla), and
+[library copy](ComponentLibraryCopy.tla). Their scopes, production mappings, and
+regression responsibilities are listed in the [formal contract guide](../README.md).
+
 `Harness.tla` abstracts the immutable `createSession` / `advance` return contract in [`src/harness/index.js`](../../src/harness/index.js). It checks safety properties of one reachable session lineage. Content is reduced to message roles and validated response categories; the model does not execute generated code or prove properties of HTML, CSS, accessibility, adapters, or a JavaScript engine.
 
 ## Implementation mapping
