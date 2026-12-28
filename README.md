@@ -271,6 +271,21 @@ Run `npm run sync:studio` after changing token defaults or server renderers, the
 
 The [Foundation Studio](https://phatpt8.github.io/agentic-design/) is built with Gatsby and deployed to GitHub Pages from `main`. Use Node.js 22.18 or newer (below 26). Run `npm run build:studio` to build the static site into `studio/public`; the `/agentic-design/` path prefix is required for repository hosting. The existing `npm start` server continues to support local no-JavaScript form submission.
 
+`npm run check:parcel` checks the Parcel core/cache and plugin resolutions that
+Gatsby actually loads, including its delegated namer. Both Studio build and
+development commands run it first. The scoped Parcel overrides keep this pipeline
+at 2.16.4 while preserving the [reporter security fix](https://github.com/advisories/GHSA-qm9p-f9j5-w83w).
+Update the pipeline together and validate `npm ci`; Parcel internals can have
+independent version numbers. The regressions also compile and load a typed
+Gatsby config so a successful build cannot hide a compiler diagnostic.
+
+After building and serving the static output under `/agentic-design/`, run
+`node scripts/check-studio-pages.js <preview-url>` to exercise configuration,
+downloads, accessibility checks, and JavaScript-disabled defaults. Set
+`STUDIO_BROWSER=firefox` or `STUDIO_BROWSER=webkit` to repeat in those engines;
+Chromium is the default. Install the selected Playwright engines first. On macOS,
+Firefox can use the same `A11Y_FIREFOX_APP_DATA` isolation described above.
+
 Open the **Component library** from Studio to browse categories and read component documents, examples, APIs, and AI prompts. The category and component selectors use JavaScript; the category links work without it.
 
 GitHub Pages cannot process form submissions. On the published site, editing and exporting custom values requires JavaScript; with JavaScript disabled, the Studio still shows its documentation, examples, and downloadable default tokens. Theme settings and base foundation settings have separate exports. The component library and generated code do not depend on Gatsby.

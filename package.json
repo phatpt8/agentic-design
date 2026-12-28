@@ -99,8 +99,9 @@
     "test:a11y": "npm run build && playwright test",
     "sync:studio": "node scripts/sync-studio.js",
     "harness": "node scripts/harness.js",
-    "build:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",
-    "develop:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby develop"
+    "check:parcel": "node scripts/check-parcel-toolchain.js",
+    "build:studio": "npm run check:parcel && node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",
+    "develop:studio": "npm run check:parcel && node scripts/prepare-gatsby.js && cd studio && gatsby develop"
   },
   "license": "MIT",
   "dependencies": {
@@ -121,6 +122,8 @@
       "tmp": "0.2.7"
     },
     "gatsby": {
+      "@parcel/core": "2.16.4",
+      "@parcel/cache": "2.16.4",
       "webpack-dev-middleware": "7.4.6",
       "query-string": "10.0.1",
       "webpack": "5.114.4",
@@ -131,7 +134,21 @@
     "domutils": "4.1.2",
     "css-what": "8.1.0",
     "gatsby-parcel-config": {
-      "@parcel/reporter-dev-server": "2.16.4"
+      "@parcel/bundler-default": "2.16.4",
+      "@parcel/compressor-raw": "2.16.4",
+      "@parcel/namer-default": "2.16.4",
+      "@parcel/optimizer-terser": "2.16.4",
+      "@parcel/packager-js": "2.16.4",
+      "@parcel/packager-raw": "2.16.4",
+      "@parcel/reporter-dev-server": "2.16.4",
+      "@parcel/resolver-default": "2.16.4",
+      "@parcel/runtime-js": "2.16.4",
+      "@parcel/transformer-js": "2.16.4",
+      "@parcel/transformer-json": "2.16.4"
+    },
+    "@gatsbyjs/parcel-namer-relative-to-cwd": {
+      "@parcel/namer-default": "2.16.4",
+      "@parcel/plugin": "2.16.4"
     }
   },
   "engines": {

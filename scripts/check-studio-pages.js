@@ -1,10 +1,16 @@
-import {chromium, expect} from '@playwright/test';
+import {chromium, firefox, webkit, expect} from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import {readFile} from 'node:fs/promises';
 
 const url = process.argv[2];
 if (!url) throw new Error('Provide the deployed Studio URL.');
-const browser = await chromium.launch({headless:true});
+const browserName = process.env.STUDIO_BROWSER || 'chromium';
+const engines = {chromium,firefox,webkit};
+if (!Object.hasOwn(engines,browserName)) throw new Error('STUDIO_BROWSER must be chromium, firefox, or webkit.');
+const browser = await engines[browserName].launch({headless:true,
+  ...(browserName==='firefox' && process.env.A11Y_FIREFOX_APP_DATA
+    ? {env:{...process.env,CFFIXED_USER_HOME:process.env.A11Y_FIREFOX_APP_DATA}} : {}),
+});
 try {
   const context = await browser.newContext({viewport:{width:320,height:800}, acceptDownloads:true});
   const page = await context.newPage();
@@ -48,5 +54,5 @@ try {
   const [defaultDownload] = await Promise.all([nojs.waitForEvent('download'), nojs.locator('a[download="foundation.tokens.json"]').click()]);
   expect(JSON.parse(await readFile(await defaultDownload.path(), 'utf8')).accent).toBe('#596e53');
   await nojs.close();
-  console.log(`Studio configuration, exports, accessibility and no-JavaScript defaults verified: ${url}`);
+  console.log(`Studio configuration, exports, accessibility and no-JavaScript defaults verified (${browserName}): ${url}`);
 } finally { await browser.close(); }
