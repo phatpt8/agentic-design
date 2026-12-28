@@ -18,6 +18,7 @@
     "src/feedback/**/*.ts",
     "src/collections/**/*.ts",
     "src/navigation/**/*.ts",
-    "src/virtualized/**/*.ts"
+    "src/virtualized/**/*.ts",
+    "src/docs/**/*.ts"
   ]
 }

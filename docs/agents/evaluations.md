@@ -30,7 +30,7 @@ Use fixed task definitions with explicit acceptance criteria, a clean consumer f
 | After supporting contracts and implementations exist | Produce the first settings form with validation and save success/failure recovery. | Correct labels, state transitions, error associations, focus behavior, retained input, responsive layout, and runnable isolated output. Use a documented mock service for benchmark outcomes. |
 | After a second adapter exists | Express the same form intent using another target profile. | Preserve shared behavior and report target adaptations; validate each output in its own environment. |
 
-The settings form is a planned benchmark, not an available generated pattern. Initial unstyled web input wrappers and a standalone native HTML example already exist; consult the [input category](../components/categories/inputs.md) and [shared input guide](../components/inputs/README.md) for current availability and target-specific limits. Benchmark instructions must specify whether native controls, supported wrappers, or consumer-owned components are allowed, and must not imply that a complete form pattern or generator is already shipped.
+The settings form is a planned benchmark, not an available generated pattern. Initial unstyled web input wrappers and a standalone native HTML example already exist; consult the [input category](../components/categories/actions-input.md) and [shared input guide](../components/inputs/README.md) for current availability and target-specific limits. Benchmark instructions must specify whether native controls, supported wrappers, or consumer-owned components are allowed, and must not imply that a complete form pattern or generator is already shipped.
 
 ## Fix the experiment before comparing runs
 

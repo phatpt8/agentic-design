@@ -39,4 +39,4 @@ export function ReviewMessage() {
 }
 ```
 
-For a dynamic status, mount `<Alert role="status" />` first, then update its children when the status changes. Test the actual announcement; a role alone does not establish accessibility conformance. See the [shared web rendering guidance](../../foundation/semantic-html.md#shared-web-rendering), [feedback category](../categories/feedback.md), and [standalone example](../../../examples/feedback.html).
+For a dynamic status, mount `<Alert role="status" />` first, then update its children when the status changes. Test the actual announcement; a role alone does not establish accessibility conformance. See the [shared web rendering guidance](../../foundation/semantic-html.md#shared-web-rendering), [display and content category](../categories/display-content.md), and [standalone example](../../../examples/feedback.html).

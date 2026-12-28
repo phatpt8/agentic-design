@@ -25,9 +25,11 @@ The system targets WCAG 2.2 Level AA for complete web experiences. Every compone
 
 ## Component categories
 
-Find component families and their current availability in the [category overview](categories/README.md): [Inputs](categories/inputs.md), [Data display](categories/data-display.md), [Feedback](categories/feedback.md), [Surfaces](categories/surfaces.md), [Navigation](categories/navigation.md), [Layout](layout.md), and [Utilities](categories/utilities.md). Start with small, native and, where applicable, uncontrolled components; category names do not imply that every component is implemented.
+Find component families and their current availability in the [category overview](categories/README.md): [Actions & input](categories/actions-input.md), [Overlays & navigation](categories/overlays-navigation.md), [Display & content](categories/display-content.md), and [AI](categories/ai.md). A category does not imply that every component is implemented.
 
 ## Component catalog
+
+- [Documentation components](docs/README.md) — code, reference, text, and restricted static preview primitives.
 
 - [Button](button.md), [Label](inputs/label.md), and [Textarea](inputs/textarea.md) — native-first form atoms with initial unstyled React wrappers.
 - [Text field](inputs/text-field.md), [Checkbox](inputs/checkbox.md), [Radio buttons](inputs/radio.md), and [Select](inputs/select.md) — initial unstyled React native controls and standalone HTML example.

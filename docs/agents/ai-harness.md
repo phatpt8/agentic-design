@@ -97,7 +97,7 @@ Agent: Which endpoint and validation requirements should I use?
 User: POST /contact; require a valid email address.
 ```
 
-The agent retrieves only the relevant foundation and [input category](../components/categories/inputs.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
+The agent retrieves only the relevant foundation and [input category](../components/categories/actions-input.md) guidance, then produces semantic HTML and CSS with a native form submission. No JavaScript or framework is needed for that stated behavior if the endpoint exists. The handoff identifies the endpoint assumption, files or copyable output, and checks actually performed; it reports that server-side validation and a working endpoint must be confirmed. If the user instead has an existing project or selects another platform, inspect and preserve that context rather than silently replacing it with this example. The example is a task scenario, not a guarantee of generated output.
 
 ## Report an honest outcome
 

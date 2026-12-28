@@ -616,3 +616,32 @@ test('virtual list hydrates the complete server-rendered list before opting in',
   expect(await page.getByRole('list',{name:'All projects'}).getByRole('listitem').count()).toBeLessThan(30);
   expect(errors).toEqual([]);
 });
+
+
+test('documentation components expose native semantics and a static sandbox',async({page})=>{
+  await page.addInitScript(()=>{window.addEventListener('message',event=>{if(event.data==='sandbox-script-ran') document.documentElement.dataset.sandboxScript='ran';});});
+  await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-components`);
+  await expect(page.getByRole('figure',{name:'Control anatomy'})).toBeVisible();
+  await expect(page.locator('pre code')).toHaveText('<script>window.injected = true</script>');
+  const editor=page.getByRole('textbox',{name:'Code'}); await editor.fill('Changed');
+  await page.getByRole('button',{name:'Reset'}).click();await expect(editor).toHaveValue('Initial code');
+  await expect(page.getByRole('table',{name:'Keyboard commands'}).getByRole('rowheader',{name:'Enter'})).toBeVisible();
+  await expect(page.getByRole('table',{name:'Properties'}).getByRole('rowheader',{name:'value'})).toBeVisible();
+  const frame=page.locator('iframe[title="Static preview"]'); await expect(frame).toHaveAttribute('sandbox','');
+  await expect(page.frameLocator('iframe[title="Static preview"]').getByText('Preview content')).toBeVisible();
+  await expect(page.locator('html')).not.toHaveAttribute('data-sandbox-script','ran');
+  await scan(page);
+});
+
+test.describe('native documentation components without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('code, editor, tables and preview remain available',async({page})=>{
+    await page.goto(`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}/docs-components-example`);
+    await expect(page.locator('pre code')).toHaveText('const value = 1;');
+    const editor=page.getByRole('textbox',{name:'Code'});await editor.fill('New code');
+    await expect(editor).toHaveValue('New code');
+    await expect(page.getByRole('table',{name:'Properties'})).toBeVisible();
+    await expect(page.locator('iframe[title="Static preview"]')).toHaveAttribute('sandbox','');
+    await expect(page.frameLocator('iframe[title="Static preview"]').getByText('Preview')).toBeVisible();
+  });
+});

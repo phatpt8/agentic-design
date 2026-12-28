@@ -1,15 +1,11 @@
-# Surfaces
+# Surfaces (legacy category)
 
-**Purpose:** Visually group or separate related content without implying an interaction.
+This category has moved to [Display Content](display-content.md). This page remains as a compatibility link for existing references.
 
 ## Design requirements
 
-- Select semantic elements according to content and context. A visual surface is not automatically a landmark, a button, or a keyboard stop.
-- Use theme roles for background, boundary, radius and elevation with documented fallbacks. Check text, control and focus contrast on the actual surface.
-- Keep content in logical source order and allow it to reflow and grow. Prefer CSS without client-side state or runtime dependencies.
+See the [current category](display-content.md) and [shared direction](README.md#shared-direction).
 
 ## Component documents
 
-None yet. [Box](../layout/box.md) is a layout primitive with an optional surface role, not a separate surface component.
-
-See the [shared category direction](README.md#shared-direction) and [depth foundation](../../foundation/depth-and-gradients.md).
+See the [current category](display-content.md).

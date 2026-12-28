@@ -119,6 +119,10 @@ Use native HTML for lists, tables, and page links; see [examples/collections.htm
 
 For measured large-list needs, an optional [virtualized list](docs/components/collections/virtual-list.md) integration uses `react-virtualized`. Its full native list is the default and no-JavaScript fallback; users can explicitly switch views. Review its accessibility and initial-render limitations before use.
 
+## Documentation components
+
+Native HTML and optional unstyled React wrappers from `agentic-design/docs` support documentation content, code input, reference tables, and static previews. See [documentation components](docs/components/docs/README.md) and [examples/docs-components.html](examples/docs-components.html). The Sandbox wrapper displays trusted static HTML; it does not execute code or isolate untrusted content.
+
 ## React and Vue integration
 
 The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.

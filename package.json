@@ -60,6 +60,10 @@
     "./virtualized": {
       "types": "./dist/virtualized/index.d.ts",
       "import": "./dist/virtualized/index.js"
+    },
+    "./docs": {
+      "types": "./dist/docs/index.d.ts",
+      "import": "./dist/docs/index.js"
     }
   },
   "peerDependencies": {

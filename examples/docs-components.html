@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native documentation components</title>
+</head>
+<body>
+  <main>
+    <h1>Documentation components</h1>
+    <figure><p>Label and control</p><figcaption>Control anatomy</figcaption></figure>
+    <pre><code>const value = 1;</code></pre>
+    <form action="/save" method="post"><label for="code">Code</label><textarea id="code" name="code" spellcheck="false">const value = 1;</textarea><button type="submit">Save</button></form>
+    <p>Press <kbd>Enter</kbd> to submit.</p>
+    <table><caption>Keyboard commands</caption><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><th scope="row"><kbd>Enter</kbd></th><td>Submit</td></tr></tbody></table>
+    <div><p>Documentation text.</p></div>
+    <iframe title="Static preview" srcdoc="&lt;p&gt;Preview&lt;/p&gt;" sandbox="" referrerpolicy="no-referrer"></iframe>
+    <table><caption>Properties</caption><thead><tr><th scope="col">Name</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Description</th></tr></thead><tbody><tr><th scope="row"><code>value</code></th><td><code>string</code></td><td></td><td>Text</td></tr></tbody></table>
+    <p>The form action is illustrative and requires a working endpoint.</p>
+  </main>
+</body>
+</html>

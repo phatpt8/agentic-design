@@ -68,12 +68,19 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 - [Component overview](docs/components/README.md): Atom-based component direction, targets, and scope. Includes initial web layout primitives.
 - [Component categories](docs/components/categories/README.md): Native-first scope, uncontrolled input preference, verification requirements, and availability by family.
-- [Inputs](docs/components/categories/inputs.md): Actions and value entry; initial unstyled React wrappers and native HTML.
-- [Data display](docs/components/categories/data-display.md): Presenting content and relationships; Initial native-first content atoms are available.
-- [Feedback](docs/components/categories/feedback.md): Status and outcomes; Alert is available.
-- [Surfaces](docs/components/categories/surfaces.md): Visual grouping; no component contracts yet.
-- [Navigation](docs/components/categories/navigation.md): Moving between locations; Link and Pagination are available.
-- [Utilities](docs/components/categories/utilities.md): Supporting capabilities; no component contracts yet.
+- [Actions & input](docs/components/categories/actions-input.md): Actions and value entry.
+- [Overlays & navigation](docs/components/categories/overlays-navigation.md): Navigation and future overlays.
+- [Display & content](docs/components/categories/display-content.md): Data, layout, feedback, and documentation.
+- [AI](docs/components/categories/ai.md): Reserved for future AI-specific components.
+- [Documentation components](docs/components/docs/README.md): Native-first code, anatomy, tables, prose, and static preview contracts.
+- [Anatomy](docs/components/docs/anatomy.md): Captioned figure wrapper.
+- [Code Block](docs/components/docs/code-block.md): Literal preformatted source.
+- [Code Editor](docs/components/docs/code-editor.md): Native textarea for code input.
+- [Kbd](docs/components/docs/kbd.md): Semantic user-input text.
+- [Keyboard Table](docs/components/docs/keyboard-table.md): Captioned key/action table.
+- [Prose](docs/components/docs/prose.md): Neutral semantic-content wrapper.
+- [Sandbox](docs/components/docs/sandbox.md): Restricted static preview of trusted HTML.
+- [Type Table](docs/components/docs/type-table.md): Captioned API reference table.
 - [List](docs/components/collections/list.md): Native ordered and unordered lists.
 - [List Item](docs/components/collections/list-item.md): Native list item wrapper.
 - [Table](docs/components/collections/table.md): Native table structure and header guidance.

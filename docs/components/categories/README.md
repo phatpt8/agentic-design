@@ -2,17 +2,14 @@
 
 **Status:** Category documentation and organization. A category is not a promise that its components exist or are available on every platform.
 
-Use these categories to find the smallest building block for a user's task. The organization is informed by the [Material UI overview](https://mui.com/material-ui/getting-started/) and its [component catalog](https://mui.com/material-ui/all-components/); Agentic Design defines its own scope and contracts.
+Use these categories to find the smallest building block for a task. They are informed by the [shadcn.io component catalog](https://www.shadcn.io/ui); Agentic Design defines its own native-first scope and contracts.
 
-| Category | Purpose | Current component documentation |
-| --- | --- | --- |
-| [Inputs](inputs.md) | Start actions or enter values. | Native HTML and initial unstyled React wrappers; see the category for available component contracts. |
-| [Data display](data-display.md) | Present content and relationships. | Native HTML and initial unstyled React content atoms; see the category for available contracts. |
-| [Feedback](feedback.md) | Communicate status and outcomes. | Native HTML and initial React feedback atoms; see the category for available contracts. |
-| [Surfaces](surfaces.md) | Group content on a visual surface. | None yet. |
-| [Navigation](navigation.md) | Move between locations. | Native HTML and initial React navigation components; see the category for available contracts. |
-| [Layout](../layout.md) | Arrange and size content. | [Box](../layout/box.md), [Container](../layout/container.md), [Grid](../layout/grid.md), and [Stack](../layout/stack.md): initial React and HTML/CSS web implementations. |
-| [Utilities](utilities.md) | Provide narrowly scoped supporting capabilities. | None yet. |
+| Category | Purpose |
+| --- | --- |
+| [Actions & input](actions-input.md) | Start actions and collect user input. |
+| [Overlays & navigation](overlays-navigation.md) | Move between locations and provide contextual layers when available. |
+| [Display & content](display-content.md) | Present content, feedback, layout, and documentation. |
+| [AI](ai.md) | Reserve space for AI-specific interface components. |
 
 ## Shared direction
 
