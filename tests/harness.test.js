@@ -17,6 +17,8 @@ test('loads foundation guidance and carries chosen tokens through a focused ques
   assert.equal(asked.status,'awaiting-answer');assert.equal(initial.messages.length,0);
   assert.match(requests[0].foundation.css,/--ad-color-primary: #aabbcc/);
   assert.match(requests[0].instructions,/semantic HTML/);
+  assert.match(requests[0].instructions,/cannot render or inspect/);
+  assert.match(requests[0].instructions,/preview-versus-export/);
   const completed = await advance(asked,adapter,'POST to /contact');
   assert.equal(completed.status,'generated');assert.equal(completed.checks,'not-run');assert.equal(completed.result.js,'');
   assert.deepEqual(requests[1].messages.at(-1),{role:'user',content:'POST to /contact'});
@@ -47,6 +49,7 @@ test('CLI asks for a goal and adapter question, then prints unverified generated
   assert.match(run.stdout,/--- HTML ---[\s\S]*action="\/contact"/);
   assert.match(run.stdout,/--- FOUNDATION CSS ---[\s\S]*--ad-color-surface:/);
   assert.match(run.stdout,/Checks: not run/);
+  assert.match(run.stdout,/docs\/agents\/visual-validation\.md/);
 });
 
 test('CLI does not select or contact a model without an adapter', async () => {

@@ -72,7 +72,8 @@
     "./heading.css": "./src/content/heading.css",
     "./navigation.css": "./src/navigation/navigation.css",
     "./card.css": "./src/content/card.css",
-    "./background.css": "./src/content/background.css"
+    "./background.css": "./src/content/background.css",
+    "./header.css": "./src/navigation/header.css"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -103,7 +104,8 @@
     "sync:studio": "node scripts/sync-studio.js",
     "harness": "node scripts/harness.js",
     "build:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",
-    "develop:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby develop"
+    "develop:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby develop",
+    "prepack": "npm run build"
   },
   "license": "MIT",
   "dependencies": {
@@ -139,5 +141,18 @@
   },
   "engines": {
     "node": ">=22.18.0 <26"
-  }
+  },
+  "files": [
+    "dist/",
+    "src/",
+    "docs/*.md",
+    "docs/foundation/",
+    "docs/accessibility/",
+    "docs/components/",
+    "docs/design-patterns/",
+    "docs/agents/*.md",
+    "docs/decisions/",
+    "README.md",
+    "LICENSE"
+  ]
 }

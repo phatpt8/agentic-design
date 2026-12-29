@@ -12,7 +12,7 @@ The shared design intent is independent of platform, language, framework, and st
 2. Read the relevant availability row in [architecture](../architecture.md#available-and-proposed-capabilities), then the [target profile](../target-profiles.md) if the target is unresolved or changing.
 3. Find the smallest applicable contract and example using the routes below. Check actual exports and dependencies before selecting an implementation.
 4. Compose or revise within the authorized scope. Preserve content, native semantics, consumer edits, and explicit design decisions.
-5. Run the checks appropriate to the changed artifact. Report evidence, unresolved requirements, and manual checks pending; a successful scanner does not establish full accessibility conformance.
+5. For visual or interactive changes, follow [visual validation](visual-validation.md): inspect the rendered result early and after consequential changes where tools and authorization allow. For media output, validate the exported artifact as well as the preview. Report actual evidence and pending checks; a build or scanner does not establish conformance.
 
 Do not invent user requirements or treat guesses as decisions. Reuse requirements and answers already provided: ask about the most important unresolved need, or briefly confirm the understood scope and invite corrections when the request is already detailed. Do not ask the user to repeat known facts. Wait for an answer before work that depends on a missing consequential requirement; continue independent, authorized work. Explicit user instructions about whether to ask questions take precedence. Existing project conventions and documented defaults may guide routine implementation choices, but identify them as such rather than presenting them as user requests. If a target is unsupported, explain the missing capability and offer a concrete adaptation instead of inventing an API.
 
@@ -25,6 +25,8 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | Task | Start here | Read next only as needed |
 | --- | --- | --- |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
+| Inspect and iterate on a rendered interface | [Visual validation](visual-validation.md) | [Maintain design decisions](design-decisions.md) for revisions and handoffs. |
+| Design a media editing flow | [Media editor pattern](../design-patterns/media-editor.md) | Visual validation and the relevant accessibility and platform guidance. |
 | Compose a responsive page | [Responsive page-shell pattern](../design-patterns/responsive-page-shell.md) | [Layout shared contract](../components/layout/README.md) and the [accessibility patterns](../accessibility/practical-patterns.md). |
 | Compose responsive layout | [Layout shared contract](../components/layout/README.md) | Only the selected [Box](../components/layout/box.md), [Container](../components/layout/container.md), [Grid](../components/layout/grid.md), or [Stack](../components/layout/stack.md) records and the [HTML example](../../examples/layout.html). |
 | Configure or reuse foundation values | [Default theme](../foundation/default-theme.md) | [Token architecture](../foundation/tokens.md) and provider setup in the [project overview](../../README.md#react-and-vue-integration). |
@@ -70,4 +72,4 @@ Open: Unsupported requirements, unresolved decisions, and manual checks pending.
 Next: One concrete action, or complete.
 ```
 
-Persist shared design decisions and reusable constraints in the project artifacts chosen by the user. Conversation summaries help resume work; they do not replace maintained contracts or grant permission for new actions. See [context efficiency](context-efficiency.md) for invalidation and [AI harness](ai-harness.md) for tool and execution boundaries.
+Persist shared design decisions and reusable constraints in the project artifacts chosen by the user. When choices change, follow [maintain design decisions](design-decisions.md), including invalidating superseded notes and evidence. Conversation summaries help resume work; they do not replace maintained contracts or grant permission for new actions. See [context efficiency](context-efficiency.md) for invalidation and [AI harness](ai-harness.md) for tool and execution boundaries.

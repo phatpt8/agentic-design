@@ -5,7 +5,7 @@ import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Pagination} from '../dist/navigation/index.js';
+import {Header, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
 
@@ -47,6 +47,9 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/header-ssr',()=>{const header=renderToStaticMarkup(React.createElement(Header,null,React.createElement('a',{href:'#main'},'Example home'),React.createElement(Navigation,{label:'Main'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#main','aria-current':'page'},'Home')),React.createElement('li',null,React.createElement('a',{href:'#about'},'About')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header fixture</title><link rel="stylesheet" href="/src/navigation/header.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body>${header}<main id="main"><h1>Page content</h1><section id="about"><h2>About</h2></section></main></body></html>`;}],
+  ['/src/navigation/header.css',()=>readFile('src/navigation/header.css','utf8')],
+  ['/src/navigation/navigation.css',()=>readFile('src/navigation/navigation.css','utf8')],
   ['/image-react',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image fixture</title><link rel="icon" href="data:,"></head><body><div id="root"></div><script type="module" src="/image-react.js"></script></body></html>'],
   ['/image-react.js',()=>imageBundle.outputFiles[0].text],
   ['/image-ssr',()=>{const src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="90"><rect width="160" height="90" fill="green"/></svg>');const body=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Image fixture'),React.createElement(Image,{src,alt:'A green rectangle',width:160,height:90}),React.createElement('p',null,React.createElement(Image,{src,alt:'',width:24,height:14}),' Saved')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Image fixture</title></head><body>${body}</body></html>`;}],

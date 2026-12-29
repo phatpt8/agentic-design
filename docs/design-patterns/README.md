@@ -1,6 +1,6 @@
 # Design patterns
 
-**Status:** Draft framework with an initial documented web pattern.
+**Status:** Draft framework with documented patterns; no complete pattern implementations are implied.
 
 **Scope:** Reusable solutions for recurring interface problems in enterprise products.
 
@@ -30,6 +30,7 @@ Each future pattern should document its problem and user goal; when to use it an
 
 ## Pattern catalog
 
+- [Media editor](media-editor.md) — a draft contract for media input, editing, preview, export, recovery and validation.
 - [Responsive page shell](responsive-page-shell.md) — a draft web pattern for page landmarks, header, optional hero and sidebar, content, footer, tokens, responsive behavior, and no-JavaScript use.
 
 Pattern entries should progress from problem statement to documented composition, implementation examples, contextual evaluation, and reviewed publication. Record an owner, supported targets, dependencies, known gaps, and compatibility notes before marking a pattern as reviewed.

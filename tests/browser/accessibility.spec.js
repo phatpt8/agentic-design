@@ -1014,3 +1014,38 @@ test.describe('Background without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('Header Studio example wraps with theme spacing and native links', async ({page,browserName}) => {
+  await page.goto('/components/navigation-header/');
+  const header=page.locator('header.ad-header');
+  const nav=header.getByRole('navigation',{name:'Example header links'});
+  await expect(header.getByRole('link',{name:'Example home'})).toBeVisible();
+  await expect(nav.getByRole('link',{name:'Home'})).toHaveAttribute('aria-current','page');
+  await page.evaluate(()=>{document.documentElement.style.setProperty('--ad-space-16','20px');document.documentElement.style.setProperty('--ad-space-24','28px');});
+  expect(await header.evaluate(element=>getComputedStyle(element).gap)).toBe('20px');
+  expect(await header.evaluate(element=>getComputedStyle(element).paddingInlineStart)).toBe('28px');
+  expect(await header.evaluate(element=>getComputedStyle(element).flexWrap)).toBe('wrap');
+  await header.getByRole('link',{name:'Example home'}).focus();
+  await page.keyboard.press(tabKey(browserName));
+  await expect(nav.getByRole('link',{name:'Home'})).toBeFocused();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/header.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Header without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('server-rendered site header exposes a banner and usable links',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/header-ssr`);
+    const banner=page.getByRole('banner');
+    await expect(banner.getByRole('link',{name:'Example home'})).toBeVisible();
+    await expect(banner.getByRole('navigation',{name:'Main'}).getByRole('link',{name:'Home'})).toHaveAttribute('aria-current','page');
+    await banner.getByRole('link',{name:'About'}).click();
+    await expect(page).toHaveURL(/#about$/);
+    await reflow(page);
+    await page.goto('/components/navigation-header/');
+    await expect(page.locator('header.ad-header').getByRole('link',{name:'Example home'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

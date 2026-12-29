@@ -1,0 +1,12 @@
+/* Optional responsive layout; children retain their native behavior. */
+.ad-header {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ad-space-16, 16px);
+  padding: var(--ad-space-16, 16px) var(--ad-space-24, 24px);
+}
+.ad-header > * { min-inline-size: 0; overflow-wrap: anywhere; }
+.ad-header[hidden]:not([hidden="until-found" i]) { display: none; }

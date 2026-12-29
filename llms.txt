@@ -9,6 +9,9 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Agent Workflow and Harness
 
+- [Visual validation](docs/agents/visual-validation.md): Inspect rendered changes and report observed results.
+- [Design decisions](docs/agents/design-decisions.md): Keep current choices and evidence in sync.
+
 - [Context and model-token efficiency](docs/agents/context-efficiency.md): Progressive retrieval, bounded tool output, reusable context identity, summaries, and correctness-aware cost measurement. Distinguishes model tokens from design tokens.
 - [AI harness](docs/agents/ai-harness.md): Initial provider-independent local workflow and adapter interface, plus proposed orchestration, trust boundaries, budgets, and recovery. Includes an optional Codex CLI adapter; no model is bundled.
 - [Agent evaluations](docs/agents/evaluations.md): Proposed task suite, current versus future scenarios, correctness gates, comparable runs, and evidence records.
@@ -62,6 +65,8 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Design Patterns
 
+- [Media editor pattern](docs/design-patterns/media-editor.md): Draft media workflow and validation contract.
+
 - [Design patterns](docs/design-patterns/README.md): Purpose, principles, usage, and pattern catalog.
 - [Responsive page shell](docs/design-patterns/responsive-page-shell.md): Semantic page regions, responsive main/sidebar composition, foundation tokens, and a no-JavaScript web example.
 
@@ -85,6 +90,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [List](docs/components/collections/list.md): Native ordered and unordered lists.
 - [List Item](docs/components/collections/list-item.md): Native list item wrapper.
 - [Table](docs/components/collections/table.md): Native table structure and header guidance.
+- [Header](docs/components/navigation/header.md): Native, responsive header container for branding and navigation.
 - [Navigation](docs/components/navigation/navigation.md): Labelled native navigation landmark with theme-aware link spacing.
 - [Pagination](docs/components/navigation/pagination.md): Shared URL-based page navigation.
 - [Virtualized list](docs/components/collections/virtual-list.md): Optional react-virtualized integration and accessibility limitations.
@@ -125,5 +131,6 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Integrations
 
-- [React and Vue integration](README.md#react-and-vue-integration): Shared foundation variables and framework providers.
+- [Package consumption](docs/consumption.md): Build and install a pinned local package artifact.
 
+- [React and Vue integration](README.md#react-and-vue-integration): Shared foundation variables and framework providers.

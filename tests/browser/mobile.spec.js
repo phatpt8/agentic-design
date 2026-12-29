@@ -213,3 +213,13 @@ test('Background example reflows with enlarged text on touch screens',async({pag
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Header example wraps and remains usable on touch screens',async({page})=>{
+  await page.goto('/components/navigation-header/');
+  const header=page.locator('header.ad-header');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(header.getByRole('link',{name:'Example home'})).toBeVisible();
+  await header.getByRole('link',{name:'Component API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

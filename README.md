@@ -126,7 +126,7 @@ Native HTML and React components from `agentic-design/docs` support documentatio
 
 ## React and Vue integration
 
-The package is private and is currently consumed through a local workspace or local dependency. Build this repository before using its layout exports, make it available to your application as `agentic-design`, and install the relevant framework as a peer dependency. Public npm installation is not an available distribution path.
+The package is private. For a reproducible consumer setup without a sibling checkout, build and install a pinned archive using the [package consumption guide](docs/consumption.md). A local workspace or dependency is also available for development. Build this repository before using its layout exports and install the relevant framework as a peer dependency. Public npm installation is not available.
 
 For example, if your application and this checkout are sibling directories, run this from your application root:
 

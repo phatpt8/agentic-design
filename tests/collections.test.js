@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Pagination, Navigation} from '../dist/navigation/index.js';
+import {Pagination, Navigation, Header} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {assertValidHtml} from './html-validation.js';
 import {readFile} from 'node:fs/promises';
@@ -63,4 +63,14 @@ test('Navigation names the native landmark and preserves link semantics', async(
   assert.match(html, /class="ad-navigation custom"/);
   assert.match(html, /href="\/" aria-current="page"/);
   for(const label of ['', '  ', null]) assert.throws(()=>renderToStaticMarkup(React.createElement(Navigation,{label})));
+});
+
+test('Header renders a native header and preserves its navigation links', async()=>{
+  const html=renderToStaticMarkup(React.createElement(Header,{id:'site-header',className:'custom'},
+    React.createElement('a',{href:'/'},'Example home'),
+    React.createElement(Navigation,{label:'Main'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'/', 'aria-current':'page'},'Home'))))));
+  await assertValidHtml(html,'header.html');
+  assert.match(html,/<header id="site-header" class="ad-header custom">/);
+  assert.match(html,/<nav aria-label="Main"/);
+  assert.match(html,/href="\/" aria-current="page"/);
 });

@@ -1,8 +1,8 @@
 import {createRef} from 'react';
 import {List, ListItem, Table} from 'agentic-design/collections';
 import type {ListProps, ListItemProps, TableProps} from 'agentic-design/collections';
-import {Pagination, Navigation} from 'agentic-design/navigation';
-import type {PaginationProps, NavigationProps} from 'agentic-design/navigation';
+import {Pagination, Navigation, Header} from 'agentic-design/navigation';
+import type {PaginationProps, NavigationProps, HeaderProps} from 'agentic-design/navigation';
 import type {VirtualListProps} from 'agentic-design/virtualized';
 import {VirtualList} from 'agentic-design/virtualized';
 
@@ -53,3 +53,13 @@ const navProps: NavigationProps = {label:'Main', id:'primary'};
 <Navigation label="Main" aria-label="Other" />;
 // @ts-expect-error the native navigation landmark cannot be replaced
 <Navigation label="Main" role="menu" />;
+
+const headerRef=createRef<HTMLElement>();
+const headerProps: HeaderProps = {id:'site-header',children:'Example'};
+<Header {...headerProps} ref={headerRef} className="site"><a href="/">Home</a></Header>;
+// @ts-expect-error a header ref cannot target an SVG element
+<Header ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error a native header does not have an href
+<Header href="/" />;
+// @ts-expect-error use children rather than raw HTML
+<Header dangerouslySetInnerHTML={{__html:'unsafe'}} />;
