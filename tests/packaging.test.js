@@ -13,6 +13,6 @@ test('package archive includes built exports and excludes local planning and tes
       assert.ok(entries.has(target.replace(/^\.\//,'')), `Missing package export ${target}`);
     }
   }
-  for(const file of ['docs/foundation/README.md','docs/foundation/principles-and-platforms.md','docs/foundation/tokens.md','docs/accessibility/requirements.md','examples/media-evaluation/fixture.svg','examples/media-evaluation/two-frame.gif','LICENSE']) assert.ok(entries.has(file),`Missing ${file}`);
+  for(const file of ['docs/foundation/README.md','docs/foundation/principles-and-platforms.md','docs/foundation/tokens.md','docs/accessibility/requirements.md','examples/media-evaluation/fixture.svg','examples/media-evaluation/two-frame.gif','examples/secure-form/server.js','LICENSE']) assert.ok(entries.has(file),`Missing ${file}`);
   for(const path of entries) assert.doesNotMatch(path,/^(?:docs\/(?:superpowers|research|agents\/evidence)\/|tests\/|node_modules\/)/);
 });

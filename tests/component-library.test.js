@@ -9,6 +9,7 @@ test('catalog derives component pages from current category documents',async()=>
   assert.deepEqual(catalog.map(category=>category.id),['actions-input','overlays-navigation','display-content','ai']);
   assert.equal(catalog.at(-1).components.length,0);
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='inputs-field-group')));
+  assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='inputs-form')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-section')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-heading')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-image')));
@@ -32,6 +33,8 @@ test('catalog derives component pages from current category documents',async()=>
     const report=await validator.validateString(html,slug??'index');
     assert.equal(report.valid,true,JSON.stringify(report.results.flatMap(r=>r.messages).slice(0,5)));
   }
+  const formPage=renderComponentLibrary(catalog,'inputs-form');
+  assert.match(formPage,/docs\/design-patterns\/secure-form\.md/);
   const page=renderComponentLibrary(catalog,'content-section');
   const versions=[...page.matchAll(/(?:styles\.css|section\.css|heading\.css|card\.css|background\.css|navigation\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
   assert.equal(versions.length,11);

@@ -10,6 +10,7 @@
 
 ## Components
 
+- [Form](../inputs/form.md)
 - [Button](../button.md)
 - [Field Group](../inputs/field-group.md)
 - [Label](../inputs/label.md)

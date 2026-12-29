@@ -124,6 +124,10 @@ For measured large-list needs, an optional [virtualized list](docs/components/co
 
 Native HTML and React components from `agentic-design/docs` support documentation content, code input, reference tables, and previews. See [documentation components](docs/components/docs/README.md) and [examples/docs-components.html](examples/docs-components.html). Sandbox offers a trusted static preview and an HTML/CSS-only live preview; neither executes scripts or provides a complete isolation boundary for untrusted content.
 
+## Secure form example
+
+The [secure form contract](docs/design-patterns/secure-form.md) includes a local, server-backed example with native submission and accessible error recovery. It is a demonstration, not production authentication or session infrastructure.
+
 ## React and Vue integration
 
 The package is private. For a reproducible consumer setup without a sibling checkout, build and install a pinned archive using the [package consumption guide](docs/consumption.md). A local workspace or dependency is also available for development. Build this repository before using its layout exports and install the relevant framework as a peer dependency. Public npm installation is not available.

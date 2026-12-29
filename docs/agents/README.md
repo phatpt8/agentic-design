@@ -26,6 +26,7 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | --- | --- | --- |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
 | Inspect and iterate on a rendered interface | [Visual validation](visual-validation.md) | [Maintain design decisions](design-decisions.md) for revisions and handoffs. |
+| Build a server-backed form | [Secure form contract](../design-patterns/secure-form.md) | [Form component](../components/inputs/form.md) and the application’s actual server and security requirements. |
 | Design a spatial scene editor | [Scene editor pattern](../design-patterns/scene-editor.md) | [Asset catalog](../design-patterns/asset-catalog.md) and [child-friendly guidance](../design-patterns/child-friendly.md) when applicable. |
 | Check media rendering or export | [Media evaluation fixtures](media-evaluation.md) | [Media editor pattern](../design-patterns/media-editor.md) for the full validation matrix. |
 | Review CSS token adoption | [Token drift guide](token-drift.md) | [Token architecture](../foundation/tokens.md) and consumer-owned semantic roles. |

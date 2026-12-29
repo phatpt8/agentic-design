@@ -251,3 +251,36 @@ test('Main example reflows with enlarged text on touch screens',async({page})=>{
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Form example keeps native controls usable on touch screens',async({page})=>{
+  await page.goto('/components/inputs-form/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  const field=page.getByLabel('Example text (required)');
+  await field.fill('sample');
+  await Promise.all([page.waitForURL(/\?example=sample#demo-title$/),page.getByRole('button',{name:'Submit example'}).tap()]);
+  await noOverflow(page);await scan(page);
+});
+
+test.describe('secure form reference without JavaScript on touch screens',()=>{
+  test.use({javaScriptEnabled:false});
+  test('validation feedback and correction reflow',async({page})=>{
+    const {createServer}=await import('node:http');
+    const {createSecureFormHandler}=await import('../../examples/secure-form/server.js');
+    const server=createServer(createSecureFormHandler());
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    try {
+      await page.goto(`http://127.0.0.1:${server.address().port}/secure-form`);
+      await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+      await page.getByLabel('Name (required)').fill('A ');
+      const [rejected]=await Promise.all([page.waitForResponse(response=>response.url().endsWith('/secure-form') && response.request().method()==='POST'),page.getByRole('button',{name:'Send'}).tap()]);
+      expect(rejected.status()).toBe(422);
+      await expect(page.getByRole('heading',{name:'Your form was not submitted'})).toBeVisible();
+      await expect(page.getByLabel('Name (required)')).toHaveValue('A ');
+      await noOverflow(page);
+      await page.getByLabel('Name (required)').fill('Alex');
+      await Promise.all([page.waitForURL(/\/secure-form\/success$/),page.getByRole('button',{name:'Send'}).tap()]);
+      await expect(page.getByRole('heading',{name:'Form complete'})).toBeVisible();
+      await noOverflow(page);
+    } finally {await new Promise((resolve,reject)=>server.close(error=>error ? reject(error) : resolve()));}
+  });
+});

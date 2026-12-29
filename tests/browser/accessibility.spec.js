@@ -1211,3 +1211,80 @@ test.describe('Main without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+test('React Form forwards its ref and native submit event',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/form-react`);
+  await page.getByRole('button',{name:'Check form ref'}).click();
+  await expect(page.getByRole('status')).toHaveText('Submitted: false; ref: true');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.getByRole('status')).toHaveText('Submitted: false; ref: true');
+  await page.getByLabel('Name',{exact:true}).fill('Alex');
+  await page.getByRole('button',{name:'Send'}).click();
+  await expect(page.getByRole('status')).toHaveText('Submitted: true; ref: true');
+  await scan(page);
+});
+
+test('Form Studio example exposes native validation and documentation',async({page})=>{
+  await page.goto('/components/inputs-form/');
+  const field=page.getByLabel('Example text (required)');
+  await expect(field).toBeVisible();
+  await page.getByRole('button',{name:'Submit example'}).click();
+  await expect(field).toHaveJSProperty('validity.valueMissing',true);
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/inputs/form.md');
+  await expect(page.getByRole('heading',{name:'Anatomy',level:2})).toBeVisible();
+  await reflow(page);await scan(page);
+});
+
+test.describe('Form without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  for(const method of ['get','post']) test(`${method.toUpperCase()} validates and submits to a server`,async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/form-${method}`);
+    const name=page.getByLabel('Name (required)');
+    await page.getByRole('button',{name:'Send'}).click();
+    await expect(page).toHaveURL(new RegExp(`/form-${method}$`));
+    await name.fill('Alex');
+    await Promise.all([page.waitForURL(/\/form-result/),page.getByRole('button',{name:'Send'}).click()]);
+    await expect(page.getByText(`Method: ${method.toUpperCase()}; Name: Alex`)).toBeVisible();
+    if(method==='post') expect(new URL(page.url()).search).toBe('');
+  });
+  test('Studio example retains native validation and a usable GET form',async({page})=>{
+    await page.goto('/components/inputs-form/');
+    const name=page.getByLabel('Example text (required)');
+    await page.getByRole('button',{name:'Submit example'}).click();
+    await expect(page).toHaveURL(/\/components\/inputs-form\/$/);
+    await name.fill('sample');
+    await Promise.all([page.waitForURL(/\?example=sample#demo-title$/),page.getByRole('button',{name:'Submit example'}).click()]);
+    await expect(page.getByRole('heading',{name:'Anatomy',level:2})).toBeVisible();
+    await reflow(page);
+  });
+});
+
+test.describe('Secure form reference without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server validation provides accessible recovery and native submission',async({page})=>{
+    const {createServer}=await import('node:http');
+    const {createSecureFormHandler}=await import('../../examples/secure-form/server.js');
+    const server=createServer(createSecureFormHandler());
+    await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+    try {
+      await page.goto(`http://127.0.0.1:${server.address().port}/secure-form`);
+      const name=page.getByLabel('Name (required)');
+      await name.fill('A ');
+      const [rejected]=await Promise.all([page.waitForResponse(response=>response.url().endsWith('/secure-form') && response.request().method()==='POST'),page.getByRole('button',{name:'Send'}).click()]);
+      expect(rejected.status()).toBe(422);
+      await expect(page).toHaveTitle('Check your details');
+      await expect(page.getByRole('heading',{name:'Your form was not submitted'})).toBeVisible();
+      await expect(name).toHaveValue('A ');
+      await expect(name).toHaveAttribute('aria-invalid','true');
+      await expect(name).toHaveAccessibleDescription(/between 2 and 80/);
+      await page.getByRole('link',{name:/Enter a name between/}).click();
+      await expect(name).toBeFocused();
+      await name.fill('Alex');
+      await Promise.all([page.waitForURL(/\/secure-form\/success$/),page.getByRole('button',{name:'Send'}).click()]);
+      await expect(page.getByRole('heading',{name:'Form complete'})).toBeVisible();
+      await reflow(page);
+    } finally {await new Promise((resolve,reject)=>server.close(error=>error ? reject(error) : resolve()));}
+  });
+});

@@ -1,5 +1,6 @@
 import {createRef} from 'react';
-import {TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup} from '../src/inputs/index.js';
+import {TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup, Form} from '../src/inputs/index.js';
+import type {FormProps} from '../src/inputs/index.js';
 const input = createRef<HTMLInputElement>();
 const select = createRef<HTMLSelectElement>();
 <TextField ref={input} name="email" type="email" defaultValue="person@example.com" autoComplete="email" />;
@@ -42,3 +43,13 @@ const group = createRef<HTMLFieldSetElement>();
 <FieldGroup ref={input} legend="Contact"><Radio /></FieldGroup>;
 // @ts-expect-error raw HTML would conflict with the legend and children
 <FieldGroup legend="Contact" dangerouslySetInnerHTML={{__html: 'x'}}>Content</FieldGroup>;
+
+const formRef=createRef<HTMLFormElement>();
+const formProps: FormProps = {action:'/contact', method:'post', onSubmit:event=>event.currentTarget.checkValidity()};
+<Form {...formProps} ref={formRef}><Button type="submit">Send</Button></Form>;
+// @ts-expect-error a URL action is a string
+<Form action={async()=>{}} />;
+// @ts-expect-error form refs must target a form
+<Form ref={input} />;
+// @ts-expect-error use children rather than raw HTML
+<Form dangerouslySetInnerHTML={{__html:'unsafe'}} />;

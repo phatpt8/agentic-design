@@ -9,8 +9,10 @@ import {Main} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
+import {Form, TextField, Button} from '../dist/inputs/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
+const formBundle = await build({entryPoints:['tests/fixtures/form.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const inputsBundle = await build({entryPoints:['tests/fixtures/inputs.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const imageBundle = await build({entryPoints:['tests/fixtures/image.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const contentBundle = await build({entryPoints:['tests/fixtures/content.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -48,6 +50,10 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/form-react',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form fixture</title></head><body><div id="root"></div><script type="module" src="/form-react.js"></script></body></html>'],
+  ['/form-react.js',()=>formBundle.outputFiles[0].text],
+  ...['get','post'].map(method=>[`/form-${method}`,()=>{const form=renderToStaticMarkup(React.createElement(Form,{action:'/form-result',method},React.createElement('label',{htmlFor:'name'},'Name (required)'),React.createElement(TextField,{id:'name',name:'name',required:true}),React.createElement(Button,{type:'submit'},'Send')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form fixture</title></head><body><main><h1>Contact</h1>${form}</main></body></html>`;}]),
+  ['/form-result',async(req)=>{let body='';for await(const chunk of req) body+=chunk;const values=req.method==='POST' ? new URLSearchParams(body) : new URL(req.url,'http://localhost').searchParams;const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Received'),React.createElement('p',null,`Method: ${req.method}; Name: ${values.get('name') ?? ''}`)));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Form result</title></head><body>${content}</body></html>`;}],
   ['/main-ssr',()=>{const main=renderToStaticMarkup(React.createElement(Main,{id:'main-content',tabIndex:-1},React.createElement('h1',null,'Overview'),React.createElement('p',null,'Primary page content.')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Main fixture</title><link rel="stylesheet" href="/src/layout/main.css"></head><body><a href="#main-content">Skip to main content</a><nav aria-label="Main navigation"><a href="#main-content">Overview</a></nav>${main}</body></html>`;}],
   ['/src/layout/main.css',()=>readFile('src/layout/main.css','utf8')],
   ['/footer-ssr',()=>{const footer=renderToStaticMarkup(React.createElement(Footer,null,React.createElement('p',null,'Example project'),React.createElement(Navigation,{label:'Footer'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#contact'},'Contact')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer fixture</title><link rel="stylesheet" href="/src/navigation/footer.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body><main><h1>Page content</h1><section id="contact"><h2>Contact</h2></section></main>${footer}</body></html>`;}],

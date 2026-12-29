@@ -5,6 +5,15 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 type NativeProps<Tag extends 'input' | 'button' | 'label' | 'textarea', Owned extends PropertyKey = never> =
   Omit<ComponentPropsWithoutRef<Tag>, Owned>;
 
+/** A native form with a URL action; submission and validation remain browser-owned. */
+export type FormProps = Omit<ComponentPropsWithoutRef<'form'>, 'action' | 'dangerouslySetInnerHTML'> & {
+  action?: string;
+};
+export const Form = forwardRef<HTMLFormElement, FormProps>(function Form({action, ...props}, ref) {
+  if (action !== undefined && typeof action !== 'string') throw new TypeError('Form action must be a URL string');
+  return createElement('form', {...props, action, ref});
+});
+
 export type ButtonProps = NativeProps<'button'>;
 export type LabelProps = NativeProps<'label'>;
 /** A visible legend names the group; children remain native form controls. */

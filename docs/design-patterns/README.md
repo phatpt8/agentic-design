@@ -30,6 +30,7 @@ Each future pattern should document its problem and user goal; when to use it an
 
 ## Pattern catalog
 
+- [Secure server-backed form](secure-form.md) — a native form contract, local reference flow, and server-side responsibilities.
 - [Scene editor](scene-editor.md) — a draft contract for selection, movement, layers, recovery and accessible alternatives.
 - [Asset catalog](asset-catalog.md) — names, categories, capabilities and provenance for consumer-owned assets.
 - [Interfaces for children](child-friendly.md) — age-aware guidance and research considerations.

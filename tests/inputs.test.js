@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup } from '../dist/inputs/index.js';
+import { TextField, Checkbox, Radio, Select, Button, Label, Textarea, FieldGroup, Form } from '../dist/inputs/index.js';
 import { HtmlValidate } from 'html-validate';
 
 test('input controls server-render native fields with defaults and preserved attributes', async () => {
@@ -39,4 +39,14 @@ test('FieldGroup renders a named native fieldset and forwards native attributes'
   assert.match(html, /<fieldset[^>]*disabled=""[^>]*aria-describedby="hint"[^>]*id="contact"><legend>Contact method<\/legend>/);
   const validator = new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off','void-style':'off'}});
   assert.equal((await validator.validateString(html)).valid, true);
+});
+
+test('Form renders a native URL-backed form and forwards controls and attributes',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Form,{action:'/contact',method:'post','aria-label':'Contact'},
+    React.createElement('label',{htmlFor:'name'},'Name'),React.createElement(TextField,{id:'name',name:'name',required:true}),React.createElement(Button,{type:'submit'},'Send')));
+  const validator=new HtmlValidate({extends:['html-validate:recommended'],rules:{'attribute-boolean-style':'off','void-style':'off'}});
+  assert.equal((await validator.validateString(html)).valid,true);
+  assert.match(html,/<form[^>]*action="\/contact"/);
+  assert.match(html,/method="post"/);assert.match(html,/name="name"/);assert.match(html,/required=""/);
+  assert.throws(()=>renderToStaticMarkup(React.createElement(Form,{action:()=>{}})),/URL string/);
 });
