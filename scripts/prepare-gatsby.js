@@ -38,3 +38,11 @@ await mkdir(resolve(root, 'studio/static/src/navigation'), {recursive:true});
 for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/content/section.css', 'src/content/heading.css', 'src/content/card.css', 'src/content/background.css', 'src/navigation/navigation.css', 'src/navigation/header.css']) {
   await copyFile(resolve(root, file), resolve(root, 'studio/static', file));
 }
+
+// Ship only the small public media evaluation fixtures referenced by the guides.
+const mediaFixtures = ['preview.html', 'fixture.svg', 'two-frame.gif', 'gif-metadata.mjs'];
+const mediaDestination = resolve(root, 'studio/static/examples/media-evaluation');
+await mkdir(mediaDestination, {recursive:true});
+for (const file of mediaFixtures) {
+  await copyFile(resolve(root, 'examples/media-evaluation', file), resolve(mediaDestination, file));
+}

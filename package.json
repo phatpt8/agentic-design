@@ -105,7 +105,8 @@
     "harness": "node scripts/harness.js",
     "build:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",
     "develop:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby develop",
-    "prepack": "npm run build"
+    "prepack": "npm run build",
+    "audit:tokens": "node scripts/token-audit.js"
   },
   "license": "MIT",
   "dependencies": {
@@ -145,6 +146,7 @@
   "files": [
     "dist/",
     "src/",
+    "examples/media-evaluation/",
     "docs/*.md",
     "docs/foundation/",
     "docs/accessibility/",

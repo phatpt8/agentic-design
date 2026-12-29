@@ -47,6 +47,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/media-evaluation/preview.html',()=>readFile('examples/media-evaluation/preview.html','utf8')],
+  ['/media-evaluation/fixture.svg',()=>readFile('examples/media-evaluation/fixture.svg')],
   ['/header-ssr',()=>{const header=renderToStaticMarkup(React.createElement(Header,null,React.createElement('a',{href:'#main'},'Example home'),React.createElement(Navigation,{label:'Main'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#main','aria-current':'page'},'Home')),React.createElement('li',null,React.createElement('a',{href:'#about'},'About')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header fixture</title><link rel="stylesheet" href="/src/navigation/header.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body>${header}<main id="main"><h1>Page content</h1><section id="about"><h2>About</h2></section></main></body></html>`;}],
   ['/src/navigation/header.css',()=>readFile('src/navigation/header.css','utf8')],
   ['/src/navigation/navigation.css',()=>readFile('src/navigation/navigation.css','utf8')],
@@ -101,6 +103,6 @@ const routes = new Map([
 http.createServer(async(req,res)=>{
   const path = new URL(req.url,'http://localhost').pathname;
   if(!routes.has(path)){res.writeHead(404);res.end();return;}
-  try {res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':'text/html');res.end(await routes.get(path)(req));}
+  try {res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.svg')?'image/svg+xml':'text/html');res.end(await routes.get(path)(req));}
   catch {res.writeHead(500);res.end('Fixture failed');}
 }).listen(Number(process.env.A11Y_FIXTURE_PORT || 4382),'127.0.0.1');

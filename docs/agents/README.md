@@ -26,6 +26,9 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | --- | --- | --- |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
 | Inspect and iterate on a rendered interface | [Visual validation](visual-validation.md) | [Maintain design decisions](design-decisions.md) for revisions and handoffs. |
+| Design a spatial scene editor | [Scene editor pattern](../design-patterns/scene-editor.md) | [Asset catalog](../design-patterns/asset-catalog.md) and [child-friendly guidance](../design-patterns/child-friendly.md) when applicable. |
+| Check media rendering or export | [Media evaluation fixtures](media-evaluation.md) | [Media editor pattern](../design-patterns/media-editor.md) for the full validation matrix. |
+| Review CSS token adoption | [Token drift guide](token-drift.md) | [Token architecture](../foundation/tokens.md) and consumer-owned semantic roles. |
 | Design a media editing flow | [Media editor pattern](../design-patterns/media-editor.md) | Visual validation and the relevant accessibility and platform guidance. |
 | Compose a responsive page | [Responsive page-shell pattern](../design-patterns/responsive-page-shell.md) | [Layout shared contract](../components/layout/README.md) and the [accessibility patterns](../accessibility/practical-patterns.md). |
 | Compose responsive layout | [Layout shared contract](../components/layout/README.md) | Only the selected [Box](../components/layout/box.md), [Container](../components/layout/container.md), [Grid](../components/layout/grid.md), or [Stack](../components/layout/stack.md) records and the [HTML example](../../examples/layout.html). |
@@ -48,6 +51,7 @@ These commands exist today. Run them from the repository root with its dependenc
 | `npm run harness -- --adapter scripts/codex-adapter.js` | Runs the local foundation-first conversation with the explicitly selected Codex CLI adapter; see the [harness guide](ai-harness.md). |
 | `npm start` | Serves Foundation Studio at the local address printed by the server; default port 4173. |
 | `npm run build` | Compiles layout output and generates `dist/layout.css`. Required before using the standalone layout example. |
+| `npm run audit:tokens -- <file.css>` | Advises on supported literal CSS color forms; it does not modify files or certify token coverage. |
 | `npm run typecheck` | Checks the configured TypeScript source without emitting output. Its configured scope is not every JavaScript file. |
 | `npm test` | Builds, checks test TypeScript, and runs Node regressions, including authored/server HTML validation. |
 | `npm run test:a11y` | Builds and runs the configured desktop and emulated-touch browser tests. Requires installed Playwright engines; see [test setup](../../README.md#accessibility-regression-checks). |

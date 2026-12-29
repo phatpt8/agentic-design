@@ -42,3 +42,5 @@ studio/static/components/
 studio/static/styles.css
 studio/static/component-library.js
 studio/static/src/
+
+studio/static/examples/media-evaluation/

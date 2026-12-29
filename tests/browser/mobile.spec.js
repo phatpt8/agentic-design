@@ -223,3 +223,11 @@ test('Header example wraps and remains usable on touch screens',async({page})=>{
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('static media preview reflows on touch screens with enlarged text',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/media-evaluation/preview.html`);
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(page.getByRole('img',{name:'A square with red, green, blue, and white quadrants'})).toBeVisible();
+  await noOverflow(page);await scan(page);
+});

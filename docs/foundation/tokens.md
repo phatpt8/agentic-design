@@ -97,3 +97,7 @@ Do not infer a single validation policy across the prototype:
 | Custom layout breakpoints | `createLayoutCss` rejects invalid breakpoint configurations. | Generate CSS and provider theme from the same reviewed configuration. |
 
 A future shared-model validator should surface defaults and diagnostics explicitly rather than silently treating normalization as design approval.
+
+## Reviewing consumer adoption
+
+Use the [advisory token drift guide](../agents/token-drift.md) to locate candidate literal CSS colors and review them in context. A consumer may introduce semantic roles that reference the current `--ad-*` foundation variables, but the provider does not yet generate a complete semantic alias layer. Preserve intentional artwork palettes and fallbacks, and validate actual contrast and behavior before and after changes.

@@ -9,6 +9,9 @@ Documentation for Agentic Design, a technology- and language-independent concept
 
 ## Agent Workflow and Harness
 
+- [Media evaluation](docs/agents/media-evaluation.md): Synthetic crop, color, GIF timing and responsive checks with stated limits.
+- [Token drift](docs/agents/token-drift.md): Advisory CSS color inventory and semantic role guidance.
+
 - [Visual validation](docs/agents/visual-validation.md): Inspect rendered changes and report observed results.
 - [Design decisions](docs/agents/design-decisions.md): Keep current choices and evidence in sync.
 
@@ -64,6 +67,10 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [W3C references](docs/accessibility/references.md): Standards and supporting guidance.
 
 ## Design Patterns
+
+- [Scene editor](docs/design-patterns/scene-editor.md): Selection, movement, layering and accessible alternatives.
+- [Asset catalog](docs/design-patterns/asset-catalog.md): Names, categories, capabilities and provenance.
+- [Interfaces for children](docs/design-patterns/child-friendly.md): Age-aware design and usability research.
 
 - [Media editor pattern](docs/design-patterns/media-editor.md): Draft media workflow and validation contract.
 

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Media preview fixture</title>
+  <style>
+    body { font-family: system-ui, sans-serif; line-height: 1.5; margin: 0 auto; max-width: 40rem; padding: 1rem; }
+    img { display: block; width: min(100%, 16rem); height: auto; image-rendering: pixelated; }
+    a { display: inline-block; padding: .75rem 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Media preview fixture</h1>
+    <p>This static preview demonstrates an accessible name and a working download without JavaScript. It is not a media editor.</p>
+    <figure>
+      <img src="fixture.svg" width="4" height="4" alt="A square with red, green, blue, and white quadrants">
+      <figcaption>Four-color reference image.</figcaption>
+    </figure>
+    <p><a href="fixture.svg" download="four-colors.svg">Download reference image</a></p>
+  </main>
+</body>
+</html>

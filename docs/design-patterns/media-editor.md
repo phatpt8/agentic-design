@@ -8,6 +8,8 @@ Use this pattern when people import or select media, adjust it while inspecting 
 
 Before implementation, clarify the source and ownership of assets, supported formats and dimensions, crop and orientation rules, preview/output fidelity, still or animated export, animation duration and frame rate if relevant, supported browsers/devices, privacy and resource limits. Ask about consequential unknowns; do not infer them from an example. Record the runtime/renderer, dependencies and versions when relevant, including fallbacks for unavailable capabilities.
 
+For a small static preview and download starting point, see [the standalone HTML example](../../examples/media-evaluation/preview.html). It does not implement editing, fullscreen or encoding. For scenes with independently selectable objects, use the [scene editor](scene-editor.md).
+
 ## Structure and states
 
 Use a labeled source selector and an optional drop target backed by an operable file input. Place editing controls next to a named preview, followed by clearly named export actions and a status/error region. Keep DOM and focus order meaningful at every viewport. Do not make a canvas the only way to understand or operate the editor; explain visual output and provide accessible controls for adjustments.
@@ -38,5 +40,7 @@ Define expected output and tolerances before testing. Record actual fixtures, br
 - **Still and animation:** inspect decoded files independently for format, pixel dimensions, orientation, colors, alpha, frame count, duration, frame timing and loop behavior as applicable. Check palette stability or quantization artifacts where relevant. A completed download is not proof of a correct file.
 - **Runtime:** check actual latency, responsiveness, memory and output size on representative supported devices and large inputs; verify progress, failures, cleanup and cancellation if provided. Set task-specific budgets rather than claiming universal performance.
 - **Environment:** test agreed browser and operating-system combinations, relevant graphics fallbacks, fullscreen permission/failure and focus recovery, reduced motion, narrow widths, zoom, keyboard and assistive technologies. Document untested cases and no-JavaScript limitations.
+
+Use the [synthetic media evaluation fixtures](../agents/media-evaluation.md) as a starting point for crop, PNG color and GIF metadata checks; validate the real consumer pipeline separately.
 
 A build, screenshot or one successful browser run does not prove cross-browser correctness or accessibility. If a check cannot be performed, record it as pending with a concrete next step. See [visual validation](../agents/visual-validation.md) and the [accessibility standard](../accessibility/README.md).

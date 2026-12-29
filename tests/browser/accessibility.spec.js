@@ -1049,3 +1049,36 @@ test.describe('Header without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('synthetic media fixture checks crop and PNG color round trip',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/media-evaluation/preview.html`);
+  const image=page.getByRole('img',{name:'A square with red, green, blue, and white quadrants'});
+  await expect(image).toBeVisible();
+  const values=await image.evaluate(async element=>{
+    await element.decode();
+    const canvas=document.createElement('canvas');canvas.width=2;canvas.height=2;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(element,2,0,2,2,0,0,2,2);
+    const preview=[...ctx.getImageData(0,0,1,1).data];
+    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+    const bitmap=await createImageBitmap(blob);const output=document.createElement('canvas');output.width=2;output.height=2;
+    const result=output.getContext('2d',{willReadFrequently:true});result.drawImage(bitmap,0,0);bitmap.close();
+    return {preview,decoded:[...result.getImageData(0,0,1,1).data],type:blob.type};
+  });
+  expect(values).toEqual({preview:[0,255,0,255],decoded:[0,255,0,255],type:'image/png'});
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await expect(image).toBeVisible();
+  await reflow(page);await scan(page);
+});
+
+test.describe('Static media preview without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('reference image and download remain available',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/media-evaluation/preview.html`);
+    await expect(page.getByRole('img',{name:'A square with red, green, blue, and white quadrants'})).toBeVisible();
+    await expect(page.getByRole('link',{name:'Download reference image'})).toHaveAttribute('download','four-colors.svg');
+    await reflow(page);
+  });
+});

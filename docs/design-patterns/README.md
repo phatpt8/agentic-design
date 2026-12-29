@@ -2,7 +2,7 @@
 
 **Status:** Draft framework with documented patterns; no complete pattern implementations are implied.
 
-**Scope:** Reusable solutions for recurring interface problems in enterprise products.
+**Scope:** Reusable solutions for recurring interface problems across products, including enterprise and creative applications.
 
 Design patterns describe how people, content, and interface elements work together to accomplish a task. They shape the system's look and feel through consistent visual hierarchy, language, interaction, and use of foundation tokens. A pattern can be used directly when it fits the problem or adapted as the starting point for a business-specific solution.
 
@@ -30,6 +30,9 @@ Each future pattern should document its problem and user goal; when to use it an
 
 ## Pattern catalog
 
+- [Scene editor](scene-editor.md) — a draft contract for selection, movement, layers, recovery and accessible alternatives.
+- [Asset catalog](asset-catalog.md) — names, categories, capabilities and provenance for consumer-owned assets.
+- [Interfaces for children](child-friendly.md) — age-aware guidance and research considerations.
 - [Media editor](media-editor.md) — a draft contract for media input, editing, preview, export, recovery and validation.
 - [Responsive page shell](responsive-page-shell.md) — a draft web pattern for page landmarks, header, optional hero and sidebar, content, footer, tokens, responsive behavior, and no-JavaScript use.
 
