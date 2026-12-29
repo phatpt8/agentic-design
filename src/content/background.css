@@ -1,0 +1,15 @@
+/* Optional static background; content and dimensions belong to the caller. */
+.ad-background {
+  box-sizing: border-box;
+  min-width: 0;
+  background-color: var(--ad-color-surface, #fff);
+  color: var(--ad-color-text, inherit);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+.ad-background[data-ad-background-size="contain"] { background-size: contain; }
+.ad-background[data-ad-background-size="auto"] { background-size: auto; }
+.ad-background[data-ad-background-repeat="repeat"] { background-repeat: repeat; }
+.ad-background[data-ad-background-repeat="repeat-x"] { background-repeat: repeat-x; }
+.ad-background[data-ad-background-repeat="repeat-y"] { background-repeat: repeat-y; }

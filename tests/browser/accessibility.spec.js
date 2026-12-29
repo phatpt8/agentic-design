@@ -977,3 +977,40 @@ test.describe('Card without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('Background Studio example adapts to tokens, sizing and image fallback', async ({page}) => {
+  await page.goto('/components/content-background/');
+  const background=page.locator('.background-demo');
+  await expect(background.getByRole('heading',{name:'Welcome'})).toBeVisible();
+  await page.evaluate(()=>{
+    document.documentElement.style.setProperty('--ad-color-surface','#123456');
+    const surface=document.querySelector('.background-demo');
+    surface.style.backgroundImage='url("/missing-background.png")';
+    surface.dataset.adBackgroundSize='contain';
+    surface.dataset.adBackgroundRepeat='repeat-x';
+  });
+  expect(await background.evaluate(element=>getComputedStyle(element).backgroundColor)).toBe('rgb(18, 52, 86)');
+  expect(await background.evaluate(element=>getComputedStyle(element).backgroundSize)).toBe('contain');
+  expect(await background.evaluate(element=>getComputedStyle(element).backgroundRepeat)).toBe('repeat-x');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/background.md');
+  const link=background.getByRole('link',{name:'Explore the Background API'});
+  await link.focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await page.emulateMedia({forcedColors:'active'});
+  await expect(background.getByRole('heading',{name:'Welcome'})).toBeVisible();
+  await page.emulateMedia({forcedColors:'none'});
+  await reflow(page);await scan(page);
+});
+
+test.describe('Background without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('Studio example and native link remain available',async({page})=>{
+    await page.goto('/components/content-background/');
+    const background=page.locator('.background-demo');
+    await expect(background.getByRole('heading',{name:'Welcome'})).toBeVisible();
+    await background.getByRole('link',{name:'Explore the Background API'}).click();
+    await expect(page).toHaveURL(/#doc-react-component-api$/);
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

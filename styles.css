@@ -205,3 +205,8 @@ label, summary, p, li { overflow-wrap: anywhere; }
 .component-library :is(h1, h2, h3, nav) { overflow-wrap: anywhere; }
 
 .component-demo-image { max-inline-size: 100%; height: auto; }
+
+/* Example content surface is separate from the Background component. */
+.background-demo { padding: var(--ad-space-24, 24px); background-image: linear-gradient(135deg, #dceef4, #d9e8d5); }
+.background-demo-content { background: #fff; color: #202a24; padding: var(--ad-space-16, 16px); }
+.background-demo-content a { color: #004b87; }

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HtmlValidate } from 'html-validate';
 import {readFile} from 'node:fs/promises';
 import {assertValidHtml} from './html-validation.js';
-import { Card, Link, Text } from '../dist/content/index.js';
+import { Background, Card, Link, Text } from '../dist/content/index.js';
 
 test('Text and Link render semantic elements and forward native attributes', async () => {
   const html = renderToStaticMarkup(React.createElement('main', null,
@@ -82,4 +82,21 @@ test('Card preserves native semantics and forwards its content', async () => {
   assert.match(html,/<article class="ad-card custom" data-ad-card-elevation="raised">/);
   assert.match(html,/<a href="\/settings\/">Settings<\/a>/);
   for(const props of [{as:'button'},{elevation:'high'}]) assert.throws(()=>renderToStaticMarkup(React.createElement(Card,props)));
+});
+
+test('Background renders semantic content with native inline image and validated options',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Background,{as:'main',image:'url("/scene.jpg")',size:'contain',repeat:'repeat-x',className:'custom',style:{padding:8}},React.createElement('h1',null,'Welcome')));
+  const result=await new HtmlValidate({extends:['html-validate:recommended'],rules:{'no-inline-style':'off'}}).validateString(html);
+  assert.equal(result.valid,true,JSON.stringify(result.results));
+  assert.match(html,/<main/);
+  assert.match(html,/class="ad-background custom"/);
+  assert.match(html,/data-ad-background-size="contain"/);
+  assert.match(html,/data-ad-background-repeat="repeat-x"/);
+  assert.match(html,/background-image:url/);
+  assert.match(html,/<h1>Welcome<\/h1>/);
+  const basic=renderToStaticMarkup(React.createElement(Background,null,'Content'));
+  assert.match(basic,/<div class="ad-background" data-ad-background-size="cover" data-ad-background-repeat="no-repeat">/);
+  for(const props of [{as:'button'},{size:'stretch'},{repeat:'space'},{image:123}]) assert.throws(()=>renderToStaticMarkup(React.createElement(Background,props)));
+  const override=renderToStaticMarkup(React.createElement(Background,{image:'none',style:{backgroundImage:'url(/other.jpg)'}}));
+  assert.match(override,/background-image:none/);
 });

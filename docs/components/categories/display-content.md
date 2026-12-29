@@ -11,6 +11,7 @@
 
 ## Components
 
+- [Background](../content/background.md) — a theme-aware decorative surface.
 - [Card](../content/card.md) — a composable surface for related content.
 - [Image](../content/image.md) — a native image with an explicit text alternative.
 - [Heading](../content/heading.md) — a semantic heading with independent typography.

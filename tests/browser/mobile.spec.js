@@ -203,3 +203,13 @@ test('Card example reflows with enlarged text on touch screens',async({page})=>{
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Background example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/content-background/');
+  const background=page.locator('.background-demo');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(background.getByRole('heading',{name:'Welcome'})).toBeVisible();
+  await background.getByRole('link',{name:'Explore the Background API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

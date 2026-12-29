@@ -1,5 +1,5 @@
 import { createElement, forwardRef } from 'react';
-import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ReactElement, ReactNode, Ref } from 'react';
+import type { ComponentPropsWithRef, ComponentPropsWithoutRef, CSSProperties, ReactElement, ReactNode, Ref } from 'react';
 
 /** Text semantics are deliberately limited to common native text elements. */
 export type TextElement = 'span' | 'p' | 'strong' | 'em' | 'small';
@@ -31,6 +31,27 @@ const CardImpl = forwardRef<HTMLElement, {as?: CardElement; elevation?: CardElev
 );
 /** A static surface; the caller selects semantics and owns its contents. */
 export const Card = CardImpl as CardComponent;
+
+export type BackgroundElement = 'div' | 'main' | 'section';
+export type BackgroundSize = 'cover' | 'contain' | 'auto';
+export type BackgroundRepeat = 'no-repeat' | 'repeat' | 'repeat-x' | 'repeat-y';
+export type BackgroundProps<E extends BackgroundElement = 'div'> =
+  (E extends 'div' ? {as?: E} : {as: E}) &
+  {image?: CSSProperties['backgroundImage']; size?: BackgroundSize; repeat?: BackgroundRepeat} &
+  Omit<ComponentPropsWithRef<E>, 'as' | 'image' | 'size' | 'repeat' | 'dangerouslySetInnerHTML'>;
+export type BackgroundComponent = <E extends BackgroundElement = 'div'>(props: BackgroundProps<E>) => ReactElement | null;
+
+const BackgroundImpl = forwardRef<HTMLElement, {as?: BackgroundElement; image?: CSSProperties['backgroundImage']; size?: BackgroundSize; repeat?: BackgroundRepeat} & Omit<ComponentPropsWithoutRef<'div'>, 'dangerouslySetInnerHTML'>>(
+  function Background({as = 'div', image, size = 'cover', repeat = 'no-repeat', className, style, ...props}, ref) {
+    if (!['div', 'main', 'section'].includes(as)) throw new TypeError('Background requires a div, main, or section element');
+    if (!['cover', 'contain', 'auto'].includes(size)) throw new TypeError('Invalid Background size');
+    if (!['no-repeat', 'repeat', 'repeat-x', 'repeat-y'].includes(repeat)) throw new TypeError('Invalid Background repeat');
+    if (image !== undefined && typeof image !== 'string') throw new TypeError('Background image must be a CSS background-image string');
+    return createElement(as, {...props, ref, className:['ad-background', className].filter(Boolean).join(' '), style:image === undefined ? style : {...style, backgroundImage:image}, 'data-ad-background-size':size, 'data-ad-background-repeat':repeat});
+  },
+);
+/** A static visual surface; the caller owns semantic content and image contrast. */
+export const Background = BackgroundImpl as BackgroundComponent;
 
 /** A Link is always a native anchor with a destination. */
 export type LinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'> & { href: string };

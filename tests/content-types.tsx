@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -139,3 +139,25 @@ const articleCard: CardProps<'article'> = {as:'article', children:'Article'};
 <Card ref={anchorRef}>Card</Card>;
 // @ts-expect-error Card does not accept raw HTML
 <Card dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const backgroundRef = createRef<HTMLDivElement>();
+const mainRef = createRef<HTMLElement>();
+<Background ref={backgroundRef}>Content</Background>;
+<Background as="main" ref={mainRef} image="url('/scene.jpg')" size="contain" repeat="repeat-x">Content</Background>;
+<Background<'section'> as="section" aria-labelledby="section-heading">Content</Background>;
+const backgroundProps: BackgroundProps<'main'> = {as:'main', image:'linear-gradient(red, blue)'};
+<Background {...backgroundProps} />;
+// @ts-expect-error a non-default element needs an as prop
+<Background<'main'>>Content</Background>;
+// @ts-expect-error supported elements are div, main, and section
+<Background as="button">Content</Background>;
+// @ts-expect-error image takes a CSS background-image string
+<Background image={42} />;
+// @ts-expect-error unsupported sizing
+<Background size="stretch" />;
+// @ts-expect-error unsupported repeat
+<Background repeat="space" />;
+// @ts-expect-error ref must match selected div
+<Background ref={anchorRef} />;
+// @ts-expect-error content must be supplied as children
+<Background dangerouslySetInnerHTML={{__html:'unsafe'}} />;
