@@ -131,6 +131,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Select](docs/components/inputs/select.md): Initial unstyled React wrapper and native HTML guidance.
 - [Layout components](docs/components/layout.md): Box, Container, Grid, and Stack web primitives.
 - [Layout shared rules](docs/components/layout/README.md): Token keys, responsive values, and common behavior.
+- [Content Section](docs/components/layout/content-section.md): Always-visible native section with theme-aware spacing and sizing.
 - [Main](docs/components/layout/main.md): Native main landmark with optional responsive content sizing.
 - [Box](docs/components/layout/box.md): Semantic wrapper and theme utilities.
 - [Container](docs/components/layout/container.md): Responsive content boundary.

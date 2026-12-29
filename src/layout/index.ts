@@ -12,6 +12,13 @@ export const Main = forwardRef<HTMLElement, MainProps>(function Main({className,
   return createElement('main', {...props, ref, className:['ad-main', className].filter(Boolean).join(' ')});
 });
 
+export type ContentSectionProps = Omit<ComponentPropsWithoutRef<'section'>, 'dangerouslySetInnerHTML' | 'role'> & {role?: never};
+
+/** An always-visible native section; callers provide its heading and accessible name. */
+export const ContentSection = forwardRef<HTMLElement, ContentSectionProps>(function ContentSection({className, ...props}, ref) {
+  return createElement('section', {...props, ref, className:['ad-content-section', className].filter(Boolean).join(' ')});
+});
+
 type ElementProps<E extends ElementType, P> = P & { as?: E } & Omit<ComponentPropsWithRef<E>, keyof P | 'as'>;
 type Component<P> = <E extends ElementType = 'div'>(props: ElementProps<E, P>) => ReactElement | null;
 type RenderProps = Record<string, unknown> & { as?: ElementType; className?: string; children?: React.ReactNode };

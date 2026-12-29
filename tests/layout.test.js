@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Box, Container, Grid, Stack, Main, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, ContentSection, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
 
 test('renders semantic elements, native attributes and responsive tokens without JavaScript', async () => {
   const html = renderToStaticMarkup(React.createElement(Container,{as:'main'},React.createElement(Grid,{as:'ul',columns:{xs:1,md:2},gap:'8'},React.createElement('li',null,React.createElement(Box,{as:'button',type:'button',padding:{xs:'4',md:'16'}},'Save')))));
@@ -43,4 +43,12 @@ test('Main renders a native landmark and preserves its skip-link target',async()
   assert.match(html,/<a href="#content">/);
   assert.match(html,/<main id="content" tabindex="-1" class="ad-main custom">/);
   assert.match(html,/<h1>Overview<\/h1>/);
+});
+
+test('ContentSection renders a named native section with caller-owned content',async()=>{
+  const html=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Overview'),
+    React.createElement(ContentSection,{id:'features','aria-labelledby':'features-title',className:'custom'},React.createElement('h2',{id:'features-title'},'Features'),React.createElement('p',null,'Related content.'))));
+  await assertValidHtml(html,'content-section.html');
+  assert.match(html,/<section id="features" aria-labelledby="features-title" class="ad-content-section custom">/);
+  assert.match(html,/<h2 id="features-title">Features<\/h2>/);
 });

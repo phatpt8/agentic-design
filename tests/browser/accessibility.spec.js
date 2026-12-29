@@ -1288,3 +1288,31 @@ test.describe('Secure form reference without JavaScript',()=>{
     } finally {await new Promise((resolve,reject)=>server.close(error=>error ? reject(error) : resolve()));}
   });
 });
+
+test('Content Section Studio example exposes a named region with theme sizing',async({page})=>{
+  await page.goto('/components/layout-content-section/');
+  const sample=page.getByRole('region',{name:'Features',exact:true});
+  await expect(sample.getByRole('heading',{name:'Features',level:3})).toBeVisible();
+  await page.evaluate(()=>{document.documentElement.style.setProperty('--ad-space-16','20px');document.documentElement.style.setProperty('--ad-space-32','36px');document.documentElement.style.setProperty('--ad-content-section-max-width','400px');});
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingInlineStart)).toBe('20px');
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingBlockStart)).toBe('36px');
+  expect(await sample.evaluate(element=>getComputedStyle(element).maxWidth)).toBe('400px');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/layout/content-section.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Content Section without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered sections retain content and expose only a named region',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/content-section-ssr`);
+    await expect(page.getByRole('region',{name:'Features',exact:true})).toBeVisible();
+    await expect(page.getByRole('region')).toHaveCount(1);
+    await expect(page.getByRole('heading',{name:'Other details',level:2})).toBeVisible();
+    await reflow(page);
+    await page.goto('/components/layout-content-section/');
+    await expect(page.getByRole('region',{name:'Features',exact:true})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

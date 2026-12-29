@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { Box, Container, Grid, Stack, Main, type MainProps, type Responsive } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, ContentSection, type MainProps, type ContentSectionProps, type Responsive } from '../dist/layout/index.js';
 import { FoundationProvider } from '../src/react.js';
 const buttonRef = createRef<HTMLButtonElement>();
 const valid = <Box as="button" type="button" ref={buttonRef} padding={{xs:'4',md:'16'}}>Save</Box>;
@@ -29,3 +29,15 @@ const mainProps: MainProps = {id:'main-content', tabIndex:-1};
 <Main role="navigation" />;
 // @ts-expect-error use children rather than raw HTML
 <Main dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const sectionRef = createRef<HTMLElement>();
+const sectionProps: ContentSectionProps = {'aria-labelledby':'features-title', id:'features'};
+<ContentSection {...sectionProps} ref={sectionRef}><h2 id="features-title">Features</h2></ContentSection>;
+// @ts-expect-error a section ref cannot target an SVG element
+<ContentSection ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error a native section does not have an href
+<ContentSection href="/" />;
+// @ts-expect-error native section semantics must not be overridden
+<ContentSection role="button" />;
+// @ts-expect-error use children rather than raw HTML
+<ContentSection dangerouslySetInnerHTML={{__html:'unsafe'}} />;

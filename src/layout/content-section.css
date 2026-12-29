@@ -1,0 +1,11 @@
+/* Optional responsive sizing for an always-visible content section. */
+.ad-content-section {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ad-content-section-max-width, 75rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: var(--ad-space-32, 32px);
+  padding-inline: var(--ad-space-16, 16px);
+  overflow-wrap: anywhere;
+}

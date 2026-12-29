@@ -272,3 +272,6 @@ nav[aria-label="On this page"] a:hover { border-bottom-color: var(--studio-accen
 /* A neutral preview avoids placing a second main landmark in Studio. */
 .main-demo { border: 1px solid var(--line); background: var(--paper); border-radius: .6rem; }
 .main-demo h3 { margin-top: 0; }
+
+.content-section-demo { border: 1px solid var(--line); background: var(--paper); border-radius: .6rem; }
+.content-section-demo h3 { margin-top: 0; }

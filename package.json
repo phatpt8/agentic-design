@@ -75,7 +75,8 @@
     "./background.css": "./src/content/background.css",
     "./header.css": "./src/navigation/header.css",
     "./footer.css": "./src/navigation/footer.css",
-    "./main.css": "./src/layout/main.css"
+    "./main.css": "./src/layout/main.css",
+    "./content-section.css": "./src/layout/content-section.css"
   },
   "peerDependencies": {
     "react": ">=18",

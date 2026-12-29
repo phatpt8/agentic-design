@@ -284,3 +284,13 @@ test.describe('secure form reference without JavaScript on touch screens',()=>{
     } finally {await new Promise((resolve,reject)=>server.close(error=>error ? reject(error) : resolve()));}
   });
 });
+
+test('Content Section example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/layout-content-section/');
+  const sample=page.getByRole('region',{name:'Features',exact:true});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(sample.getByRole('heading',{name:'Features'})).toBeVisible();
+  await sample.getByRole('link',{name:'Explore the Content Section API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

@@ -20,6 +20,7 @@ test('catalog derives component pages from current category documents',async()=>
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='navigation-footer')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='layout-box')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='layout-main')));
+  assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='layout-content-section')));
   const slugs=catalog.flatMap(category=>category.components.map(item=>item.slug));
   assert.equal(new Set(slugs).size,slugs.length);
   for(const slug of [undefined,...slugs]) {
@@ -36,8 +37,8 @@ test('catalog derives component pages from current category documents',async()=>
   const formPage=renderComponentLibrary(catalog,'inputs-form');
   assert.match(formPage,/docs\/design-patterns\/secure-form\.md/);
   const page=renderComponentLibrary(catalog,'content-section');
-  const versions=[...page.matchAll(/(?:styles\.css|section\.css|heading\.css|card\.css|background\.css|navigation\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
-  assert.equal(versions.length,11);
+  const versions=[...page.matchAll(/(?:styles\.css|content-section\.css|section\.css|heading\.css|card\.css|background\.css|navigation\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
+  assert.equal(versions.length,12);
   assert.equal(new Set(versions).size,1);
   assert.equal(renderComponentLibrary(catalog,'not-a-component'),null);
 });

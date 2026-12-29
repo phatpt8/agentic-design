@@ -2,6 +2,7 @@
 
 **Status:** Initial web implementation. React and standalone HTML/CSS are available; Vue and native iOS/Android mappings remain future work.
 
+- [Content Section](content-section.md) — an always-visible native section for related content.
 - [Main](main.md) — a native main landmark and responsive content boundary.
 - [Box](box.md) — a semantic wrapper with theme-aware utilities.
 - [Container](container.md) — a content boundary and gutters.

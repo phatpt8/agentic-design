@@ -5,7 +5,7 @@ import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Main} from '../dist/layout/index.js';
+import {Main, ContentSection} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
@@ -50,6 +50,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/content-section-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Overview'),React.createElement(ContentSection,{'aria-labelledby':'feature-heading'},React.createElement('h2',{id:'feature-heading'},'Features'),React.createElement('p',null,'Primary features.')),React.createElement(ContentSection,null,React.createElement('h2',null,'Other details'),React.createElement('p',null,'Additional information.'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Section fixture</title><link rel="stylesheet" href="/src/layout/content-section.css"></head><body>${content}</body></html>`;}],
+  ['/src/layout/content-section.css',()=>readFile('src/layout/content-section.css','utf8')],
   ['/form-react',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form fixture</title></head><body><div id="root"></div><script type="module" src="/form-react.js"></script></body></html>'],
   ['/form-react.js',()=>formBundle.outputFiles[0].text],
   ...['get','post'].map(method=>[`/form-${method}`,()=>{const form=renderToStaticMarkup(React.createElement(Form,{action:'/form-result',method},React.createElement('label',{htmlFor:'name'},'Name (required)'),React.createElement(TextField,{id:'name',name:'name',required:true}),React.createElement(Button,{type:'submit'},'Send')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form fixture</title></head><body><main><h1>Contact</h1>${form}</main></body></html>`;}]),
