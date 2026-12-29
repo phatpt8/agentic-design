@@ -1,8 +1,8 @@
 import {createRef} from 'react';
 import {List, ListItem, Table} from 'agentic-design/collections';
 import type {ListProps, ListItemProps, TableProps} from 'agentic-design/collections';
-import {Pagination, Navigation, Header} from 'agentic-design/navigation';
-import type {PaginationProps, NavigationProps, HeaderProps} from 'agentic-design/navigation';
+import {Pagination, Navigation, Header, Footer} from 'agentic-design/navigation';
+import type {PaginationProps, NavigationProps, HeaderProps, FooterProps} from 'agentic-design/navigation';
 import type {VirtualListProps} from 'agentic-design/virtualized';
 import {VirtualList} from 'agentic-design/virtualized';
 
@@ -63,3 +63,13 @@ const headerProps: HeaderProps = {id:'site-header',children:'Example'};
 <Header href="/" />;
 // @ts-expect-error use children rather than raw HTML
 <Header dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const footerRef=createRef<HTMLElement>();
+const footerProps: FooterProps = {id:'site-footer',children:'Example'};
+<Footer {...footerProps} ref={footerRef} className="site"><a href="/about/">About</a></Footer>;
+// @ts-expect-error a footer ref cannot target an SVG element
+<Footer ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error a native footer does not have an href
+<Footer href="/" />;
+// @ts-expect-error use children rather than raw HTML
+<Footer dangerouslySetInnerHTML={{__html:'unsafe'}} />;

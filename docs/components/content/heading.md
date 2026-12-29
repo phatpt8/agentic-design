@@ -2,6 +2,10 @@
 
 **Status:** Initial web implementation: `Heading` from `agentic-design/content`, with optional `agentic-design/heading.css`. Native HTML works without a framework. Vue and native mobile wrappers are not implemented. Accessibility depends on the surrounding page.
 
+## Anatomy
+
+A native heading from `h1` to `h6` identifies the level in the page hierarchy. Visual size can change independently, so appearance does not dictate structure.
+
 ## At a glance
 
 | Question | Decision |

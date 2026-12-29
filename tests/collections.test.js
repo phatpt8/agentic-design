@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Pagination, Navigation, Header} from '../dist/navigation/index.js';
+import {Pagination, Navigation, Header, Footer} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {assertValidHtml} from './html-validation.js';
 import {readFile} from 'node:fs/promises';
@@ -73,4 +73,14 @@ test('Header renders a native header and preserves its navigation links', async(
   assert.match(html,/<header id="site-header" class="ad-header custom">/);
   assert.match(html,/<nav aria-label="Main"/);
   assert.match(html,/href="\/" aria-current="page"/);
+});
+
+test('Footer renders a native footer and preserves its navigation links', async()=>{
+  const html=renderToStaticMarkup(React.createElement(Footer,{id:'site-footer',className:'custom'},
+    React.createElement('p',null,'Example project'),
+    React.createElement(Navigation,{label:'Footer'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'/about/'},'About'))))));
+  await assertValidHtml(html,'footer.html');
+  assert.match(html,/<footer id="site-footer" class="ad-footer custom">/);
+  assert.match(html,/<nav aria-label="Footer"/);
+  assert.match(html,/href="\/about\/"/);
 });

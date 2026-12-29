@@ -97,6 +97,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [List](docs/components/collections/list.md): Native ordered and unordered lists.
 - [List Item](docs/components/collections/list-item.md): Native list item wrapper.
 - [Table](docs/components/collections/table.md): Native table structure and header guidance.
+- [Footer](docs/components/navigation/footer.md): Native, responsive footer for supporting information and navigation.
 - [Header](docs/components/navigation/header.md): Native, responsive header container for branding and navigation.
 - [Navigation](docs/components/navigation/navigation.md): Labelled native navigation landmark with theme-aware link spacing.
 - [Pagination](docs/components/navigation/pagination.md): Shared URL-based page navigation.

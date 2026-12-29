@@ -2,6 +2,10 @@
 
 **Status:** Initial React and HTML/CSS web implementation. Native and Vue implementations remain future work.
 
+## Anatomy
+
+Stack arranges direct children in a row or column with a consistent gap. Content remains in source order as the layout adapts.
+
 ## Purpose
 
 Stack arranges direct children in a single row or column with a theme-based gap. It is suitable for common groups such as form fields, text blocks, and action rows.

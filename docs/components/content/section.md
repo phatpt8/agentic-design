@@ -2,6 +2,10 @@
 
 **Status:** Initial web implementation: `Section` from `agentic-design/content`, with optional `agentic-design/section.css`. Native HTML works without a framework. Vue and native mobile implementations are not available. Accessibility conformance depends on the complete interface and has not been established by the component alone.
 
+## Anatomy
+
+A native `details` contains a `summary` and a content region. The browser supplies the disclosure behavior, so people can reveal content with familiar controls.
+
 ## At a glance
 
 | Question | Decision |

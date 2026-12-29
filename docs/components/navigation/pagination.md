@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled, URL-based React web implementation are available. Vue and native-mobile implementations are not provided.
 
+## Anatomy
+
+A named `nav` holds a list of page links, with the current page identified. Real URLs keep navigation understandable and usable without client-side scripting.
+
 ## Purpose and shared page model
 
 Pagination navigates between pages of a result set. It is independent of whether the current page is shown as a list, table, or another data display. The caller owns a **one-based** `page`, a `pageCount`, page URLs, data retrieval, filters, sorting, and displayed content. Preserve applicable query parameters in the URLs. A working server must return the correct page for each URL so links work without JavaScript. Client-side navigation may enhance these real links but must preserve URLs, browser history, focus, and announcements.

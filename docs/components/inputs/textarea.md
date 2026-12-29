@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React wrapper are available for web. Vue and native mobile wrappers are not implemented. Accessibility depends on the form and context.
 
+## Anatomy
+
+A native `textarea` holds multiline text; its label and any guidance belong to the surrounding form. This preserves familiar editing and form behavior.
+
 ## Purpose and semantics
 
 Use a native `<textarea>` for multiline plain-text input. Associate a visible label with a unique `id`; use `name` for the submitted form key. Describe required content and limits in text. Use `required`, `minLength`, and `maxLength` only when needed. `readOnly` remains focusable and is generally submitted; `disabled` is excluded from form submission. Native validation does not replace server-side validation.

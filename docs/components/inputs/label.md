@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React wrapper are available for web. Vue and native mobile wrappers are not implemented. Accessibility depends on the control and surrounding form.
 
+## Anatomy
+
+A native `label` names its associated control. The visible text and programmatic connection give people, browsers, and assistive technology a shared reference.
+
 ## Purpose and semantics
 
 `Label` names a labelable form control. Use visible, concise text and connect it with a unique control `id`. A native `<label>` can also wrap one labelable control. The `name` of a form control is its submission key, not its accessible label. Group related controls with a `fieldset` and `legend`; a label does not replace a legend. Do not put unrelated interactive elements inside the label.

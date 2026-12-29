@@ -2,6 +2,10 @@
 
 **Status:** Initial HTML and React web implementation with optional CSS. Vue and native mobile wrappers are not implemented. Accessibility depends on the complete page and content.
 
+## Anatomy
+
+A neutral `div` or meaningful `article` groups related content. Headings, links, and actions remain separate children, so each keeps its own purpose.
+
 ## At a glance
 
 | Question | Decision |

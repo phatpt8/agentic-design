@@ -2,6 +2,10 @@
 
 **Status:** Native HTML/CSS and an initial React web wrapper are available. Vue and native-mobile implementations are not available. A placeholder alone does not establish a loading experience or accessibility conformance.
 
+## Anatomy
+
+An inert, decorative placeholder suggests the shape of pending content. A separate loading message communicates what is happening without making the placeholder interactive.
+
 ## Purpose and semantics
 
 Skeleton is an inert, visual placeholder for content that is temporarily unavailable. The React wrapper renders an empty `span` hidden from the accessibility tree. It has no interaction, announcement, or automatic loading state. Provide visible loading text separately, and use an existing, appropriately scoped live region only when the update needs announcement. Replace the placeholder when content is ready; provide failure and recovery information if loading fails. Do not place focusable elements inside a hidden placeholder.

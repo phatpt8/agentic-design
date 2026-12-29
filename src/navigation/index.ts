@@ -8,6 +8,13 @@ export const Header = forwardRef<HTMLElement, HeaderProps>(function Header({clas
   return createElement('header', {...props, ref, className:['ad-header', className].filter(Boolean).join(' ')});
 });
 
+export type FooterProps = Omit<ComponentPropsWithoutRef<'footer'>, 'dangerouslySetInnerHTML'>;
+
+/** A native footer; callers provide supporting information and navigation. */
+export const Footer = forwardRef<HTMLElement, FooterProps>(function Footer({className, ...props}, ref) {
+  return createElement('footer', {...props, ref, className:['ad-footer', className].filter(Boolean).join(' ')});
+});
+
 export type NavigationProps = Omit<ComponentPropsWithoutRef<'nav'>, 'aria-label' | 'aria-labelledby' | 'role' | 'dangerouslySetInnerHTML'> & {
   /** Distinguishes this navigation landmark from others on the page. */
   label: string;

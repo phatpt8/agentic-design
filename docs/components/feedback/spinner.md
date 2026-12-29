@@ -2,6 +2,10 @@
 
 **Status:** Native HTML/CSS and an initial React web wrapper are available. Native-mobile and Vue implementations are not available. The indicator does not own the underlying request or establish accessibility conformance.
 
+## Anatomy
+
+A visible label accompanies a decorative indicator. The words explain the loading state even when motion is reduced or unavailable.
+
 ## Purpose and semantics
 
 Spinner shows that an operation is in progress. It always includes visible text supplied by the caller, such as “Loading team”, so motion and color are not the only cues. The SVG ring is decorative and hidden from assistive technology. Spinner does not add a live role or move focus. For a meaningful dynamic announcement, mount a suitable live region before updating its contents; see [Alert](alert.md). Test announcement timing with the intended browser and assistive technology.

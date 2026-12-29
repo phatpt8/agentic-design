@@ -2,9 +2,13 @@
 
 **Status:** An opt-in React web integration using `react-virtualized` 10.x is available from `agentic-design/virtualized`. It does not change the native [List](list.md), and no virtualized table, Vue, or native-mobile implementation is provided.
 
+## Anatomy
+
+The initial view is a complete native list; an optional control switches to a windowed list after hydration. The full view remains available because windowing can limit browsing, search, and printing.
+
 ## When to use it
 
-Virtualization renders only a window of a large collection and a small overscan area. It can reduce the number of DOM nodes during scrolling, but it does not reduce data download, sorting cost, or the cost of the initial full server-rendered list in this implementation. Start with a native list and measure representative device, row, network, and dataset performance; server pagination may be a better fit. The [react-virtualized project](https://github.com/bvaughn/react-virtualized) documents windowing, its row measurement and overscan tradeoffs, and a lighter alternative. The [virtualized table reference](https://www.shadcn.io/blocks/tables-virtualized) illustrates the wider table problem, but this integration handles lists only.
+Virtualization renders only a window of a large collection and a small overscan area. It can reduce the number of DOM nodes during scrolling, but it does not reduce data download, sorting cost, or the cost of the initial full server-rendered list in this implementation. Start with a native list and measure representative device, row, network, and dataset performance; server pagination may be a better fit. The [react-virtualized project](https://github.com/bvaughn/react-virtualized) documents windowing, its row measurement and overscan tradeoffs, and a lighter alternative. This integration handles lists only, not tables.
 
 ## Measure before windowing
 

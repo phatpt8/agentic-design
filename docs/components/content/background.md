@@ -2,6 +2,10 @@
 
 **Status:** Initial HTML and React web implementation with optional CSS. Vue and native mobile wrappers are not implemented. Accessibility depends on the chosen image, colors, content and complete page.
 
+## Anatomy
+
+A `div`, `main`, or `section` provides a surface for content and an optional decorative background. Meaningful images need their own text alternative, so visual treatment does not carry the message alone.
+
 ## At a glance
 
 | Question | Decision |

@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `Select` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix, theme mappings and native-platform adapters remain open.
 
+## Anatomy
+
+A native `select` contains `option` elements and is paired with a label. The browser supplies the familiar single-choice control and its keyboard behavior.
+
 ## At a glance
 
 | Question | Decision |

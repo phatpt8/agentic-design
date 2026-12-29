@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Other platform implementations are not available. Live announcements require testing with the target browser and assistive technology.
 
+## Anatomy
+
+A plain `div` contains a message; a live role is optional when the situation calls for it. This lets the caller choose whether an update needs an announcement.
+
 ## Purpose and semantics
 
 Alert presents a concise message in context. The component renders a plain `div` with **no live role by default**: a message already present on a page usually does not need an announcement. For an update that needs announcement, opt into `role="status"` for polite updates or reserve `role="alert"` for urgent, time-sensitive information. Do not use an alert for every change or move focus automatically. An interactive dialog requiring a response needs a separate dialog contract.

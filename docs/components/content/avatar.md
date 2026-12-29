@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. No images, fallback artwork, or native-mobile implementation are bundled.
 
+## Anatomy
+
+A native `img` presents a consumer-supplied identity image. Its alternative text depends on whether the image adds information in context.
+
 ## Purpose and semantics
 
 Avatar displays a consumer-provided image representing a person, team, or entity. It renders a native `img`; the caller provides its source and explicit `alt` text. Use `alt=""` when adjacent visible text already conveys the same identity and the image adds no information. When the image provides information not otherwise available, provide a concise meaningful alternative. Avoid repeating a person's name unnecessarily, and never rely on the image alone for an action's accessible name.

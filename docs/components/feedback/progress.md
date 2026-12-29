@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Vue and native-mobile implementations are not available. Accessibility depends on the surrounding operation and context.
 
+## Anatomy
+
+A native `progress` element expresses a determinate or indeterminate value and needs an accessible label. The browser exposes its state while the caller owns the operation.
+
 ## Purpose and semantics
 
 Progress shows an operation's completion using the native `<progress>` element. Supply a visible label associated with its `id`, or another appropriate accessible name. Use `value` and `max` for measurable progress; omit `value` when completion cannot be measured. A progress indicator is not a meter for a static measurement.

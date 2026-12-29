@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Other platform implementations are not available. Accessibility depends on the surrounding content and context.
 
+## Anatomy
+
+A native `span` holds a short, visible label. The words carry the meaning, so the status is not communicated by color alone.
+
 ## Purpose and semantics
 
 A Badge presents a short, static label such as an item's status. It renders a native inline `span` and does not add a role, live announcement, interaction, or visual treatment. Include enough surrounding context to explain the label; do not rely on color, an icon, or position alone. Use a button for an action and a live region only when an update needs announcement.

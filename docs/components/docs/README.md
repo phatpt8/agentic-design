@@ -1,6 +1,6 @@
 # Documentation components
 
-These initial native-first web components support documentation content. The [shadcn.io Text & docs catalog](https://www.shadcn.io/ui?group=docs) informed the selection; this project implements smaller, independent contracts and provides an enhanced native editor and HTML/CSS preview but does not execute scripts or reproduce the reference's full editor, diagram engine, or visual styling.
+These initial native-first web components support documentation content. They offer focused contracts, including a native editor and HTML/CSS preview. They do not execute scripts or provide a full IDE or diagram engine.
 
 - [Anatomy](anatomy.md) — a figure with a caption.
 - [Code Block](code-block.md) — literal, preformatted source.

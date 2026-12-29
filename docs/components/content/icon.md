@@ -2,6 +2,10 @@
 
 **Status:** An initial unstyled React web wrapper and native SVG markup are available. No icon artwork, icon catalog, or native-mobile implementation is bundled. See the [iconography foundation](../../foundation/iconography.md) for family and licensing policy.
 
+## Anatomy
+
+A native `svg` contains caller-supplied shapes. Decorative icons are hidden from assistive technology; meaningful icons need a clear accessible name.
+
 ## Purpose and semantics
 
 Icon displays consumer-supplied SVG shapes. It does not choose, fetch, or generate an icon by name. Use reviewed artwork from the consuming project or an appropriately licensed family; the simple circles below illustrate geometry and are not an icon set. Do not copy third-party artwork without preserving its applicable notices. The foundation selects Lucide for new web glyphs when the consumer has not already chosen a reviewed family; the wrapper does not install or include Lucide.

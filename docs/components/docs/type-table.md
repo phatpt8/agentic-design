@@ -4,6 +4,10 @@
 
 Type Table renders caller-provided API descriptions as a native table with a caption, column headers, and a row header for each name. The caller must keep names, types, defaults, and descriptions accurate and localized where needed. See the [table contract](../collections/table.md).
 
+## Anatomy
+
+A captioned `table` connects API names, types, defaults, and descriptions. Clear headers help people and tools read the reference as structured data.
+
 ## API
 
 Import `TypeTable`, `TypeTableProps`, and `TypeTableRow` from `agentic-design/docs`. Native table attributes and the ref are forwarded; children are generated from rows.
@@ -29,4 +33,4 @@ export function Example() {
 }
 ```
 
-See [shadcn.io Type Table](https://www.shadcn.io/ui/type-table).
+Keep the reference accurate as the API evolves.

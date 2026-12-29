@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `Radio` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix, theme mappings and native-platform adapters remain open.
 
+## Anatomy
+
+Each native radio has a label, and related choices share a name and a meaningful group. People can understand the choices while the browser manages selection.
+
 ## At a glance
 
 | Question | Decision |

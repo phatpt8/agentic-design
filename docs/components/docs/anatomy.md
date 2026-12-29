@@ -2,7 +2,11 @@
 
 **Status:** Initial unstyled React web wrapper and native HTML. No automated diagram layout or native-mobile implementation is provided.
 
-Anatomy presents an illustration and its caption as a native `figure` and `figcaption`. The caller provides a meaningful caption and accessible illustration or equivalent text; color and visual callouts alone are insufficient. Complex relationships may need a nearby textual explanation. See [shadcn.io Anatomy](https://www.shadcn.io/ui/anatomy) for the reference's richer diagram features.
+Anatomy presents an illustration and its caption as a native `figure` and `figcaption`. The caller provides a meaningful caption and accessible illustration or equivalent text; color and visual callouts alone are insufficient. Complex relationships may need a nearby textual explanation.
+
+## Anatomy
+
+A native `figure` contains an illustration and a `figcaption`. The caption gives people and tools context for the relationship being explained.
 
 ## API
 

@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Other platform implementations are not available.
 
+## Anatomy
+
+A native `li` belongs inside a list and contains one item’s content. Links and buttons inside it keep their own native behavior.
+
 ## Purpose and semantics
 
 List Item represents one item inside a native `ul` or `ol`. It renders `li` and should be a valid child of a list; do not use it as a generic visual container. Interactive descendants keep their own native semantics and keyboard behavior.

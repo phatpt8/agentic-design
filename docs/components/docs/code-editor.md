@@ -4,6 +4,10 @@
 
 The browser owns textarea editing, selection, undo, keyboard navigation, and form behavior. Provide a persistent visible label, a unique ID, and a form name when submitting. A placeholder is not a label. Native form submission without JavaScript requires a working endpoint. See the [shared input rules](../inputs/README.md).
 
+## Anatomy
+
+A labeled `textarea` remains the editing surface. Optional syntax preview and copy controls add support without replacing native text editing.
+
 ## API
 
 Import `CodeEditor`, `CodeEditorProps`, `CodeLanguage`, and `CopyLabels` from `agentic-design/docs`. Native React textarea attributes and events are forwarded; `children` and `dangerouslySetInnerHTML` are excluded.
@@ -38,4 +42,4 @@ export function Example() {
 }
 ```
 
-[shadcn.io Code Editor](https://www.shadcn.io/ui/code-editor) describes a richer editor; evaluate a dedicated editor separately if more advanced features are required.
+For advanced editing needs, evaluate a dedicated editor against the project’s accessibility and platform requirements.

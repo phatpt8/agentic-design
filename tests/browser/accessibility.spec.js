@@ -1119,3 +1119,61 @@ test.describe('Visual preview without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+test('component anatomy explains the actual structure without outside-library references',async({page})=>{
+  await page.goto('/components/docs-code-editor/');
+  await expect(page.getByRole('heading',{name:'Code Editor',level:1})).toBeVisible();
+  await expect(page.locator('.component-approach')).toContainText('assistive technology, and AI');
+  await page.getByRole('link',{name:'Anatomy',exact:true}).click();
+  await expect(page).toHaveURL(/#doc-anatomy$/);
+  await expect(page.getByRole('heading',{name:'Anatomy',level:2})).toBeVisible();
+  await expect(page.locator('.component-document')).toContainText('textarea');
+  await expect(page.locator('body')).not.toContainText(/shadcn/i);
+  await reflow(page);await scan(page);
+});
+
+test.describe('Component anatomy without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('anatomy and its anchor remain available',async({page})=>{
+    await page.goto('/components/docs-code-editor/');
+    await page.getByRole('link',{name:'Anatomy',exact:true}).click();
+    await expect(page).toHaveURL(/#doc-anatomy$/);
+    await expect(page.getByRole('heading',{name:'Anatomy',level:2})).toBeVisible();
+    await expect(page.locator('body')).not.toContainText(/shadcn/i);
+    await reflow(page);
+  });
+});
+
+test('Footer Studio example wraps with theme spacing and native links', async ({page,browserName}) => {
+  await page.goto('/components/navigation-footer/');
+  const footer=page.locator('footer.ad-footer');
+  const nav=footer.getByRole('navigation',{name:'Example footer links'});
+  await expect(footer.getByText('Example project')).toBeVisible();
+  await expect(page.getByRole('contentinfo')).toHaveCount(1);
+  await page.evaluate(()=>{document.documentElement.style.setProperty('--ad-space-16','20px');document.documentElement.style.setProperty('--ad-space-24','28px');});
+  expect(await footer.evaluate(element=>getComputedStyle(element).gap)).toBe('20px');
+  expect(await footer.evaluate(element=>getComputedStyle(element).paddingInlineStart)).toBe('28px');
+  expect(await footer.evaluate(element=>getComputedStyle(element).flexWrap)).toBe('wrap');
+  await nav.getByRole('link',{name:'Anatomy'}).focus();
+  await page.keyboard.press(tabKey(browserName));
+  await expect(nav.getByRole('link',{name:'Component API'})).toBeFocused();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/footer.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Footer without JavaScript', () => {
+  test.use({javaScriptEnabled:false});
+  test('server-rendered site footer exposes contentinfo and usable links',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/footer-ssr`);
+    const footer=page.getByRole('contentinfo');
+    await expect(footer.getByText('Example project')).toBeVisible();
+    await footer.getByRole('link',{name:'Contact'}).click();
+    await expect(page).toHaveURL(/#contact$/);
+    await reflow(page);
+    await page.goto('/components/navigation-footer/');
+    await expect(page.locator('footer.ad-footer').getByRole('link',{name:'Component API'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

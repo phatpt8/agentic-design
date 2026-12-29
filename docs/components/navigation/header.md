@@ -2,6 +2,10 @@
 
 **Status:** Initial HTML and React web implementation with optional CSS. Vue and native mobile wrappers are not implemented. Accessibility depends on the surrounding page and content.
 
+## Anatomy
+
+A native `header` contains caller-provided branding, navigation, or actions. Its location determines its landmark meaning, keeping the page structure understandable.
+
 ## At a glance
 
 | Question | Decision |

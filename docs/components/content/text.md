@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Vue and native mobile wrappers are not implemented. Accessibility depends on the surrounding content.
 
+## Anatomy
+
+A native text element holds the supplied content. Choose its meaning from the surrounding sentence, so visual styling does not replace semantics.
+
 ## Purpose and semantics
 
 Use Text for ordinary text and short passages. It defaults to an inline `span` and may render a paragraph (`p`), importance (`strong`), emphasis (`em`), or small print (`small`). Select the element for its meaning, not merely its appearance. Use native headings for document structure, a link for navigation, and a button for actions. A paragraph cannot contain another paragraph or other invalid block content.

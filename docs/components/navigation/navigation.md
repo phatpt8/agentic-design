@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and React web implementation. Native iOS and Android adapters require a qualified React Native target and are not yet implemented. Accessibility depends on the surrounding page and links.
 
+## Anatomy
+
+A named `nav` groups ordinary links, often in a list. A clear landmark and meaningful link names help people and tools find their way.
+
 ## At a glance
 
 | Question | Decision |

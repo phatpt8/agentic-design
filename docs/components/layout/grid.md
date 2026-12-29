@@ -2,6 +2,10 @@
 
 **Status:** Initial React and HTML/CSS web implementation. Native and Vue implementations remain future work.
 
+## Anatomy
+
+Grid arranges direct children in responsive columns. Keeping source order meaningful helps reading and keyboard navigation when the layout changes.
+
 ## Purpose
 
 Grid arranges direct children in equal-width columns with a consistent gap. It adapts the number of columns to the viewport while keeping source order meaningful.

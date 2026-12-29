@@ -5,7 +5,7 @@ import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Header, Navigation, Pagination} from '../dist/navigation/index.js';
+import {Header, Footer, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
 
@@ -47,6 +47,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/footer-ssr',()=>{const footer=renderToStaticMarkup(React.createElement(Footer,null,React.createElement('p',null,'Example project'),React.createElement(Navigation,{label:'Footer'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#contact'},'Contact')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer fixture</title><link rel="stylesheet" href="/src/navigation/footer.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body><main><h1>Page content</h1><section id="contact"><h2>Contact</h2></section></main>${footer}</body></html>`;}],
+  ['/src/navigation/footer.css',()=>readFile('src/navigation/footer.css','utf8')],
   ['/media-evaluation/preview.html',()=>readFile('examples/media-evaluation/preview.html','utf8')],
   ['/media-evaluation/fixture.svg',()=>readFile('examples/media-evaluation/fixture.svg')],
   ['/header-ssr',()=>{const header=renderToStaticMarkup(React.createElement(Header,null,React.createElement('a',{href:'#main'},'Example home'),React.createElement(Navigation,{label:'Main'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#main','aria-current':'page'},'Home')),React.createElement('li',null,React.createElement('a',{href:'#about'},'About')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Header fixture</title><link rel="stylesheet" href="/src/navigation/header.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body>${header}<main id="main"><h1>Page content</h1><section id="about"><h2>About</h2></section></main></body></html>`;}],

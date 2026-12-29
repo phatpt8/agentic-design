@@ -2,7 +2,7 @@
 
 **Status:** Category documentation and organization. A category is not a promise that its components exist or are available on every platform.
 
-Use these categories to find the smallest building block for a task. They are informed by the [shadcn.io component catalog](https://www.shadcn.io/ui); Agentic Design defines its own native-first scope and contracts.
+Use these categories to find the smallest building block for a task. Agentic Design defines a native-first scope and clear contracts for each component.
 
 | Category | Purpose |
 | --- | --- |

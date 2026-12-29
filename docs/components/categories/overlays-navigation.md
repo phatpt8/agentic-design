@@ -10,6 +10,7 @@
 ## Components
 
 - [Header](../navigation/header.md)
+- [Footer](../navigation/footer.md)
 - [Navigation](../navigation/navigation.md)
 - [Link](../content/link.md)
 - [Pagination](../navigation/pagination.md)

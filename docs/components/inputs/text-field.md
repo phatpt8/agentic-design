@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `TextField` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix, theme mappings and native-platform adapters remain open.
 
+## Anatomy
+
+A native text-like `input` pairs with a caller-provided label and, when needed, help or error text. Native editing and form behavior give people a predictable starting point.
+
 ## At a glance
 
 | Question | Decision |

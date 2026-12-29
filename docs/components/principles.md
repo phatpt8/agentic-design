@@ -2,6 +2,12 @@
 
 **Status:** Draft. These requirements guide future components and do not assert that implementations already exist.
 
+## Why anatomy matters
+
+A component is easier to use when its parts have clear jobs. We start with familiar platform elements, so people can interact in expected ways and assistive technology can understand the structure. Clear names and relationships also help engineers and AI agents understand how to compose and adapt it.
+
+Each component's Anatomy section explains its structure and the reason behind it. These choices support accessible, human-centered experiences; they do not establish conformance without evaluating the finished interface.
+
 ## Small and composable
 
 - Give each atom one clear responsibility and a clear boundary. Build larger workflows by composing atoms and documented patterns.

@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `Checkbox` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix, theme mappings and native-platform adapters remain open.
 
+## Anatomy
+
+A native checkbox and its associated label express one on-or-off choice. The browser exposes the checked state and supports familiar keyboard interaction.
+
 ## At a glance
 
 | Question | Decision |

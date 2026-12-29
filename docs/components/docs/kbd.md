@@ -4,6 +4,10 @@
 
 Kbd represents user input, such as a keyboard key, using native `kbd`. It describes an instruction; it does not register a shortcut or replace an operable control. Explain platform-specific shortcuts in understandable text and verify them in context.
 
+## Anatomy
+
+A native `kbd` marks text that describes user input. It gives the instruction meaning without pretending to implement a shortcut.
+
 ## API
 
 Import `Kbd` and `KbdProps` from `agentic-design/docs`. `KbdProps` is React's `ComponentPropsWithoutRef<'kbd'>`.
@@ -27,4 +31,4 @@ export function Example() {
 }
 ```
 
-See [shadcn.io Kbd](https://www.shadcn.io/ui/kbd) and [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).
+See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).

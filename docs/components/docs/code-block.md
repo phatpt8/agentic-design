@@ -4,6 +4,10 @@
 
 Code Block presents literal source as `pre` containing `code`. React renders source as text, so markup in it is escaped rather than executed. Preserve whitespace and ensure long lines are readable at narrow widths. When highlighting is requested, the block defaults to a keyboard-focusable region named “Code” so overflow can be scrolled; supply a distinct localized `aria-label` or `aria-labelledby` when needed. For a plain block made scrollable by consumer CSS, provide equivalent keyboard and naming behavior. Highlight color is supplemental and must remain readable against the actual background.
 
+## Anatomy
+
+A `pre` contains literal `code`; optional copy controls sit alongside it. Preserved formatting and text rendering make examples easier to read and reuse safely.
+
 ## API
 
 Import `CodeBlock`, `CodeBlockProps`, `CodeLanguage`, and `CopyLabels` from `agentic-design/docs` after `npm run build`. Native `pre` attributes, events, and the ref are forwarded; `children` and `dangerouslySetInnerHTML` are excluded.
@@ -37,4 +41,4 @@ export function Example() {
 }
 ```
 
-The stylesheet import requires a host build that handles CSS imports. See [shadcn.io Code Block](https://www.shadcn.io/ui/code-block) for the reference and [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).
+The stylesheet import requires a host build that handles CSS imports. See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).

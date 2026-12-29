@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Vue and native mobile wrappers are not implemented. Accessibility depends on the destination and surrounding page.
 
+## Anatomy
+
+A native anchor combines a destination with a meaningful name. It keeps browser navigation, keyboard behavior, and link semantics available.
+
 ## Purpose and semantics
 
 Use a link to navigate to a real URL or fragment; use a button for an action. Provide a clear accessible name that describes the destination. An `href` gives the native anchor its link semantics and browser keyboard behavior. Do not nest interactive elements inside the link or replace navigation with a click handler. Verify the destination exists and preserve a visible focus indicator.

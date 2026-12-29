@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React wrapper available from `agentic-design/inputs`; native HTML is available directly. **Version/owner:** not assigned. This implementation is not evidence of accessibility conformance.
 
+## Anatomy
+
+A native `button` holds the action label and any decorative icon. Browser semantics make activation and form behavior familiar; the caller supplies a clear name and context.
+
 ## At a glance
 
 | Question | Decision |
@@ -119,6 +123,6 @@ Before publishing a Button implementation or generated copyable artifact:
 
 ## Research and open decisions
 
-[W3C Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) informs action semantics, labeling, keyboard behavior and focus. [MDN's button reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button) informs native form behavior. [shadcn/ui](https://ui.shadcn.com/docs/components/button), [Material UI](https://mui.com/material-ui/react-button/), and [Ant Design](https://ant.design/components/button/) provide examples of visual variants, sizes, icons and pending-state APIs; their implementation choices are not assumed to be Agentic Design behavior.
+[W3C Button Pattern](https://www.w3.org/WAI/ARIA/apg/patterns/button/) informs action semantics, labeling, keyboard behavior and focus. [MDN's button reference](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/button) informs native form behavior. Visual variants, sizes, icons and pending states require their own contracts and evaluation.
 
 Decisions still needed for a styled implementation: approved visual and destructive-action variants; exact sizes and tokens; icon-only API; async/loading state and focus policy; target browser and React-version support; Vue/native mappings; ownership, versioning and evidence. Vue, iOS and Android implementations are not available.

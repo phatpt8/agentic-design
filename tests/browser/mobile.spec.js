@@ -231,3 +231,13 @@ test('static media preview reflows on touch screens with enlarged text',async({p
   await expect(page.getByRole('img',{name:'A square with red, green, blue, and white quadrants'})).toBeVisible();
   await noOverflow(page);await scan(page);
 });
+
+test('Footer example wraps and remains usable on touch screens',async({page})=>{
+  await page.goto('/components/navigation-footer/');
+  const footer=page.locator('footer.ad-footer');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(footer.getByText('Example project')).toBeVisible();
+  await footer.getByRole('link',{name:'Component API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

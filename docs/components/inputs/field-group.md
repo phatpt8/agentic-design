@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `FieldGroup` from `agentic-design/inputs`. Native HTML works independently. Vue and native-platform adapters, a browser/assistive-technology support matrix, and component-specific theme mappings are not yet available.
 
+## Anatomy
+
+A `fieldset` contains a visible `legend` and related controls. Keeping the group and its name together helps people and assistive technology understand the relationship.
+
 ## At a glance
 
 | Question | Decision |

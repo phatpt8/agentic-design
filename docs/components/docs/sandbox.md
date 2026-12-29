@@ -6,6 +6,10 @@
 
 **Only supply trusted, reviewed HTML.** An iframe sandbox and a meta Content Security Policy are not a complete isolation boundary for untrusted content: browser support and navigation behavior vary. This component does not sanitize HTML, impose resource limits, or guarantee that no data can leave through every possible browser behavior. A host that needs untrusted or executable previews needs separately designed origin, network, isolation, content-security, and lifecycle controls.
 
+## Anatomy
+
+A titled, sandboxed `iframe` presents trusted HTML; the live composition adds a labeled editor and controls. The boundary and its limits stay explicit.
+
 ## Static Sandbox API
 
 Import `Sandbox` and `SandboxProps` from `agentic-design/docs`. The wrapper fixes `sandbox=""` and `referrerPolicy="no-referrer"`; it does not accept a URL or permission overrides.
@@ -50,4 +54,4 @@ export function Example() {
 }
 ```
 
-The stylesheet import requires a host build that handles CSS imports. Test the actual preview, keyboard behavior, contrast, viewport, and browser security policy. See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering) and the [reference](https://www.shadcn.io/ui/sandbox).
+The stylesheet import requires a host build that handles CSS imports. Test the actual preview, keyboard behavior, contrast, viewport, and browser security policy. See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).

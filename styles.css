@@ -74,7 +74,7 @@ pre:focus-visible { outline-offset: 0; }
 #theme > p:last-child, .preview-caption { color: var(--muted); font-size: .9rem; }
 [role="alert"] { border-left: .25rem solid #a62d2d; padding: .75rem 1rem; background: #fff0ef; color: #681b1b; }
 [role="status"]:not(.status) { color: #174e34; font-weight: 650; }
-footer { color: var(--muted); padding-top: .5rem; font-size: .875rem; }
+footer:not(.ad-footer) { color: var(--muted); padding-top: .5rem; font-size: .875rem; }
 @media (min-width: 55rem) { #interactive-studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 1.25rem; align-items: start; } #interactive-studio > section { margin-top: 0; } }
 @media (max-width: 38rem) { header:not(.ad-header) { align-items: flex-start; flex-direction: column; } header:not(.ad-header) .status { text-align: left; } .heading { align-items: flex-start; flex-direction: column; padding-top: 2rem; } #theme, #configuration, #preview { padding: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; } }

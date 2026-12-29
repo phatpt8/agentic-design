@@ -2,6 +2,10 @@
 
 **Status:** Initial unstyled React web implementation: `Image` from `agentic-design/content`. Native HTML works independently. No images, fallback artwork, Vue wrapper, or native-mobile implementation are bundled. Accessibility depends on the image and its context.
 
+## Anatomy
+
+A native `img` combines a source with explicit alternative text. An empty alternative marks decoration; a useful description communicates meaningful content.
+
 ## At a glance
 
 | Question | Decision |

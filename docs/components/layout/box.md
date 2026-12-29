@@ -2,6 +2,10 @@
 
 **Status:** Initial React and HTML/CSS web implementation. Native and Vue implementations remain future work.
 
+## Anatomy
+
+Box is a neutral wrapper with optional layout utilities. Its element and content are chosen by the caller, so styling does not invent a landmark.
+
 ## Purpose
 
 Box is a neutral, theme-aware wrapper for a region that needs a small set of layout or surface utilities. Use a more specific primitive when its responsibility better matches the task.

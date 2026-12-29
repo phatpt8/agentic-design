@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. An optional React-only [virtualized list](virtual-list.md) is available separately. Other platform implementations are not available.
 
+## Anatomy
+
+A native `ul` or `ol` contains list items in meaningful order. The browser exposes the grouping and whether sequence matters.
+
 ## Purpose and semantics
 
 A List groups related items in meaningful source order. Use an unordered list (`ul`) when order is not meaningful and an ordered list (`ol`) when sequence matters. Direct children must be valid list items. Use a table for genuinely tabular data, not a list that only looks like a table. Lists contain the content supplied by the caller; they do not fetch, sort, filter, paginate, or manage selection.

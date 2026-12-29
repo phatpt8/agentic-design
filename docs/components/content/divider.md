@@ -2,6 +2,10 @@
 
 **Status:** Native HTML and an initial unstyled React web wrapper are available. Other platform implementations are not available.
 
+## Anatomy
+
+A native `hr` marks a thematic break. It provides structure without pretending to be an interactive splitter.
+
 ## Purpose and semantics
 
 Divider renders a native horizontal `<hr>`, representing a thematic break between related sections. It is not a focusable separator or a resizable splitter. Use headings and meaningful content structure as well; do not rely on a line alone to explain relationships. When a line is purely decorative and conveys no thematic break, a CSS border is often preferable; `aria-hidden="true"` is available for a noninteractive decorative rule when appropriate.

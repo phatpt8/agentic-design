@@ -2,6 +2,10 @@
 
 **Status:** Initial React and HTML/CSS web implementation. Native and Vue implementations remain future work.
 
+## Anatomy
+
+Container is a boundary around caller-supplied content, with a maximum width and inline gutters. It supports readable layouts without choosing page semantics for you.
+
 ## Purpose
 
 Container creates a centered boundary for a page or section, with a consistent inline gutter and an optional maximum content width. It does not choose the page's landmarks on the consumer's behalf.

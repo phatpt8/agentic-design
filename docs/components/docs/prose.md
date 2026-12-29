@@ -4,6 +4,10 @@
 
 Prose groups supplied rich text in a neutral `div`. The caller supplies meaningful headings, paragraphs, lists, and links; a generic wrapper does not create a landmark or document outline. React children are not a Markdown parser or HTML sanitizer. Use theme-aware consumer styling and check contrast, zoom, language, and reflow.
 
+## Anatomy
+
+A neutral `div` holds caller-supplied headings, paragraphs, lists, and links. Those children provide the structure rather than the wrapper inventing it.
+
 ## API
 
 Import `Prose` and `ProseProps` from `agentic-design/docs`. `ProseProps` is React's `ComponentPropsWithoutRef<'div'>`; native attributes and events are forwarded.
@@ -27,4 +31,4 @@ export function Example() {
 }
 ```
 
-See [shadcn.io Prose](https://www.shadcn.io/ui/prose) for the richer reference and [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).
+See [shared web rendering](../../foundation/semantic-html.md#shared-web-rendering).
