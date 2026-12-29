@@ -5,6 +5,7 @@ import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
+import {Main} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
@@ -47,6 +48,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/main-ssr',()=>{const main=renderToStaticMarkup(React.createElement(Main,{id:'main-content',tabIndex:-1},React.createElement('h1',null,'Overview'),React.createElement('p',null,'Primary page content.')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Main fixture</title><link rel="stylesheet" href="/src/layout/main.css"></head><body><a href="#main-content">Skip to main content</a><nav aria-label="Main navigation"><a href="#main-content">Overview</a></nav>${main}</body></html>`;}],
+  ['/src/layout/main.css',()=>readFile('src/layout/main.css','utf8')],
   ['/footer-ssr',()=>{const footer=renderToStaticMarkup(React.createElement(Footer,null,React.createElement('p',null,'Example project'),React.createElement(Navigation,{label:'Footer'},React.createElement('ul',null,React.createElement('li',null,React.createElement('a',{href:'#contact'},'Contact')))))); return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Footer fixture</title><link rel="stylesheet" href="/src/navigation/footer.css"><link rel="stylesheet" href="/src/navigation/navigation.css"></head><body><main><h1>Page content</h1><section id="contact"><h2>Contact</h2></section></main>${footer}</body></html>`;}],
   ['/src/navigation/footer.css',()=>readFile('src/navigation/footer.css','utf8')],
   ['/media-evaluation/preview.html',()=>readFile('examples/media-evaluation/preview.html','utf8')],

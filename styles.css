@@ -268,3 +268,7 @@ nav[aria-label="On this page"] a:hover { border-bottom-color: var(--studio-accen
   #interactive-studio > fieldset > label:focus-within { outline-color: Highlight; }
   .studio-brand-mark { forced-color-adjust: auto; }
 }
+
+/* A neutral preview avoids placing a second main landmark in Studio. */
+.main-demo { border: 1px solid var(--line); background: var(--paper); border-radius: .6rem; }
+.main-demo h3 { margin-top: 0; }

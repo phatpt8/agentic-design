@@ -1,6 +1,6 @@
 # Layout components
 
-**Status:** Initial web implementation of Box, Container, Grid, and Stack. See their individual documents for the supported API and limitations.
+**Status:** Initial web implementation of Main, Box, Container, Grid, and Stack. See their individual documents for the supported API and limitations.
 
 ## Purpose
 
@@ -8,12 +8,13 @@ Layout components are reusable building blocks for arranging an interface. A des
 
 A coherent result also depends on typography, content, visual hierarchy, accessibility, and product decisions. Layout primitives provide a consistent starting point and do not guarantee a finished design or accessibility conformance on their own.
 
-For individual specifications, see [Box](layout/box.md), [Container](layout/container.md), [Grid](layout/grid.md), and [Stack](layout/stack.md). Their [shared API rules](layout/README.md) define token keys and responsive behavior.
+For the page landmark, see [Main](layout/main.md). For individual layout specifications, see [Box](layout/box.md), [Container](layout/container.md), [Grid](layout/grid.md), and [Stack](layout/stack.md). Their [shared API rules](layout/README.md) define token keys and responsive behavior.
 
 ## The family
 
 | Component | Responsibility | Use when |
 | --- | --- | --- |
+| **Main** | A page’s native main landmark and optional content boundary. | You need to identify the primary page content and provide a skip-link target. |
 | **Box** | A general-purpose, theme-aware wrapper for a single region. | You need a semantic element with controlled spacing, size, surface, or layout properties. |
 | **Container** | A content boundary with responsive width and horizontal gutters. | You need to constrain and align a page or section's main content. |
 | **Grid** | A responsive arrangement of related items across available space. | You need multiple columns, wrapping, and consistent gaps between items. |

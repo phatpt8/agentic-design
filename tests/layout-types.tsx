@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { Box, Container, Grid, Stack, type Responsive } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, type MainProps, type Responsive } from '../dist/layout/index.js';
 import { FoundationProvider } from '../src/react.js';
 const buttonRef = createRef<HTMLButtonElement>();
 const valid = <Box as="button" type="button" ref={buttonRef} padding={{xs:'4',md:'16'}}>Save</Box>;
@@ -17,3 +17,15 @@ const invalidHref = <Box as="button" href="/" />;
 const invalidColumns = <Grid columns={7} />;
 const themed = <FoundationProvider theme={{spacing:[3,8,12,16,24,32]}}><Box padding="4" /></FoundationProvider>;
 void [valid,grid,stack,container,direction,invalidSpace,noBase,invalidHref,invalidColumns,themed];
+
+const mainRef = createRef<HTMLElement>();
+const mainProps: MainProps = {id:'main-content', tabIndex:-1};
+<Main {...mainProps} ref={mainRef}><h1>Overview</h1></Main>;
+// @ts-expect-error a main ref cannot target an SVG element
+<Main ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error a native main does not have an href
+<Main href="/" />;
+// @ts-expect-error native main semantics must not be overridden
+<Main role="navigation" />;
+// @ts-expect-error use children rather than raw HTML
+<Main dangerouslySetInnerHTML={{__html:'unsafe'}} />;

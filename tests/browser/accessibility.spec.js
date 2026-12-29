@@ -1177,3 +1177,37 @@ test.describe('Footer without JavaScript', () => {
     await reflow(page);
   });
 });
+
+test('Main Studio preview uses theme spacing without adding a landmark',async({page})=>{
+  await page.goto('/components/layout-main/');
+  const sample=page.locator('.main-demo');
+  await expect(page.getByRole('main')).toHaveCount(1);
+  await expect(sample.getByRole('heading',{name:'Overview'})).toBeVisible();
+  await page.evaluate(()=>{document.documentElement.style.setProperty('--ad-space-16','20px');document.documentElement.style.setProperty('--ad-space-24','28px');document.documentElement.style.setProperty('--ad-main-max-width','400px');});
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingInlineStart)).toBe('20px');
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingBlockStart)).toBe('28px');
+  expect(await sample.evaluate(element=>getComputedStyle(element).maxWidth)).toBe('400px');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/layout/main.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Main without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered landmark and skip link work with keyboard',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/main-ssr`);
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await page.keyboard.press(tabKey(browserName));
+    const skip=page.getByRole('link',{name:'Skip to main content'});
+    await expect(skip).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    await expect(page).toHaveURL(/#main-content$/);
+    await reflow(page);
+    await page.goto('/components/layout-main/');
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await expect(page.locator('.main-demo').getByRole('link',{name:'Explore the Main API'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

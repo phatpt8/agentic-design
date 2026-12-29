@@ -1,9 +1,16 @@
 import { createElement, forwardRef } from 'react';
-import type { ComponentPropsWithRef, ElementType, ReactElement, Ref } from 'react';
+import type { ComponentPropsWithRef, ComponentPropsWithoutRef, ElementType, ReactElement, Ref } from 'react';
 import { breakpointNames } from './css.js';
 import type { Breakpoint, Responsive, Space, Radius } from './css.js';
 export { createLayoutCss, defaultBreakpoints } from './css.js';
 export type { Breakpoint, Breakpoints, Responsive, Space, Radius } from './css.js';
+
+export type MainProps = Omit<ComponentPropsWithoutRef<'main'>, 'dangerouslySetInnerHTML' | 'role'> & {role?: never};
+
+/** A native main landmark; callers provide its content and skip-link target. */
+export const Main = forwardRef<HTMLElement, MainProps>(function Main({className, ...props}, ref) {
+  return createElement('main', {...props, ref, className:['ad-main', className].filter(Boolean).join(' ')});
+});
 
 type ElementProps<E extends ElementType, P> = P & { as?: E } & Omit<ComponentPropsWithRef<E>, keyof P | 'as'>;
 type Component<P> = <E extends ElementType = 'div'>(props: ElementProps<E, P>) => ReactElement | null;

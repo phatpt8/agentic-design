@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Box, Container, Grid, Stack, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
 
 test('renders semantic elements, native attributes and responsive tokens without JavaScript', async () => {
   const html = renderToStaticMarkup(React.createElement(Container,{as:'main'},React.createElement(Grid,{as:'ul',columns:{xs:1,md:2},gap:'8'},React.createElement('li',null,React.createElement(Box,{as:'button',type:'button',padding:{xs:'4',md:'16'}},'Save')))));
@@ -33,4 +33,14 @@ test('Vue foundation server output preserves native forms and naming relationshi
   assert.match(html,/<form[^>]*aria-label="Vue server profile"/);
   assert.match(html,/for="server-name"/);
   assert.match(html,/name="profileName"/);
+});
+
+test('Main renders a native landmark and preserves its skip-link target',async()=>{
+  const html=renderToStaticMarkup(React.createElement(React.Fragment,null,
+    React.createElement('a',{href:'#content'},'Skip to main content'),
+    React.createElement(Main,{id:'content',tabIndex:-1,className:'custom'},React.createElement('h1',null,'Overview'))));
+  await assertValidHtml(html,'main.html');
+  assert.match(html,/<a href="#content">/);
+  assert.match(html,/<main id="content" tabindex="-1" class="ad-main custom">/);
+  assert.match(html,/<h1>Overview<\/h1>/);
 });

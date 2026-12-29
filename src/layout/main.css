@@ -1,0 +1,11 @@
+/* Optional responsive sizing for the native main landmark. */
+.ad-main {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--ad-main-max-width, 75rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: var(--ad-space-24, 24px);
+  padding-inline: var(--ad-space-16, 16px);
+  overflow-wrap: anywhere;
+}

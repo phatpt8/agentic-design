@@ -241,3 +241,13 @@ test('Footer example wraps and remains usable on touch screens',async({page})=>{
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Main example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/layout-main/');
+  const sample=page.locator('.main-demo');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(sample.getByRole('heading',{name:'Overview'})).toBeVisible();
+  await sample.getByRole('link',{name:'Explore the Main API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

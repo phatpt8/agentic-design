@@ -44,6 +44,7 @@ Find component families and their current availability in the [category overview
 - [Heading](content/heading.md) — semantic heading levels and theme-aware typography.
 - [Section](content/section.md) — native disclosure and optional theme-aware styling.
 - [Text](content/text.md), [Link](content/link.md), [Badge](content/badge.md), [Icon](content/icon.md), [Divider](content/divider.md), [Avatar](content/avatar.md), [Alert](feedback/alert.md), [Spinner](feedback/spinner.md), [Progress](feedback/progress.md), and [Skeleton](feedback/skeleton.md) — native content and feedback atoms with initial React wrappers.
+- [Main](layout/main.md) — a native main landmark with responsive sizing.
 - [Box](layout/box.md)
 - [Container](layout/container.md)
 - [Grid](layout/grid.md)
