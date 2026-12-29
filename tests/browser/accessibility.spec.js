@@ -1082,3 +1082,40 @@ test.describe('Static media preview without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+test('visual preview follows valid foundation values without losing invalid drafts', async ({page}) => {
+  await page.goto('/');
+  const preview=page.locator('.visual-preview');
+  const sample=page.locator('.visual-preview-card');
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveAttribute('aria-hidden','true');
+  await page.locator('#accent-custom').fill('#234567');
+  expect(await page.locator('.visual-preview-card-swatch').evaluate(element=>getComputedStyle(element).backgroundColor)).toBe('rgb(35, 69, 103)');
+  await page.getByRole('radio',{name:'Spacing',exact:true}).check();
+  await page.locator('#gap').selectOption('24');
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingTop)).toBe('24px');
+  await page.locator('#radius').selectOption('8');
+  expect(await sample.evaluate(element=>getComputedStyle(element).borderTopLeftRadius)).toBe('8px');
+  await page.locator('#gap').selectOption('custom');
+  await page.locator('#gap-custom').fill('99');
+  await expect(page.getByRole('button',{name:'Export CSS',exact:true})).toBeDisabled();
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingTop)).toBe('24px');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Visual preview without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('submitted values update the preview and retain a working export',async({page})=>{
+    await page.goto('/');
+    const group=page.locator('#configuration details').filter({has:page.locator('#gap')});
+    await group.locator('summary').click();
+    await page.locator('#gap').selectOption('24');
+    await page.getByRole('button',{name:'Update values',exact:true}).click();
+    await expect(page.getByRole('status').filter({hasText:'Values updated'})).toBeVisible();
+    const preview=page.locator('.visual-preview-card');
+    await expect(preview).toBeVisible();
+    expect(await preview.evaluate(element=>getComputedStyle(element).paddingTop)).toBe('24px');
+    await expect(page.getByRole('link',{name:'Download tokens JSON'})).toBeVisible();
+    await reflow(page);
+  });
+});

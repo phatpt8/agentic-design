@@ -210,3 +210,61 @@ label, summary, p, li { overflow-wrap: anywhere; }
 .background-demo { padding: var(--ad-space-24, 24px); background-image: linear-gradient(135deg, #dceef4, #d9e8d5); }
 .background-demo-content { background: #fff; color: #202a24; padding: var(--ad-space-16, 16px); }
 .background-demo-content a { color: #004b87; }
+
+/* A focused workbench: settings stay readable beside the visual reference. */
+body { background: color-mix(in srgb, var(--studio-accent) 4%, #f8faf8); }
+.studio-brand { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.studio-brand-mark { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: .45rem; background: var(--deep); color: #fff; font-size: 1.15rem; font-weight: 750; line-height: 1; }
+.studio-brand-divider { color: var(--muted); margin-inline: .2rem; }
+.page { max-width: 90.5rem; }
+nav[aria-label="On this page"] a { text-decoration: none; border-bottom: 2px solid transparent; }
+nav[aria-label="On this page"] a:hover { border-bottom-color: var(--studio-accent); }
+.heading { padding-block: 2.5rem 1.75rem; }
+.heading h1 { font-size: clamp(2.2rem, 4vw, 3.4rem); }
+.section-label, .preview-kicker { color: var(--deep); font-size: .75rem; font-weight: 750; letter-spacing: .1em; text-transform: uppercase; }
+#configuration, #preview { background: var(--paper); border-color: var(--line); box-shadow: 0 8px 26px rgb(22 45 37 / 5%); }
+#configuration > h2, .preview-heading h2 { font-size: clamp(1.35rem, 2vw, 1.65rem); }
+#configuration > p, .preview-heading > p { line-height: 1.5; }
+#interactive-studio { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+#interactive-studio > fieldset { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; border: 0; }
+#interactive-studio > fieldset > legend { padding: 0; margin-bottom: .75rem; font-size: .875rem; }
+#interactive-studio > fieldset > label { display: inline-flex; align-items: center; gap: .4rem; margin: 0; padding: .6rem .8rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; cursor: pointer; }
+#interactive-studio > fieldset > label:has(input:checked) { border-color: var(--deep); background: color-mix(in srgb, var(--studio-accent) 11%, white); box-shadow: inset 0 0 0 1px var(--deep); }
+#interactive-studio > fieldset > label:focus-within { outline: 3px solid #155fd0; outline-offset: 3px; }
+#controls .panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+#controls .panel-title { grid-column: 1 / -1; }
+#controls .panel-title h3 { margin: 0 0 .4rem; }
+#controls .panel-title p { margin: 0 0 .5rem; color: var(--muted); }
+#controls .field { margin: 0; padding: 1rem; border: 1px solid var(--line); border-radius: .55rem; background: color-mix(in srgb, var(--paper) 94%, var(--studio-accent)); }
+#controls .field small { display: inline-block; margin-bottom: .5rem; }
+#theme { margin-top: 1.5rem; }
+.appearance-preview { border: 0; padding: 0; margin: 1.5rem 0 0; }
+.appearance-title { display: flex; justify-content: space-between; align-items: start; gap: 1rem; }
+.preview-kicker { margin: 0 0 .5rem !important; }
+.preview-live { flex: 0 0 auto; color: var(--deep); font-size: .7rem; font-weight: 750; letter-spacing: .08em; }
+.visual-preview { margin-top: 1rem; overflow: hidden; border: 1px solid var(--line); border-radius: .75rem; background: color-mix(in srgb, var(--studio-accent) 13%, #f5faf7); }
+.visual-preview-bar { display: flex; align-items: center; gap: .5rem; padding: .7rem 1rem; border-bottom: 1px solid var(--line); color: var(--deep); font-size: .65rem; font-weight: 750; letter-spacing: .08em; }
+.visual-preview-symbol { display: inline-grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: .25rem; background: var(--studio-accent); color: var(--studio-source-surface); font-size: .85rem; }
+.visual-preview-dots { margin-inline-start: auto; font-size: .5rem; opacity: .7; }
+.visual-preview-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(.75rem, 2vw, 1.5rem); align-items: end; padding: clamp(1rem, 3vw, 2rem); min-height: 14rem; }
+.visual-preview-content { display: grid; gap: .65rem; color: var(--deep); }
+.visual-preview-overline, .visual-preview-card-label { font-size: .62rem; font-weight: 750; letter-spacing: .08em; }
+.visual-preview-content strong { font-size: clamp(1.5rem, 2.5vw, 2.4rem); line-height: 1.05; letter-spacing: -.04em; }
+.visual-preview-content > span:not(.visual-preview-overline):not(.visual-preview-action) { font-size: .8rem; line-height: 1.45; }
+.visual-preview-action { display: flex; justify-content: space-between; gap: .5rem; width: fit-content; padding: .65rem .8rem; margin-top: .5rem; border-radius: .4rem; background: var(--studio-accent); color: var(--studio-source-surface); font-size: .7rem; font-weight: 700; }
+.visual-preview-card { display: grid; gap: .5rem; min-width: 0; padding: var(--studio-preview-gap, 16px); border: 1px solid color-mix(in srgb, var(--studio-source-text) 20%, var(--studio-source-surface)); border-radius: var(--studio-preview-radius, 12px); background: var(--studio-source-surface); color: var(--studio-source-text); box-shadow: var(--studio-preview-shadow, 0 4px 12px rgb(27 43 32 / 8%)); font-size: clamp(.75rem, var(--studio-preview-font, 16px), 1.375rem); line-height: 1.35; }
+.visual-preview-card-swatch { display: block; min-height: 2.8rem; border-radius: .3rem; background: var(--studio-accent); }
+.visual-preview-card-title { font-weight: 750; }
+.visual-preview-card > span:last-child { color: var(--studio-source-muted); font-size: .75em; }
+.appearance-preview ul { margin-block: 1rem; }
+.preview-section { padding-block: 1.25rem; }
+@media (max-width: 48rem) {
+  #controls .panel { grid-template-columns: minmax(0, 1fr); }
+  .visual-preview-body { grid-template-columns: minmax(0, 1fr) minmax(0, .85fr); }
+}
+@media (max-width: 25rem) { .visual-preview-body { grid-template-columns: minmax(0, 1fr); } }
+@media (forced-colors: active) {
+  #interactive-studio > fieldset > label:has(input:checked) { border: 2px solid Highlight; box-shadow: none; }
+  #interactive-studio > fieldset > label:focus-within { outline-color: Highlight; }
+  .studio-brand-mark { forced-color-adjust: auto; }
+}

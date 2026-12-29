@@ -22,6 +22,10 @@ function updatePalette() {
   for (const [property,key] of [['accent','accent'],['source-surface','surface'],['source-text','text'],['source-muted','muted']]) {
     document.documentElement.style.setProperty(`--studio-${property}`, values[key]);
   }
+  const previewTokens = globalThis.AgenticTokens.variables(values);
+  for (const [property,key] of [['preview-gap','--ad-space-base'],['preview-radius','--ad-radius-base'],['preview-font','--ad-font-size-base'],['preview-shadow','--ad-elevation']]) {
+    document.documentElement.style.setProperty(`--studio-${property}`, previewTokens[key]);
+  }
 }
 function showContrast() {
   const markup = contrastReport(values).map(({label,ratio,passes}) =>

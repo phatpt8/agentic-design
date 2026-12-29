@@ -31,7 +31,8 @@ const server = http.createServer(async (req, res) => {
       const result = validateValues(params);
       const values = result.values;
       const html = await readFile(resolve(root, 'index.html'), 'utf8');
-      const palette = values ? `--studio-accent:${values.accent};--studio-source-surface:${values.surface};--studio-source-text:${values.text};--studio-source-muted:${values.muted}` : '';
+      const preview = values ? globalThis.AgenticTokens.variables(values) : {};
+      const palette = values ? `--studio-accent:${values.accent};--studio-source-surface:${values.surface};--studio-source-text:${values.text};--studio-source-muted:${values.muted};--studio-preview-gap:${preview['--ad-space-base']};--studio-preview-radius:${preview['--ad-radius-base']};--studio-preview-font:${preview['--ad-font-size-base']};--studio-preview-shadow:${preview['--ad-elevation']}` : '';
       const parts = renderNoJsParts(values, values ? 'Values updated.' : '', result.errors, values ? undefined : params);
       let rendered = html.replace('<html lang="en">', `<html lang="en"${palette?` style="${palette}"`:''}>`).replace(/<!-- no-js-start -->[\s\S]*?<!-- no-js-end -->/, () => `<!-- no-js-start -->${parts.settings}<!-- no-js-end -->`).replace(/<!-- no-js-output-start -->[\s\S]*?<!-- no-js-output-end -->/, () => `<!-- no-js-output-start -->${parts.preview}<!-- no-js-output-end -->`);
       rendered=rendered.replace(/<title>[^<]*<\/title>/, `<title>${values ? 'Foundation updated' : 'Check foundation values'} · Foundation Studio</title>`);
