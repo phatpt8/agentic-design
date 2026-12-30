@@ -1,0 +1,34 @@
+/* Opt-in styles for native controls; their behavior remains browser-owned. */
+.ad-button, .ad-select {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  min-block-size: 2.75rem;
+  padding: var(--ad-space-8, 8px) var(--ad-space-16, 16px);
+  border: 1px solid var(--ad-color-control-border, var(--ad-color-text, #202a24));
+  border-radius: var(--ad-radius-4, 4px);
+  color: var(--ad-color-control-foreground, var(--ad-color-text, #202a24));
+  background: var(--ad-color-control-background, var(--ad-color-surface, #fff));
+  font: inherit;
+}
+.ad-button { cursor: pointer; }
+.ad-select { appearance: auto; -webkit-appearance: auto; }
+@media (hover: hover) {
+  .ad-button:hover:enabled, .ad-select:hover:enabled {
+    background: var(--ad-color-control-background, var(--ad-color-surface, #fff));
+    box-shadow: var(--ad-control-hover-shadow, var(--ad-shadow-hover, 0 2px 6px rgba(0,0,0,.2)));
+  }
+}
+.ad-button:active:enabled { box-shadow: inset 0 0 0 1px currentColor; transform: none; }
+.ad-button:focus-visible, .ad-select:focus-visible {
+  outline: var(--ad-control-focus-outline, var(--ad-outline-focus, 2px solid #005fcc));
+  outline-offset: 2px;
+}
+.ad-button:disabled, .ad-select:disabled {
+  cursor: not-allowed;
+  border-style: dashed;
+  opacity: 1;
+}
+@media (forced-colors: active) {
+  .ad-button:focus-visible, .ad-select:focus-visible { outline: 2px solid Highlight; }
+  .ad-button:disabled, .ad-select:disabled { color: GrayText; border-color: GrayText; }
+}

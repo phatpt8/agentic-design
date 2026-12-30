@@ -52,3 +52,15 @@ test('report and provider variables share safe normalized colors', () => {
   }
   assert.ok(Object.isFrozen(tokens));
 });
+
+
+test('control semantic aliases are exported with defaults and custom foundation values',()=>{
+  const variables=tokens.variables({surface:'#123456',text:'#ffffff'});
+  assert.equal(variables['--ad-color-control-background'],'var(--ad-color-surface)');
+  assert.equal(variables['--ad-color-control-foreground'],'var(--ad-color-text)');
+  assert.equal(variables['--ad-color-control-border'],'var(--ad-color-text)');
+  assert.equal(variables['--ad-control-focus-outline'],'var(--ad-outline-focus)');
+  assert.equal(variables['--ad-control-hover-shadow'],'var(--ad-shadow-hover)');
+  assert.match(tokens.css({surface:'#123456',text:'#ffffff'}),/--ad-color-control-background:/);
+  assert.match(tokens.css({surface:'#123456',text:'#ffffff'}),/--ad-color-surface: #123456/);
+});

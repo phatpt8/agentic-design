@@ -1,6 +1,6 @@
 # Button
 
-**Status:** Initial unstyled React wrapper available from `agentic-design/inputs`; native HTML is available directly. **Version/owner:** not assigned. This implementation is not evidence of accessibility conformance.
+**Status:** Native React wrapper and optional themeable CSS available from `agentic-design/inputs`; native HTML is available directly. **Version/owner:** not assigned. This implementation is not evidence of accessibility conformance.
 
 ## Anatomy
 
@@ -13,7 +13,7 @@ A native `button` holds the action label and any decorative icon. Browser semant
 | What does it do? | Starts an action such as saving, deleting, opening a dialog, or submitting a form. |
 | What is the web element? | Native `<button>`; use an `<a href>` when the primary purpose is navigation. |
 | What does a person need? | A clear action name, an operable control, visible focus, and feedback when the action needs it. |
-| What is available today? | Native HTML and an unstyled React wrapper are available. No Button stylesheet, visual variants, or generator is supplied. |
+| What is available today? | Native HTML and a React wrapper with optional themeable CSS are available. No visual variants or generator are supplied. |
 | Initial implementation target | Modern desktop and mobile web; HTML/CSS and React with strict TypeScript. Browser versions and support evidence are not yet established. |
 | Other targets | Vue, iOS, Android, and other profiles need separate implementations and evaluation. Do not equate mobile web with a native app. |
 
@@ -32,7 +32,7 @@ Do not nest links, buttons, inputs, or other interactive descendants inside a bu
 
 ## Component API
 
-For plain HTML, use native `<button>` attributes. The optional React wrapper is exported from `agentic-design/inputs` after `npm run build`; its `ButtonProps` is React's `ComponentPropsWithoutRef<'button'>` and its ref is an `HTMLButtonElement`. It has no styling or JavaScript behavior of its own.
+For plain HTML, use native `<button>` attributes. The optional React wrapper is exported from `agentic-design/inputs` after `npm run build`; its `ButtonProps` is React's `ComponentPropsWithoutRef<'button'>` and its ref is an `HTMLButtonElement`. It adds the `ad-button` class and has no JavaScript behavior of its own. Import `agentic-design/controls.css` to opt into styling.
 
 | Prop | Type and default | Meaning |
 | --- | --- | --- |
@@ -42,12 +42,13 @@ For plain HTML, use native `<button>` attributes. The optional React wrapper is 
 | `name`, `value`, `form` and form overrides | Native React button attributes | Preserve form association and submitter behavior. |
 | `onClick` and other native events | React native event handlers | Forwarded without additional keyboard handlers. |
 | `ref` | `Ref<HTMLButtonElement>` | Points to the actual button. |
-| `aria-*`, `className`, `style` and other native attributes | React native button attributes | Forwarded to the element; name and visual styling remain the consumer's responsibility. |
+| `aria-*`, `className`, `style` and other native attributes | React native button attributes | Forwarded to the element; the class is merged with `ad-button`. The consumer supplies the name. |
 
-`variant`, `size`, and `loading` are not implemented. Use native HTML and CSS or consumer styling when needed; check focus, contrast and target size in context. Native `disabled` and disabled fieldsets retain browser behavior.
+`variant`, `size`, and `loading` are not implemented. Use the optional stylesheet or consumer styling when needed; check focus, contrast and target size in context. Native `disabled` and disabled fieldsets retain browser behavior.
 
 ```tsx
 import { Button } from 'agentic-design/inputs';
+import 'agentic-design/controls.css';
 
 export function SaveButton() {
   return <Button type="submit">Save changes</Button>;
@@ -73,17 +74,9 @@ Do not invent keyboard handling for a native button or fire the action twice by 
 
 ## Theme and responsive layout
 
-Use theme-provided component or semantic roles rather than hardcoding product colors. The following are **required roles to resolve during implementation**, not currently exported token names or approved values:
+Import `agentic-design/controls.css` or include the stylesheet with raw HTML. Without it, native browser styling remains. The optional styling uses `--ad-color-control-background`, `--ad-color-control-foreground`, and `--ad-color-control-border`, plus `--ad-control-focus-outline` and `--ad-control-hover-shadow`. These exported semantic aliases derive from the foundation surface, text, focus and hover values; applications can override them for their theme. Spacing uses `--ad-space-8` and `--ad-space-16`, and the corner uses `--ad-radius-4`. Without exported variables, the stylesheet supplies fallback values. See [tokens](../foundation/tokens.md) for aliases and contrast considerations.
 
-| Role | Required decision |
-| --- | --- |
-| Foreground, background, and boundary | Per variant and state; define fallback values and contrast against actual adjacent surfaces. |
-| Focus indicator | Visible outline and offset, including forced-colors treatment; the existing theme focus outline is a starting point, not proof of contrast. |
-| Spacing, radius, typography, and icon gap | Map to existing foundation tokens where suitable; define size and text-scaling behavior without fixed-height clipping. |
-| Hover, active, and disabled treatment | Define distinct visible feedback without making state depend only on color or motion. |
-| Motion | Respect reduced-motion preferences; motion is optional and never conveys essential state alone. |
-
-The current foundation exposes `--ad-color-primary`, `--ad-color-surface`, `--ad-color-text`, `--ad-space-*`, `--ad-radius-*`, and `--ad-outline-focus`; it does not yet expose a complete Button foreground/background/state token set. An implementation must specify and test each actual fallback and state pairing instead of assuming those variables alone are sufficient. See [tokens](../foundation/tokens.md), [default theme](../foundation/default-theme.md), and [interaction states](../foundation/interaction-states.md).
+The native disabled state uses a dashed border and remains disabled for mouse, touch and keyboard. Hover and pressed effects are supplemental; the focus outline remains visible and uses a system color in forced-colors mode. No animation or fixed height is imposed. Consumers must verify actual text, border and focus contrast, particularly when overriding tokens or changing adjacent surfaces.
 
 Allow the label to grow or wrap without clipping; use logical spacing for RTL and avoid reordering focusable controls with CSS. At narrow widths, allow action groups to wrap or stack in meaningful source order. Target sizes should be comfortable for touch and satisfy [WCAG 2.2 target-size requirements](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum), including their exceptions; a 24 × 24 CSS-pixel minimum is not automatically satisfied by a 24px bounding box with rounded or clipped corners. An initial project target of 44 × 44 CSS pixels is recommended where practical; native platform guidance may differ.
 
@@ -97,7 +90,7 @@ These are standalone native HTML examples. A submit button works without JavaScr
 <form action="/profile" method="post">
   <label for="display-name">Display name</label>
   <input id="display-name" name="displayName" required>
-  <button type="submit">Save changes</button>
+  <button class="ad-button" type="submit">Save changes</button>
 </form>
 ```
 
@@ -114,12 +107,12 @@ Use a meaningful icon appropriate to the product; a text label is preferable whe
 
 Before publishing a Button implementation or generated copyable artifact:
 
-- [ ] Document target, versions, dependency and stylesheet setup, exported API, token fallbacks, and what is not supported. Compile strict TypeScript consumers, including native attributes, a button ref, and expected invalid props.
-- [ ] Verify `type="button"` does not submit a form; `type="submit"`, form association, submitter name/value and overrides work as documented. Verify native `disabled` including disabled fieldsets, and distinguish it from `aria-disabled`.
-- [ ] Verify accessible name, visible label, decorative/icon-only cases, keyboard and touch activation, focus visibility and context-appropriate focus after actions. Do not add a duplicate keyboard handler.
-- [ ] Check states, actual text and non-text contrast, target geometry, long localized labels, zoom/text resizing, RTL, forced colors, and reduced motion in supported environments.
-- [ ] Verify native form behavior without JavaScript, and document which actions require client code or a server. If asynchronous behavior is introduced, test duplicate prevention, status, focus, errors and recovery across all submission paths.
-- [ ] Record tested artifact identity, browsers, operating systems and assistive technologies, actual results, known gaps, owner and retest triggers in the [accessibility maintenance evidence template](../accessibility/maintenance.md#evidence-and-defect-templates). Do not infer WCAG conformance from automated checks or from the component alone.
+- Document target, versions, dependency and stylesheet setup, exported API, token fallbacks, and what is not supported. Compile strict TypeScript consumers, including native attributes, a button ref, and expected invalid props.
+- Verify `type="button"` does not submit a form; `type="submit"`, form association, submitter name/value and overrides work as documented. Verify native `disabled` including disabled fieldsets, and distinguish it from `aria-disabled`.
+- Verify accessible name, visible label, decorative/icon-only cases, keyboard and touch activation, focus visibility and context-appropriate focus after actions. Do not add a duplicate keyboard handler.
+- Check states, actual text and non-text contrast, target geometry, long localized labels, zoom/text resizing, RTL, forced colors, and reduced motion in supported environments.
+- Verify native form behavior without JavaScript, and document which actions require client code or a server. If asynchronous behavior is introduced, test duplicate prevention, status, focus, errors and recovery across all submission paths.
+- Record tested artifact identity, browsers, operating systems and assistive technologies, actual results, known gaps, owner and retest triggers in the [accessibility maintenance evidence template](../accessibility/maintenance.md#evidence-and-defect-templates). Do not infer WCAG conformance from automated checks or from the component alone.
 
 ## Research and open decisions
 

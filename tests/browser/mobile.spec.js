@@ -314,6 +314,17 @@ test('Skip Link example remains usable at enlarged text on touch screens',async(
   await noOverflow(page);await scan(page);
 });
 
+test('themeable controls remain readable and usable with enlarged text',async({page})=>{
+  await page.goto('/components/inputs-select/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  const select=page.getByLabel('Report format',{exact:true});
+  await select.selectOption('html');
+  await expect(select).toHaveValue('html');
+  await expect(page.getByRole('button',{name:'Apply'})).toBeVisible();
+  await noOverflow(page);await scan(page);
+});
+
+
 test('Breadcrumbs wrap and remain usable with enlarged text on touch screens',async({page})=>{
   await page.goto('/components/navigation-breadcrumbs/');
   const nav=page.getByRole('navigation',{name:'Example breadcrumb'});

@@ -13,6 +13,8 @@ test('standalone Studio downloads retain accessible default text pairs',async()=
   for(const name of ['foundation.css','agentic-theme.css']) {
     const link=html.match(new RegExp(`download="${name.replaceAll('.','\\.')}" href="data:text/css;charset=utf-8,([^"]+)"`));
     assert.ok(link,`${name} exists`);
-    assert.match(decodeURIComponent(link[1]),new RegExp(`--ad-color-text-muted: ${exported.muted}`));
+    const css=decodeURIComponent(link[1]);
+    assert.match(css,new RegExp(`--ad-color-text-muted: ${exported.muted}`));
+    for (const token of ['--ad-color-control-background','--ad-color-control-foreground','--ad-color-control-border','--ad-control-focus-outline','--ad-control-hover-shadow']) assert.ok(css.includes(token),`${name} exports ${token}`);
   }
 });

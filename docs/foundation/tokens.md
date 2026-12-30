@@ -101,3 +101,10 @@ A future shared-model validator should surface defaults and diagnostics explicit
 ## Reviewing consumer adoption
 
 Use the [advisory token drift guide](../agents/token-drift.md) to locate candidate literal CSS colors and review them in context. A consumer may introduce semantic roles that reference the current `--ad-*` foundation variables, but the provider does not yet generate a complete semantic alias layer. Preserve intentional artwork palettes and fallbacks, and validate actual contrast and behavior before and after changes.
+
+
+## Web control semantic aliases
+
+The web foundation CSS output exports `--ad-color-control-background` (alias of `--ad-color-surface`), `--ad-color-control-foreground` and `--ad-color-control-border` (aliases of `--ad-color-text`), `--ad-control-focus-outline` (alias of `--ad-outline-focus`), and `--ad-control-hover-shadow` (alias of `--ad-shadow-hover`). Button and Select's optional `agentic-design/controls.css` consumes these along with the spacing and radius scales. Override the aliases at the same theme scope as the source tokens, or closer to the controls. JSON snapshots retain the existing foundation values; these aliases are derived in the CSS output and provider variables rather than separately configurable Studio fields.
+
+Default enabled foreground and border share the foundation text color against the control surface; validate their actual contrast, the control boundary against adjacent surfaces, and focus visibility in each theme. Customization may fail contrast even when default values pass. Disabled uses native `disabled`, a dashed boundary and system colors in forced-colors mode; do not rely on color alone to communicate why an action is unavailable. These aliases do not claim a complete state or component token system.

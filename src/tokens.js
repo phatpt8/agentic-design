@@ -56,7 +56,9 @@
   function variables(input, theme) {
     const v = normalize(input);
     const configuredTheme = normalizeTheme(theme);
-    return {'--ad-color-primary':v.accent,'--ad-color-surface':v.surface,'--ad-color-text':v.text,'--ad-color-text-muted':v.muted,'--ad-space-base':`${v.gap}px`,'--ad-radius-base':`${v.radius}px`,'--ad-elevation':shadows[v.elevation],'--ad-blur-base':`${v.blur}px`,'--ad-font-size-base':`${v.fontScale}px`,'--ad-motion-duration':`${v.duration}ms`,
+    return {'--ad-color-primary':v.accent,'--ad-color-surface':v.surface,'--ad-color-text':v.text,'--ad-color-text-muted':v.muted,
+      '--ad-color-control-background':'var(--ad-color-surface)', '--ad-color-control-foreground':'var(--ad-color-text)', '--ad-color-control-border':'var(--ad-color-text)',
+      '--ad-control-focus-outline':'var(--ad-outline-focus)', '--ad-control-hover-shadow':'var(--ad-shadow-hover)','--ad-space-base':`${v.gap}px`,'--ad-radius-base':`${v.radius}px`,'--ad-elevation':shadows[v.elevation],'--ad-blur-base':`${v.blur}px`,'--ad-font-size-base':`${v.fontScale}px`,'--ad-motion-duration':`${v.duration}ms`,
       ...Object.fromEntries(defaultTheme.spacing.map((n,i) => [`--ad-space-${n}`, `${configuredTheme.spacing[i]}px`])),
       ...Object.fromEntries(defaultTheme.radius.map((n,i) => [`--ad-radius-${n}`, `${configuredTheme.radius[i]}px`])),
       ...Object.fromEntries(Object.entries(configuredTheme.zIndex).map(([name,value]) => [`--ad-z-${name}`, String(value)])),
