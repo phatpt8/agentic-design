@@ -38,6 +38,7 @@ Find component families and their current availability in the [category overview
 - [List](collections/list.md), [List Item](collections/list-item.md), [Table](collections/table.md), and [Pagination](navigation/pagination.md) — native data display and page navigation. An [optional virtualized list](collections/virtual-list.md) has separate accessibility and performance limits.
 - [Footer](navigation/footer.md) — a responsive native footer for supporting information and navigation.
 - [Header](navigation/header.md) — a responsive native header for branding and navigation.
+- [Skip Link](navigation/skip-link.md) — a native in-page link that bypasses repeated content.
 - [Navigation](navigation/navigation.md) — a labelled navigation landmark for links.
 - [Background](content/background.md) — a theme-aware decorative surface.
 - [Card](content/card.md) — a theme-aware surface for related content.

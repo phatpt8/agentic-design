@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Pagination, Navigation, Header, Footer} from '../dist/navigation/index.js';
+import {Pagination, Navigation, Header, Footer, SkipLink} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {assertValidHtml} from './html-validation.js';
 import {readFile} from 'node:fs/promises';
@@ -83,4 +83,12 @@ test('Footer renders a native footer and preserves its navigation links', async(
   assert.match(html,/<footer id="site-footer" class="ad-footer custom">/);
   assert.match(html,/<nav aria-label="Footer"/);
   assert.match(html,/href="\/about\/"/);
+});
+
+
+test('SkipLink renders a native in-page anchor and rejects invalid destinations',async()=>{
+  const html=renderToStaticMarkup(React.createElement(React.Fragment,null,React.createElement(SkipLink,{href:'#main-content',className:'custom'},'Skip to main content'),React.createElement('main',{id:'main-content',tabIndex:-1},React.createElement('h1',null,'Welcome'))));
+  await assertValidHtml(html,'skip-link.html');
+  assert.match(html,/<a href="#main-content" class="ad-skip-link custom">Skip to main content<\/a>/);
+  for(const href of ['', '#', '/page', '#bad id', '#one#two']) assert.throws(()=>renderToStaticMarkup(React.createElement(SkipLink,{href},'Skip')),TypeError);
 });

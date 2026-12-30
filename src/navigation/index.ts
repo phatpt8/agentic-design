@@ -1,6 +1,19 @@
 import {createElement, forwardRef} from 'react';
 import type {ComponentPropsWithoutRef, ReactNode} from 'react';
 
+export type SkipLinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href' | 'children' | 'role' | 'dangerouslySetInnerHTML'> & {
+  /** A fragment pointing to an existing target in this document. */
+  href: `#${string}`;
+  children: ReactNode;
+  role?: never;
+};
+
+/** A native in-page link to bypass repeated content. */
+export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function SkipLink({href, className, ...props}, ref) {
+  if (typeof href !== 'string' || !/^#[^\s#]+$/u.test(href)) throw new TypeError('SkipLink requires a non-empty fragment href');
+  return createElement('a', {...props, href, ref, className:['ad-skip-link', className].filter(Boolean).join(' ')});
+});
+
 export type HeaderProps = Omit<ComponentPropsWithoutRef<'header'>, 'dangerouslySetInnerHTML'>;
 
 /** A native header; callers provide branding, navigation and actions. */

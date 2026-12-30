@@ -1,0 +1,9 @@
+/* Optional spacing and focus indicator; the link remains visible. */
+.ad-skip-link {
+  display: inline-block;
+  padding: var(--ad-space-8, 8px);
+}
+.ad-skip-link:focus-visible {
+  outline: var(--ad-outline-focus, 2px solid #005fcc);
+  outline-offset: 2px;
+}

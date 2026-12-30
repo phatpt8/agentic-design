@@ -305,3 +305,11 @@ test('Aside example reflows with enlarged text on touch screens',async({page})=>
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Skip Link example remains usable at enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/navigation-skip-link/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await page.getByRole('link',{name:'Skip to example content'}).tap();
+  await expect(page.locator('#skip-demo-target')).toBeFocused();
+  await noOverflow(page);await scan(page);
+});

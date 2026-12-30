@@ -1,8 +1,8 @@
 import {createRef} from 'react';
 import {List, ListItem, Table} from 'agentic-design/collections';
 import type {ListProps, ListItemProps, TableProps} from 'agentic-design/collections';
-import {Pagination, Navigation, Header, Footer} from 'agentic-design/navigation';
-import type {PaginationProps, NavigationProps, HeaderProps, FooterProps} from 'agentic-design/navigation';
+import {Pagination, Navigation, Header, Footer, SkipLink} from 'agentic-design/navigation';
+import type {PaginationProps, NavigationProps, HeaderProps, FooterProps, SkipLinkProps} from 'agentic-design/navigation';
 import type {VirtualListProps} from 'agentic-design/virtualized';
 import {VirtualList} from 'agentic-design/virtualized';
 
@@ -73,3 +73,14 @@ const footerProps: FooterProps = {id:'site-footer',children:'Example'};
 <Footer href="/" />;
 // @ts-expect-error use children rather than raw HTML
 <Footer dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const skipProps: SkipLinkProps = {href:'#main-content',children:'Skip to main content'};
+<SkipLink {...skipProps} ref={createRef<HTMLAnchorElement>()} />;
+// @ts-expect-error a fragment destination is required
+<SkipLink>Skip</SkipLink>;
+// @ts-expect-error the destination must be an in-page fragment
+<SkipLink href="/other">Skip</SkipLink>;
+// @ts-expect-error native semantics cannot be replaced
+<SkipLink href="#main" role="button">Skip</SkipLink>;
+// @ts-expect-error the ref targets a native anchor
+<SkipLink href="#main" ref={createRef<HTMLButtonElement>()}>Skip</SkipLink>;

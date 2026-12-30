@@ -1341,3 +1341,29 @@ test.describe('Aside without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+test.describe('Skip Link without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('keyboard activation moves focus past navigation and resumes in main',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/skip-link-ssr`);
+    await page.keyboard.press(tabKey(browserName));
+    const link=page.getByRole('link',{name:'Skip to main content'});
+    await expect(link).toBeFocused();
+    await expect(link).toBeVisible();
+    expect(await link.evaluate(element=>getComputedStyle(element).outlineStyle)).not.toBe('none');
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('main')).toBeFocused();
+    await page.keyboard.press(tabKey(browserName));
+    await expect(page.getByRole('link',{name:'Next link'})).toBeFocused();
+    await reflow(page);
+  });
+});
+
+test('Skip Link Studio example and prompt are available',async({page})=>{
+  await page.goto('/components/navigation-skip-link/');
+  await page.getByRole('link',{name:'Skip to example content'}).click();
+  await expect(page.locator('#skip-demo-target')).toBeFocused();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/skip-link.md');
+  await reflow(page);await scan(page);
+});
