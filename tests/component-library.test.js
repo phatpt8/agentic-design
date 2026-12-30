@@ -38,8 +38,8 @@ test('catalog derives component pages from current category documents',async()=>
   const formPage=renderComponentLibrary(catalog,'inputs-form');
   assert.match(formPage,/docs\/design-patterns\/secure-form\.md/);
   const page=renderComponentLibrary(catalog,'content-section');
-  const versions=[...page.matchAll(/(?:styles\.css|aside\.css|content-section\.css|section\.css|heading\.css|card\.css|background\.css|navigation\.css|skip-link\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
-  assert.equal(versions.length,14);
+  const versions=[...page.matchAll(/(?:styles\.css|controls\.css|aside\.css|content-section\.css|section\.css|heading\.css|card\.css|background\.css|navigation\.css|skip-link\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
+  assert.equal(versions.length,15);
   assert.equal(new Set(versions).size,1);
   assert.equal(renderComponentLibrary(catalog,'not-a-component'),null);
 });

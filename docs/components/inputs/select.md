@@ -1,6 +1,6 @@
 # Select
 
-**Status:** Initial unstyled React web implementation: `Select` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix, theme mappings and native-platform adapters remain open.
+**Status:** Native React web implementation with optional themeable CSS: `Select` from `agentic-design/inputs`. Native HTML works independently. Owner, version, comprehensive support matrix and native-platform adapters remain open.
 
 ## Anatomy
 
@@ -22,12 +22,12 @@ Give the select a visible `<label>` and meaningful option labels; provide an exp
 
 Make the initial selection deliberate. HTML `selected` marks a default option; React uncontrolled JSX uses `defaultValue` on `<select>`, not `selected` on `<option>`. For a required unanswered state, a single-select can use a first option with `value=""`, and `required` makes that placeholder invalid until a valid nonempty option is selected. If the placeholder is disabled, users generally cannot return to it after making a selection; choose this behavior intentionally. Server validation still applies. `readonly` is not a native select state; use `disabled` only when unavailable and account for its omission from form data.
 
-Keep native selection, focus and keyboard behavior; browser and operating-system menus can differ. Do not replace the select with a custom popup or duplicate its ARIA role and keys in this initial scope. Preserve `id`, `name`, `required`, `disabled`, form association, native events, descriptions and `HTMLSelectElement` ref in a future implementation. Follow the [shared input rules](README.md) for errors, labels, validation, accessibility and theming.
+Keep native selection, focus and keyboard behavior; browser and operating-system menus can differ. Do not replace the select with a custom popup or duplicate its ARIA role and keys in this initial scope. The implementation forwards `id`, `name`, `required`, `disabled`, form association, native events, descriptions and the `HTMLSelectElement` ref. Follow the [shared input rules](README.md) for errors, labels, validation, accessibility and theming.
 
 
 ## React component API
 
-Import `Select` and its exported `SelectProps` type from `agentic-design/inputs` after `npm run build`. The unstyled wrapper forwards native React attributes, events, and an `HTMLSelectElement` ref. See [shared API and rendering conventions](README.md#shared-api-and-rendering-conventions).
+Import `Select` and its exported `SelectProps` type from `agentic-design/inputs` after `npm run build`. The wrapper adds `ad-select` and forwards native React attributes, events, and an `HTMLSelectElement` ref. Import `agentic-design/controls.css` for optional styling. See [shared API and rendering conventions](README.md#shared-api-and-rendering-conventions).
 
 | Prop | Type and default | Contract |
 | --- | --- | --- |
@@ -37,11 +37,17 @@ Import `Select` and its exported `SelectProps` type from `agentic-design/inputs`
 | `multiple`, `size` | `false`, `1`; optional | Single-select only; multiple selection is not supported. |
 | `required`, `disabled`, `onChange`, `aria-*` | Native React select attributes | Forwarded. |
 
+## Theme and responsive behavior
+
+The optional `agentic-design/controls.css` stylesheet uses shared `--ad-color-control-background`, `--ad-color-control-foreground`, `--ad-color-control-border`, `--ad-control-focus-outline`, and `--ad-control-hover-shadow` semantic aliases, with `--ad-space-8`, `--ad-space-16`, and `--ad-radius-4`. See [tokens](../../foundation/tokens.md). The platform draws the native select arrow and option menu; their appearance varies by browser and operating system. Disabled controls retain native behavior and use a dashed boundary. Without the stylesheet, native browser styling applies.
+
+The control can shrink with its container and does not impose a fixed height. Verify labels, focus and actual contrast in the chosen theme, including forced colors and native picker behavior on target devices. The stylesheet and browser-native selection require no JavaScript.
+
 ## Native HTML example
 
 ```html
 <label for="contact-method">Contact method (required)</label>
-<select id="contact-method" name="contactMethod" required>
+<select class="ad-select" id="contact-method" name="contactMethod" required>
   <option value="" selected>Choose a contact method</option>
   <option value="email">Email</option>
   <option value="phone">Phone</option>
@@ -54,6 +60,7 @@ In a working form, the empty initial option requires a choice. Selection, native
 
 ```tsx
 import { Select } from 'agentic-design/inputs';
+import 'agentic-design/controls.css';
 
 export function FormatSelect() {
   return (

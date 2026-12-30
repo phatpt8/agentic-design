@@ -9,7 +9,7 @@ import {Main, ContentSection, Aside} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination, SkipLink} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
-import {Form, TextField, Button} from '../dist/inputs/index.js';
+import {Form, TextField, Button, Select} from '../dist/inputs/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
 const formBundle = await build({entryPoints:['tests/fixtures/form.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -50,6 +50,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/themed-controls-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Controls'),React.createElement('form',{action:'/themed-controls-ssr',method:'get'},React.createElement('label',{htmlFor:'format'},'Format'),React.createElement(Select,{id:'format',name:'format',required:true,defaultValue:''},React.createElement('option',{value:''},'Choose one'),React.createElement('option',{value:'text'},'Text'),React.createElement('option',{value:'html'},'HTML')),React.createElement(Button,{type:'reset'},'Reset'),React.createElement(Button,{type:'submit',name:'action',value:'save'},'Save'),React.createElement(Button,{disabled:true},'Unavailable'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Controls fixture</title><link rel="stylesheet" href="/src/inputs/controls.css"></head><body>${content}</body></html>`;}],
+  ['/src/inputs/controls.css',()=>readFile('src/inputs/controls.css','utf8')],
   ['/skip-link-ssr',()=>{const content=renderToStaticMarkup(React.createElement(React.Fragment,null,React.createElement(SkipLink,{href:'#main-content'},'Skip to main content'),React.createElement('header',null,React.createElement('nav',{'aria-label':'Site'},React.createElement('a',{href:'#main-content'},'Navigation link'))),React.createElement('main',{id:'main-content',tabIndex:-1},React.createElement('h1',null,'Welcome'),React.createElement('a',{href:'#main-content'},'Next link'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Skip Link fixture</title><link rel="stylesheet" href="/src/navigation/skip-link.css"></head><body>${content}</body></html>`;}],
   ['/src/navigation/skip-link.css',()=>readFile('src/navigation/skip-link.css','utf8')],
   ['/aside-ssr',()=>{const content=renderToStaticMarkup(React.createElement(React.Fragment,null,React.createElement('main',null,React.createElement('h1',null,'Overview')),React.createElement(Aside,{'aria-labelledby':'resources-title'},React.createElement('h2',{id:'resources-title'},'Related resources'),React.createElement('a',{href:'#resources-title'},'Browse resources'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aside fixture</title><link rel="stylesheet" href="/src/layout/aside.css"></head><body>${content}</body></html>`;}],

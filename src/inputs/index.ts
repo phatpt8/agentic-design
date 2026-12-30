@@ -47,13 +47,13 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
 export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(props, ref) {
   return createElement('input', { ...props, type: 'radio', ref });
 });
-export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(props, ref) {
-  return createElement('select', { ...props, ref });
+export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select({className, ...props}, ref) {
+  return createElement('select', { ...props, className: ['ad-select', className].filter(Boolean).join(' '), ref });
 });
 
 /** Defaults to a non-submitting button; use type="submit" for form submission. */
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ type = 'button', ...props }, ref) {
-  return createElement('button', { ...props, type, ref });
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ type = 'button', className, ...props }, ref) {
+  return createElement('button', { ...props, type, className: ['ad-button', className].filter(Boolean).join(' '), ref });
 });
 export const Label = forwardRef<HTMLLabelElement, LabelProps>(function Label(props, ref) {
   return createElement('label', { ...props, ref });

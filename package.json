@@ -30,6 +30,7 @@
       "import": "./dist/layout/index.js"
     },
     "./layout.css": "./dist/layout.css",
+    "./controls.css": "./src/inputs/controls.css",
     "./inputs": {
       "types": "./dist/inputs/index.d.ts",
       "import": "./dist/inputs/index.js"

@@ -1367,3 +1367,60 @@ test('Skip Link Studio example and prompt are available',async({page})=>{
   await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/skip-link.md');
   await reflow(page);await scan(page);
 });
+
+test('themeable controls use shared semantic tokens and preserve visible focus',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/themed-controls-ssr`);
+  const select=page.getByLabel('Format');
+  const button=page.getByRole('button',{name:'Save'});
+  await page.evaluate(()=>{
+    document.documentElement.style.setProperty('--ad-color-control-background','#123456');
+    document.documentElement.style.setProperty('--ad-color-control-foreground','#ffffff');
+    document.documentElement.style.setProperty('--ad-color-control-border','#ffffff');
+    document.documentElement.style.setProperty('--ad-control-focus-outline','3px solid rgb(255, 255, 0)');
+  });
+  for(const control of [select,button]) {
+    expect(await control.evaluate(el=>getComputedStyle(el).backgroundColor)).toBe('rgb(18, 52, 86)');
+    expect(await control.evaluate(el=>getComputedStyle(el).color)).toBe('rgb(255, 255, 255)');
+  }
+  await select.focus();
+  expect(await select.evaluate(el=>getComputedStyle(el).outlineWidth)).toBe('3px');
+  await page.emulateMedia({forcedColors:'active'});
+  expect(await select.evaluate(el=>getComputedStyle(el).outlineStyle)).toBe('solid');
+  await page.emulateMedia({forcedColors:'none'});
+  await page.goto('/components/inputs-select/');
+  await expect(page.getByLabel('Report format',{exact:true})).toBeVisible();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/inputs/select.md');
+  await scan(page);
+  await page.goto('/components/button/');
+  await expect(page.getByRole('button',{name:'Continue'})).toBeVisible();
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/button.md');
+  await scan(page);
+});
+
+test.describe('themeable controls without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('native required validation, reset, disabled state and submission remain usable',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/themed-controls-ssr`);
+    const select=page.getByLabel('Format');
+    await page.keyboard.press(tabKey(browserName));
+    await expect(select).toBeFocused();
+    await expect(select).toHaveValue('');
+    expect(await select.evaluate(element=>element.validity.valueMissing)).toBe(true);
+    await page.getByRole('button',{name:'Save'}).click();
+    await expect(page).toHaveURL(`${base}/themed-controls-ssr`);
+    await expect(select).toBeFocused();
+    await expect(page.getByRole('button',{name:'Unavailable'})).toBeDisabled();
+    await select.selectOption('html');
+    await page.getByRole('button',{name:'Reset'}).click();
+    await expect(select).toHaveValue('');
+    await select.selectOption('text');
+    await Promise.all([page.waitForURL(/format=text.*action=save/),page.getByRole('button',{name:'Save'}).click()]);
+    await reflow(page);
+    await page.goto('/components/inputs-select/');
+    await expect(page.getByLabel('Report format',{exact:true})).toBeVisible();
+    await page.getByLabel('Report format',{exact:true}).selectOption('html');
+    await Promise.all([page.waitForURL(/format=html/),page.getByRole('button',{name:'Apply'}).click()]);
+  });
+});
