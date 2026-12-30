@@ -294,3 +294,14 @@ test('Content Section example reflows with enlarged text on touch screens',async
   await expect(page).toHaveURL(/#doc-react-component-api$/);
   await noOverflow(page);await scan(page);
 });
+
+
+test('Aside example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/layout-aside/');
+  const sample=page.getByRole('complementary',{name:'Related resources'});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(sample.getByRole('heading',{name:'Related resources'})).toBeVisible();
+  await sample.getByRole('link',{name:'Explore the Aside API'}).tap();
+  await expect(page).toHaveURL(/#doc-react-component-api$/);
+  await noOverflow(page);await scan(page);
+});

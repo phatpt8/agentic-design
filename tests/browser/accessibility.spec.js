@@ -1316,3 +1316,28 @@ test.describe('Content Section without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+
+test('Aside Studio example exposes a named landmark with theme spacing',async({page})=>{
+  await page.goto('/components/layout-aside/');
+  const sample=page.getByRole('complementary',{name:'Related resources'});
+  await expect(sample.getByRole('heading',{name:'Related resources'})).toBeVisible();
+  await page.evaluate(()=>document.documentElement.style.setProperty('--ad-space-16','20px'));
+  expect(await sample.evaluate(element=>getComputedStyle(element).paddingInlineStart)).toBe('20px');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/layout/aside.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Aside without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered and Studio examples retain complementary content',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/aside-ssr`);
+    await expect(page.getByRole('complementary',{name:'Related resources'}).getByRole('link')).toBeVisible();
+    await reflow(page);
+    await page.goto('/components/layout-aside/');
+    await expect(page.getByRole('complementary',{name:'Related resources'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

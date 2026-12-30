@@ -5,7 +5,7 @@ import React from 'react';
 import {renderToStaticMarkup,renderToString} from 'react-dom/server';
 import {App as EnhancedDocsApp} from './fixtures/docs-enhanced-app.js';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Main, ContentSection} from '../dist/layout/index.js';
+import {Main, ContentSection, Aside} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {Section, Heading, Image} from '../dist/content/index.js';
@@ -50,6 +50,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/aside-ssr',()=>{const content=renderToStaticMarkup(React.createElement(React.Fragment,null,React.createElement('main',null,React.createElement('h1',null,'Overview')),React.createElement(Aside,{'aria-labelledby':'resources-title'},React.createElement('h2',{id:'resources-title'},'Related resources'),React.createElement('a',{href:'#resources-title'},'Browse resources'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aside fixture</title><link rel="stylesheet" href="/src/layout/aside.css"></head><body>${content}</body></html>`;}],
+  ['/src/layout/aside.css',()=>readFile('src/layout/aside.css','utf8')],
   ['/content-section-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Overview'),React.createElement(ContentSection,{'aria-labelledby':'feature-heading'},React.createElement('h2',{id:'feature-heading'},'Features'),React.createElement('p',null,'Primary features.')),React.createElement(ContentSection,null,React.createElement('h2',null,'Other details'),React.createElement('p',null,'Additional information.'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Content Section fixture</title><link rel="stylesheet" href="/src/layout/content-section.css"></head><body>${content}</body></html>`;}],
   ['/src/layout/content-section.css',()=>readFile('src/layout/content-section.css','utf8')],
   ['/form-react',()=>'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Form fixture</title></head><body><div id="root"></div><script type="module" src="/form-react.js"></script></body></html>'],

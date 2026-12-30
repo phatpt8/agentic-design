@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { Box, Container, Grid, Stack, Main, ContentSection, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, ContentSection, Aside, createLayoutCss, defaultBreakpoints } from '../dist/layout/index.js';
 
 test('renders semantic elements, native attributes and responsive tokens without JavaScript', async () => {
   const html = renderToStaticMarkup(React.createElement(Container,{as:'main'},React.createElement(Grid,{as:'ul',columns:{xs:1,md:2},gap:'8'},React.createElement('li',null,React.createElement(Box,{as:'button',type:'button',padding:{xs:'4',md:'16'}},'Save')))));
@@ -51,4 +51,12 @@ test('ContentSection renders a named native section with caller-owned content',a
   await assertValidHtml(html,'content-section.html');
   assert.match(html,/<section id="features" aria-labelledby="features-title" class="ad-content-section custom">/);
   assert.match(html,/<h2 id="features-title">Features<\/h2>/);
+});
+
+
+test('Aside renders complementary content with native naming and caller classes',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Aside,{'aria-labelledby':'resources',className:'custom'},React.createElement('h2',{id:'resources'},'Resources'),React.createElement('a',{href:'/guides'},'Guides')));
+  await assertValidHtml(html,'aside.html');
+  assert.match(html,/<aside aria-labelledby="resources" class="ad-aside custom">/);
+  assert.match(html,/<h2 id="resources">Resources<\/h2>/);
 });

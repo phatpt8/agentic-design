@@ -77,3 +77,10 @@ export const Container = makeComponent<ContainerOwnProps>('Container', container
 });
 export const Grid = makeComponent<GridOwnProps>('Grid', gridMap);
 export const Stack = makeComponent<StackOwnProps>('Stack', stackMap);
+
+/** Complementary content in the document's natural reading order. */
+export type AsideProps = Omit<ComponentPropsWithoutRef<'aside'>, 'dangerouslySetInnerHTML' | 'role'> & {role?: never};
+
+export const Aside = forwardRef<HTMLElement, AsideProps>(function Aside({className, ...props}, ref) {
+  return createElement('aside', {...props, ref, className:['ad-aside', className].filter(Boolean).join(' ')});
+});

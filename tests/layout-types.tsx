@@ -1,5 +1,5 @@
 import { createRef } from 'react';
-import { Box, Container, Grid, Stack, Main, ContentSection, type MainProps, type ContentSectionProps, type Responsive } from '../dist/layout/index.js';
+import { Box, Container, Grid, Stack, Main, ContentSection, Aside, type AsideProps, type MainProps, type ContentSectionProps, type Responsive } from '../dist/layout/index.js';
 import { FoundationProvider } from '../src/react.js';
 const buttonRef = createRef<HTMLButtonElement>();
 const valid = <Box as="button" type="button" ref={buttonRef} padding={{xs:'4',md:'16'}}>Save</Box>;
@@ -41,3 +41,14 @@ const sectionProps: ContentSectionProps = {'aria-labelledby':'features-title', i
 <ContentSection role="button" />;
 // @ts-expect-error use children rather than raw HTML
 <ContentSection dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const asideProps: AsideProps = {'aria-labelledby':'resources', id:'related'};
+<Aside {...asideProps} ref={createRef<HTMLElement>()}><h2 id="resources">Resources</h2></Aside>;
+// @ts-expect-error Aside forwards an HTML element ref.
+<Aside ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error href belongs on a link.
+<Aside href="/" />;
+// @ts-expect-error Native semantics cannot be overridden.
+<Aside role="button" />;
+// @ts-expect-error Content is supplied as children.
+<Aside dangerouslySetInnerHTML={{__html:'unsafe'}} />;

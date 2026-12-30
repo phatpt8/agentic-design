@@ -1,0 +1,8 @@
+/* Optional fluid sizing and theme spacing for complementary content. */
+.ad-aside {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: var(--ad-space-16, 16px);
+  overflow-wrap: anywhere;
+}
