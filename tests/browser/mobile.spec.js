@@ -313,3 +313,13 @@ test('Skip Link example remains usable at enlarged text on touch screens',async(
   await expect(page.locator('#skip-demo-target')).toBeFocused();
   await noOverflow(page);await scan(page);
 });
+
+test('Breadcrumbs wrap and remain usable with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/navigation-breadcrumbs/');
+  const nav=page.getByRole('navigation',{name:'Example breadcrumb'});
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(nav.getByRole('listitem')).toHaveCount(3);
+  await nav.getByRole('link',{name:'Components'}).tap();
+  await expect(page).toHaveURL(/#doc-anatomy$/);
+  await noOverflow(page);await scan(page);
+});

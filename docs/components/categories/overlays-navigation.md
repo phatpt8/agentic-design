@@ -12,6 +12,7 @@
 - [Header](../navigation/header.md)
 - [Footer](../navigation/footer.md)
 - [Skip Link](../navigation/skip-link.md)
+- [Breadcrumbs](../navigation/breadcrumbs.md)
 - [Navigation](../navigation/navigation.md)
 - [Link](../content/link.md)
 - [Pagination](../navigation/pagination.md)

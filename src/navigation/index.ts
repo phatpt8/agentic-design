@@ -14,6 +14,22 @@ export const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(function Sk
   return createElement('a', {...props, href, ref, className:['ad-skip-link', className].filter(Boolean).join(' ')});
 });
 
+export type BreadcrumbsProps = Omit<ComponentPropsWithoutRef<'nav'>, 'children' | 'aria-label' | 'aria-labelledby' | 'role' | 'dangerouslySetInnerHTML'> & {
+  /** Localized name for the breadcrumb navigation landmark. */
+  label: string;
+  /** Native list items in hierarchy order. */
+  children: ReactNode;
+  role?: never;
+  'aria-label'?: never;
+  'aria-labelledby'?: never;
+};
+
+/** A named breadcrumb landmark containing an ordered list. */
+export const Breadcrumbs = forwardRef<HTMLElement, BreadcrumbsProps>(function Breadcrumbs({label, children, className, ...props}, ref) {
+  if (typeof label !== 'string' || !label.trim()) throw new TypeError('Breadcrumbs requires a non-empty label');
+  return createElement('nav', {...props, 'aria-label':label, className:['ad-breadcrumbs', className].filter(Boolean).join(' '), ref}, createElement('ol', null, children));
+});
+
 export type HeaderProps = Omit<ComponentPropsWithoutRef<'header'>, 'dangerouslySetInnerHTML'>;
 
 /** A native header; callers provide branding, navigation and actions. */

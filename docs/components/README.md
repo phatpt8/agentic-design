@@ -39,6 +39,7 @@ Find component families and their current availability in the [category overview
 - [Footer](navigation/footer.md) — a responsive native footer for supporting information and navigation.
 - [Header](navigation/header.md) — a responsive native header for branding and navigation.
 - [Skip Link](navigation/skip-link.md) — a native in-page link that bypasses repeated content.
+- [Breadcrumbs](navigation/breadcrumbs.md) — an ordered trail of links to parent pages.
 - [Navigation](navigation/navigation.md) — a labelled navigation landmark for links.
 - [Background](content/background.md) — a theme-aware decorative surface.
 - [Card](content/card.md) — a theme-aware surface for related content.

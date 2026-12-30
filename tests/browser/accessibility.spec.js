@@ -1367,3 +1367,36 @@ test('Skip Link Studio example and prompt are available',async({page})=>{
   await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/skip-link.md');
   await reflow(page);await scan(page);
 });
+
+test('Breadcrumbs Studio example preserves hierarchy, current page and theme spacing',async({page})=>{
+  await page.goto('/components/navigation-breadcrumbs/');
+  const nav=page.getByRole('navigation',{name:'Example breadcrumb'});
+  await expect(nav.getByRole('listitem')).toHaveCount(3);
+  await expect(nav.locator('[aria-current="page"]')).toHaveText('Breadcrumbs');
+  await expect(nav.getByRole('link',{name:'Components'})).toHaveAttribute('href','#doc-anatomy');
+  await page.evaluate(()=>document.documentElement.style.setProperty('--ad-space-24','30px'));
+  expect(await nav.locator('ol').evaluate(element=>getComputedStyle(element).columnGap)).toBe('30px');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/navigation/breadcrumbs.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Breadcrumbs without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered navigation preserves order, current item, and keyboard links',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/breadcrumbs-ssr`);
+    const nav=page.getByRole('navigation',{name:'Breadcrumb'});
+    await expect(nav.getByRole('listitem')).toHaveCount(3);
+    await expect(nav.locator('[aria-current="page"]')).toHaveText('Getting started');
+    await page.keyboard.press(tabKey(browserName));
+    await expect(nav.getByRole('link',{name:'Home'})).toBeFocused();
+    await page.keyboard.press(tabKey(browserName));
+    await expect(nav.getByRole('link',{name:'Guides'})).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/#guides$/);
+    await reflow(page);
+    await page.goto('/components/navigation-breadcrumbs/');
+    await expect(page.getByRole('navigation',{name:'Example breadcrumb'})).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+  });
+});

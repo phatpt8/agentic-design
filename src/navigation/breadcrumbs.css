@@ -1,0 +1,12 @@
+/* Optional wrapping layout; retain native ordered list markers. */
+.ad-breadcrumbs > ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ad-space-8, 8px) var(--ad-space-24, 24px);
+  margin-block: 0;
+  padding-inline-start: var(--ad-space-24, 24px);
+}
+.ad-breadcrumbs > ol > li {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

@@ -1,8 +1,8 @@
 import {createRef} from 'react';
 import {List, ListItem, Table} from 'agentic-design/collections';
 import type {ListProps, ListItemProps, TableProps} from 'agentic-design/collections';
-import {Pagination, Navigation, Header, Footer, SkipLink} from 'agentic-design/navigation';
-import type {PaginationProps, NavigationProps, HeaderProps, FooterProps, SkipLinkProps} from 'agentic-design/navigation';
+import {Pagination, Navigation, Header, Footer, SkipLink, Breadcrumbs} from 'agentic-design/navigation';
+import type {PaginationProps, NavigationProps, HeaderProps, FooterProps, SkipLinkProps, BreadcrumbsProps} from 'agentic-design/navigation';
 import type {VirtualListProps} from 'agentic-design/virtualized';
 import {VirtualList} from 'agentic-design/virtualized';
 
@@ -84,3 +84,14 @@ const skipProps: SkipLinkProps = {href:'#main-content',children:'Skip to main co
 <SkipLink href="#main" role="button">Skip</SkipLink>;
 // @ts-expect-error the ref targets a native anchor
 <SkipLink href="#main" ref={createRef<HTMLButtonElement>()}>Skip</SkipLink>;
+
+const breadcrumbsProps: BreadcrumbsProps = {label:'Breadcrumb',children:<li>Current</li>};
+<Breadcrumbs {...breadcrumbsProps} ref={createRef<HTMLElement>()} />;
+// @ts-expect-error a localized landmark label is required
+<Breadcrumbs><li>Current</li></Breadcrumbs>;
+// @ts-expect-error name comes from label
+<Breadcrumbs label="Breadcrumb" aria-label="Other"><li>Current</li></Breadcrumbs>;
+// @ts-expect-error native landmark semantics cannot be replaced
+<Breadcrumbs label="Breadcrumb" role="menu"><li>Current</li></Breadcrumbs>;
+// @ts-expect-error ref targets an HTMLElement
+<Breadcrumbs label="Breadcrumb" ref={createRef<SVGSVGElement>()}><li>Current</li></Breadcrumbs>;

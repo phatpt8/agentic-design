@@ -102,6 +102,7 @@ Documentation for Agentic Design, a technology- and language-independent concept
 - [Footer](docs/components/navigation/footer.md): Native, responsive footer for supporting information and navigation.
 - [Header](docs/components/navigation/header.md): Native, responsive header container for branding and navigation.
 - [Skip Link](docs/components/navigation/skip-link.md): Native in-page link for bypassing repeated content.
+- [Breadcrumbs](docs/components/navigation/breadcrumbs.md): Ordered navigation trail with a named landmark.
 - [Navigation](docs/components/navigation/navigation.md): Labelled native navigation landmark with theme-aware link spacing.
 - [Pagination](docs/components/navigation/pagination.md): Shared URL-based page navigation.
 - [Virtualized list](docs/components/collections/virtual-list.md): Optional react-virtualized integration and accessibility limitations.

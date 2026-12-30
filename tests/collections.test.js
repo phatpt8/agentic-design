@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {List,ListItem,Table} from '../dist/collections/index.js';
-import {Pagination, Navigation, Header, Footer, SkipLink} from '../dist/navigation/index.js';
+import {Pagination, Navigation, Header, Footer, SkipLink, Breadcrumbs} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
 import {assertValidHtml} from './html-validation.js';
 import {readFile} from 'node:fs/promises';
@@ -91,4 +91,14 @@ test('SkipLink renders a native in-page anchor and rejects invalid destinations'
   await assertValidHtml(html,'skip-link.html');
   assert.match(html,/<a href="#main-content" class="ad-skip-link custom">Skip to main content<\/a>/);
   for(const href of ['', '#', '/page', '#bad id', '#one#two']) assert.throws(()=>renderToStaticMarkup(React.createElement(SkipLink,{href},'Skip')),TypeError);
+});
+
+
+test('Breadcrumbs renders a named ordered hierarchy and current page',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Breadcrumbs,{label:'Breadcrumb',className:'custom'},React.createElement('li',null,React.createElement('a',{href:'/'},'Home')),React.createElement('li',null,React.createElement('span',{'aria-current':'page'},'Guides'))));
+  await assertValidHtml(html,'breadcrumbs.html');
+  assert.match(html,/<nav aria-label="Breadcrumb" class="ad-breadcrumbs custom"><ol>/);
+  assert.match(html,/<a href="\/">Home<\/a>/);
+  assert.match(html,/<span aria-current="page">Guides<\/span>/);
+  for(const label of ['', '  ', null]) assert.throws(()=>renderToStaticMarkup(React.createElement(Breadcrumbs,{label},React.createElement('li',null,'Current'))),TypeError);
 });
