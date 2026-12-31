@@ -14,6 +14,7 @@ test('catalog derives component pages from current category documents',async()=>
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-heading')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-image')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-figure')));
+  assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-video')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-card')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='content-background')));
   assert.ok(catalog.some(category=>category.components.some(item=>item.slug==='navigation-navigation')));
@@ -40,8 +41,8 @@ test('catalog derives component pages from current category documents',async()=>
   const formPage=renderComponentLibrary(catalog,'inputs-form');
   assert.match(formPage,/docs\/design-patterns\/secure-form\.md/);
   const page=renderComponentLibrary(catalog,'content-section');
-  const versions=[...page.matchAll(/(?:styles\.css|controls\.css|aside\.css|content-section\.css|section\.css|heading\.css|figure\.css|card\.css|background\.css|navigation\.css|breadcrumbs\.css|skip-link\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
-  assert.equal(versions.length,17);
+  const versions=[...page.matchAll(/(?:styles\.css|controls\.css|aside\.css|content-section\.css|section\.css|heading\.css|figure\.css|video\.css|card\.css|background\.css|navigation\.css|breadcrumbs\.css|skip-link\.css|header\.css|footer\.css|main\.css|tokens\.js|component-library\.js)\?v=([a-f0-9]{12})/g)].map(match=>match[1]);
+  assert.equal(versions.length,18);
   assert.equal(new Set(versions).size,1);
   assert.equal(renderComponentLibrary(catalog,'not-a-component'),null);
 });

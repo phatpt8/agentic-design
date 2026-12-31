@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background, Figure } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps, FigureProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background, Figure, Video } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps, FigureProps, VideoProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -170,3 +170,12 @@ const figureProps: FigureProps = {caption:'A park',id:'park'};
 <Figure role="button" />;
 // @ts-expect-error content is supplied as children
 <Figure dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const videoProps: VideoProps = {'aria-label':'Example',controls:true,preload:'metadata'};
+<Video {...videoProps} ref={createRef<HTMLVideoElement>()}><source src="/sample.webm" type="video/webm" /><track kind="captions" src="/captions.vtt" srcLang="en" label="English" /></Video>;
+// @ts-expect-error a video ref targets HTMLVideoElement
+<Video ref={createRef<HTMLImageElement>()} />;
+// @ts-expect-error preserve native video semantics
+<Video role="button" />;
+// @ts-expect-error supply source and tracks as children
+<Video dangerouslySetInnerHTML={{__html:'unsafe'}} />;

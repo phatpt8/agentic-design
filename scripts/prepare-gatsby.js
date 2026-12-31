@@ -37,7 +37,7 @@ await mkdir(resolve(root, 'studio/static/src/inputs'), {recursive:true});
 await mkdir(resolve(root, 'studio/static/src/content'), {recursive:true});
 await mkdir(resolve(root, 'studio/static/src/navigation'), {recursive:true});
 await mkdir(resolve(root, 'studio/static/src/layout'), {recursive:true});
-for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/inputs/controls.css', 'src/content/section.css', 'src/content/heading.css', 'src/content/figure.css', 'src/content/card.css', 'src/content/background.css', 'src/navigation/navigation.css', 'src/navigation/breadcrumbs.css', 'src/navigation/skip-link.css', 'src/navigation/header.css', 'src/navigation/footer.css', 'src/layout/main.css', 'src/layout/content-section.css', 'src/layout/aside.css']) {
+for (const file of ['styles.css', 'component-library.js', 'src/tokens.js', 'src/inputs/controls.css', 'src/content/section.css', 'src/content/heading.css', 'src/content/figure.css', 'src/content/video.css', 'src/content/card.css', 'src/content/background.css', 'src/navigation/navigation.css', 'src/navigation/breadcrumbs.css', 'src/navigation/skip-link.css', 'src/navigation/header.css', 'src/navigation/footer.css', 'src/layout/main.css', 'src/layout/content-section.css', 'src/layout/aside.css']) {
   await copyFile(resolve(root, file), resolve(root, 'studio/static', file));
 }
 
@@ -52,3 +52,7 @@ for (const file of mediaFixtures) {
 // The scenario guide links to this standalone, non-networked fixture.
 await mkdir(resolve(root, 'studio/static/examples/scenarios'), {recursive:true});
 await copyFile(resolve(root, 'examples/scenarios/index.html'), resolve(root, 'studio/static/examples/scenarios/index.html'));
+
+const annotationDestination = resolve(root, 'studio/static/examples/media-annotation');
+await mkdir(annotationDestination, {recursive:true});
+for (const file of ['index.html', 'annotation.js', 'sample.webm']) await copyFile(resolve(root, 'examples/media-annotation', file), resolve(annotationDestination, file));

@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HtmlValidate } from 'html-validate';
 import {readFile} from 'node:fs/promises';
 import {assertValidHtml} from './html-validation.js';
-import { Background, Card, Link, Text, Figure } from '../dist/content/index.js';
+import { Background, Card, Link, Text, Figure, Video } from '../dist/content/index.js';
 
 test('Text and Link render semantic elements and forward native attributes', async () => {
   const html = renderToStaticMarkup(React.createElement('main', null,
@@ -108,4 +108,17 @@ test('Figure renders native content and an optional trailing caption',async()=>{
   assert.match(html,/<figure id="park" class="ad-figure custom">/);
   assert.match(html,/<img[^>]*alt="A winding path"[^>]*\/?><figcaption>Community park<\/figcaption>/);
   assert.equal((html.match(/<figcaption>/g)||[]).length,1);
+});
+
+
+test('Video preserves native source and text tracks with controls enabled by default',async()=>{
+  const html=renderToStaticMarkup(React.createElement(Video,{'aria-label':'Sample',className:'custom',preload:'metadata'},React.createElement('source',{src:'/sample.webm',type:'video/webm'}),React.createElement('track',{kind:'captions',src:'/captions.vtt',srcLang:'en',label:'English'}),'Playback unavailable.'));
+  await assertValidHtml(html.replaceAll('/>', '>').replaceAll('controls=""','controls').replaceAll('srcLang=','srclang='),'video.html');
+  assert.match(html,/<video[^>]*controls=""/);
+  assert.match(html,/class="ad-video custom"/);
+  assert.match(html,/<source[^>]*src="\/sample.webm"/);
+  assert.match(html,/<track[^>]*kind="captions"/);
+  assert.doesNotMatch(html,/autoplay/i);
+  const disabled=renderToStaticMarkup(React.createElement(Video,{controls:false,src:'/sample.webm'}));
+  assert.doesNotMatch(disabled,/controls=/);
 });

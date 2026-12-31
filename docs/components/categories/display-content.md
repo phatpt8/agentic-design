@@ -13,6 +13,7 @@
 
 - [Background](../content/background.md) — a theme-aware decorative surface.
 - [Card](../content/card.md) — a composable surface for related content.
+- [Video](../content/video.md) — a native video player with caller-provided sources and captions.
 - [Figure](../content/figure.md) — self-contained content and an optional caption.
 - [Image](../content/image.md) — a native image with an explicit text alternative.
 - [Heading](../content/heading.md) — a semantic heading with independent typography.

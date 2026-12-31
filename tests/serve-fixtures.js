@@ -1,3 +1,4 @@
+import {sendMedia} from '../scripts/media-response.js';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {build} from 'esbuild';
@@ -8,7 +9,7 @@ import {List,ListItem,Table} from '../dist/collections/index.js';
 import {Main, ContentSection, Aside} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination, SkipLink, Breadcrumbs} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
-import {Section, Heading, Image, Figure} from '../dist/content/index.js';
+import {Section, Heading, Image, Figure, Video} from '../dist/content/index.js';
 import {Form, TextField, Button, Select} from '../dist/inputs/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -50,6 +51,12 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/video-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Video fixture'),React.createElement(Video,{'aria-label':'Moving green square',width:320,height:180,preload:'metadata'},React.createElement('source',{src:'/media-annotation/sample.webm',type:'video/webm'}),'Playback unavailable.'),React.createElement('p',null,'A green square moves across a pale background; there is no sound.')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video fixture</title><link rel="stylesheet" href="/src/content/video.css"></head><body>${content}</body></html>`;}],
+  ['/src/content/video.css',()=>readFile('src/content/video.css','utf8')],
+  ['/media-annotation/',()=>readFile('examples/media-annotation/index.html','utf8')],
+  ['/media-annotation/index.html',()=>readFile('examples/media-annotation/index.html','utf8')],
+  ['/media-annotation/annotation.js',()=>readFile('examples/media-annotation/annotation.js','utf8')],
+  ['/media-annotation/sample.webm',()=>readFile('examples/media-annotation/sample.webm')],
   ['/figure-ssr',()=>{const src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450"><rect width="800" height="450" fill="green"/></svg>');const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Park'),React.createElement(Figure,{caption:'A community park'},React.createElement(Image,{src,alt:'A green field',width:800,height:450})),React.createElement(Figure,null,React.createElement('p',null,'Uncaptioned content'))));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Figure fixture</title><link rel="stylesheet" href="/src/content/figure.css"></head><body>${content}</body></html>`;}],
   ['/src/content/figure.css',()=>readFile('src/content/figure.css','utf8')],
   ['/scenarios',()=>readFile('examples/scenarios/index.html','utf8')],
@@ -127,6 +134,6 @@ const routes = new Map([
 http.createServer(async(req,res)=>{
   const path = new URL(req.url,'http://localhost').pathname;
   if(!routes.has(path)){res.writeHead(404);res.end();return;}
-  try {res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.svg')?'image/svg+xml':'text/html');res.end(await routes.get(path)(req));}
+  try {if(path==='/media-annotation/sample.webm'){sendMedia(req,res,await routes.get(path)(req));return;}res.setHeader('Content-Type',path.endsWith('.js')?'text/javascript':path.endsWith('.css')?'text/css':path.endsWith('.svg')?'image/svg+xml':path.endsWith('.webm')?'video/webm':'text/html');res.end(await routes.get(path)(req));}
   catch {res.writeHead(500);res.end('Fixture failed');}
 }).listen(Number(process.env.A11Y_FIXTURE_PORT || 4382),'127.0.0.1');

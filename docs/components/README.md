@@ -43,6 +43,7 @@ Find component families and their current availability in the [category overview
 - [Navigation](navigation/navigation.md) — a labelled navigation landmark for links.
 - [Background](content/background.md) — a theme-aware decorative surface.
 - [Card](content/card.md) — a theme-aware surface for related content.
+- [Video](content/video.md) — native video playback and caller-provided text tracks.
 - [Figure](content/figure.md) — self-contained content and an optional caption.
 - [Image](content/image.md) — native images with explicit text alternatives.
 - [Heading](content/heading.md) — semantic heading levels and theme-aware typography.

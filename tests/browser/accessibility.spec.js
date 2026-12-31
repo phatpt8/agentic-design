@@ -1516,3 +1516,50 @@ test.describe('Figure without JavaScript',()=>{
     await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
   });
 });
+
+test('Video Studio example has native controls, a transcript, and a linked annotation example',async({page})=>{
+  await page.goto('/components/content-video/');
+  const video=page.locator('video.ad-video');
+  await expect(video).toHaveAttribute('controls','');
+  await expect(video).toHaveAttribute('aria-label','Moving square sample');
+  await expect(page.getByText('This silent sample shows a square moving across a pale background.')).toBeVisible();
+  await expect(page.getByRole('link',{name:'Open the annotation example'})).toHaveAttribute('href','../../examples/media-annotation/');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/video.md');
+  await reflow(page);await scan(page);
+});
+
+test('annotation example progressively seeks the video with keyboard',async({page,browserName})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/media-annotation/`);
+  const video=page.locator('#sample-video');
+  await expect.poll(()=>video.evaluate(element=>element.readyState),{timeout:10000}).toBeGreaterThanOrEqual(1);
+  const link=page.getByRole('link',{name:'0:01 — The square moves toward the center.'});
+  await link.focus();await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(`${base}/media-annotation/`);
+  await expect.poll(()=>video.evaluate(element=>element.currentTime),{timeout:10000}).toBeGreaterThan(0.7);
+  await expect(video).toBeFocused();
+  await video.evaluate(element=>{element.muted=true;});
+  await video.evaluate(element=>element.play());
+  await expect.poll(()=>video.evaluate(element=>element.currentTime),{timeout:10000}).toBeGreaterThan(1.05);
+  await video.evaluate(element=>element.pause());
+  await expect(page.getByRole('heading',{name:'Visual transcript'})).toBeVisible();
+  await reflow(page);await scan(page);
+});
+
+test.describe('video and annotations without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered video and timestamp link retain native fallbacks',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/video-ssr`);
+    const video=page.locator('video.ad-video');
+    await expect(video).toHaveAttribute('controls','');
+    await expect.poll(()=>video.evaluate(element=>element.readyState),{timeout:10000}).toBeGreaterThanOrEqual(1);
+    await expect(video.locator('source')).toHaveAttribute('src','/media-annotation/sample.webm');
+    await page.goto(`${base}/media-annotation/`);
+    await expect(page.getByRole('heading',{name:'Visual transcript'})).toBeVisible();
+    const link=page.getByRole('link',{name:'0:01 — The square moves toward the center.'});
+    await expect(link).toHaveAttribute('href','sample.webm#t=1');
+    await expect(page.getByText(/JavaScript is off/)).toBeVisible();
+    await reflow(page);
+  });
+});

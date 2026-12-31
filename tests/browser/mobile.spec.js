@@ -351,3 +351,14 @@ test('Figure example reflows with enlarged text on touch screens',async({page})=
   await expect(page.locator('figure.ad-figure figcaption')).toBeVisible();
   await noOverflow(page);await scan(page);
 });
+
+test('Video and annotations remain readable on touch screens with enlarged text',async({page})=>{
+  await page.goto('/components/content-video/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(page.locator('video.ad-video')).toBeVisible();
+  await noOverflow(page);await scan(page);
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/media-annotation/`);
+  await expect(page.getByRole('heading',{name:'Annotations',exact:true})).toBeVisible();
+  await noOverflow(page);await scan(page);
+});

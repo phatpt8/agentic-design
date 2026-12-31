@@ -102,6 +102,12 @@ export const Figure = forwardRef<HTMLElement, FigureProps>(function Figure({capt
     caption == null || typeof caption === 'boolean' ? null : createElement('figcaption', null, caption));
 });
 
+/** Native video playback; source, tracks, alternatives and content remain caller-owned. */
+export type VideoProps = Omit<ComponentPropsWithoutRef<'video'>, 'dangerouslySetInnerHTML' | 'role'> & {role?: never};
+export const Video = forwardRef<HTMLVideoElement, VideoProps>(function Video({controls = true, className, ...props}, ref) {
+  return createElement('video', {...props, controls, ref, className:['ad-video', className].filter(Boolean).join(' ')});
+});
+
 /** A native image requires an explicit source and text alternative. */
 export type ImageProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 'children' | 'dangerouslySetInnerHTML'> & {
   src: string;

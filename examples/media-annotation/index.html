@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video annotations example</title>
+  <style>video { max-inline-size: 100%; block-size: auto; }</style>
+</head>
+<body>
+  <main>
+    <h1>Video annotations example</h1>
+    <p>This short, silent synthetic clip shows a green square moving from left to right across a pale background.</p>
+    <video id="sample-video" controls preload="metadata" width="320" height="180" aria-label="Moving green square">
+      <source src="sample.webm" type="video/webm">
+      Your browser cannot play this video. The transcript below describes it.
+    </video>
+    <p>Use the timestamps to move to an annotation. If the clip is not ready, the link opens the video separately. Media fragment support varies by browser.</p>
+    <section aria-labelledby="annotations-title">
+      <h2 id="annotations-title">Annotations</h2>
+      <ol>
+        <li><a href="sample.webm#t=0" data-seek="0">0:00 — The square starts at the left.</a></li>
+        <li><a href="sample.webm#t=1" data-seek="1">0:01 — The square moves toward the center.</a></li>
+      </ol>
+    </section>
+    <section aria-labelledby="transcript-title">
+      <h2 id="transcript-title">Visual transcript</h2>
+      <p>A green square moves steadily from left to right against a pale background. There is no speech, music, or other sound.</p>
+    </section>
+    <noscript><p>JavaScript is off. Timestamps open the video separately; use the browser's video controls if the timestamp is not applied.</p></noscript>
+  </main>
+  <script src="annotation.js" defer></script>
+</body>
+</html>

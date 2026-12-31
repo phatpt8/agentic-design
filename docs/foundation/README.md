@@ -19,6 +19,8 @@ A design decision, its implementation, and its evaluation have separate statuses
 - [Color](color.md)
 - [Shape and borders](shape-and-borders.md)
 - [Interaction states](interaction-states.md)
+- [Media](media.md) — playback, authoring, alternatives and delivery boundaries.
+- [Canvas](canvas.md) — visual rendering, accessible alternatives and lifecycle.
 - [Component contracts](component-contracts.md)
 - [Component context, structure, and bundling](component-structure.md) — a concise core checklist with technology branches for runtime boundaries, platform files, lazy loading, and state ownership.
 - [Elevation and gradients](depth-and-gradients.md)
