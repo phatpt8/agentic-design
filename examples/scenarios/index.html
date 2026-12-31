@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example interface scenarios</title>
+</head>
+<body>
+  <main>
+    <h1>Example interface scenarios</h1>
+    <p>These are independent, fictional states. Nothing here reads or changes user data.</p>
+    <nav aria-label="Scenarios"><ul>
+      <li><a href="#loading">Loading</a></li>
+      <li><a href="#empty">Empty</a></li>
+      <li><a href="#error">Error</a></li>
+      <li><a href="#selected">Selected</a></li>
+      <li><a href="#denied">Permission denied</a></li>
+    </ul></nav>
+    <section id="loading" aria-labelledby="loading-title"><h2 id="loading-title">Loading</h2><p role="status">Loading example projects…</p></section>
+    <section id="empty" aria-labelledby="empty-title"><h2 id="empty-title">Empty</h2><p>No example projects yet.</p><a href="#selected">View a sample selection</a></section>
+    <section id="error" aria-labelledby="error-title"><h2 id="error-title">Error</h2><p>The example projects could not be loaded. Try again when the service is available.</p><a href="#loading">View the loading state</a></section>
+    <section id="selected" aria-labelledby="selected-title"><h2 id="selected-title">Selected</h2><fieldset><legend>Example project</legend><label><input type="radio" name="sample-project" value="one" checked> Meadow</label> <label><input type="radio" name="sample-project" value="two"> Grove</label></fieldset></section>
+    <section id="denied" aria-labelledby="denied-title"><h2 id="denied-title">Permission denied</h2><p>This fictional account cannot view these projects. Ask the project owner for access.</p></section>
+  </main>
+</body>
+</html>

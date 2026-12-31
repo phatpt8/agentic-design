@@ -25,6 +25,9 @@ When asked to create a component, first acknowledge its confirmed consumer conte
 | Task | Start here | Read next only as needed |
 | --- | --- | --- |
 | Understand what can run today | [Architecture](../architecture.md) | [Project overview](../../README.md) for setup and current exports. |
+| Preview and test representative interface states | [Scenario testing](scenario-testing.md) | [Visual validation](visual-validation.md) and the actual consumer flow. |
+| Check package integration and upgrades | [Consumer compatibility](consumer-compatibility.md) | [Agent evaluations](evaluations.md) for task-level evidence. |
+| Evaluate agent task effectiveness | [Agent evaluations](evaluations.md) | Scenario testing and clean consumer checks for supporting evidence. |
 | Inspect and iterate on a rendered interface | [Visual validation](visual-validation.md) | [Maintain design decisions](design-decisions.md) for revisions and handoffs. |
 | Build a server-backed form | [Secure form contract](../design-patterns/secure-form.md) | [Form component](../components/inputs/form.md) and the application’s actual server and security requirements. |
 | Design a spatial scene editor | [Scene editor pattern](../design-patterns/scene-editor.md) | [Asset catalog](../design-patterns/asset-catalog.md) and [child-friendly guidance](../design-patterns/child-friendly.md) when applicable. |
@@ -53,6 +56,7 @@ These commands exist today. Run them from the repository root with its dependenc
 | `npm start` | Serves Foundation Studio at the local address printed by the server; default port 4173. |
 | `npm run build` | Compiles layout output and generates `dist/layout.css`. Required before using the standalone layout example. |
 | `npm run audit:tokens -- <file.css>` | Advises on supported literal CSS color forms; it does not modify files or certify token coverage. |
+| `npm run check:consumer` | Installs a local archive offline into a temporary consumer; see [compatibility checks](consumer-compatibility.md). |
 | `npm run typecheck` | Checks the configured TypeScript source without emitting output. Its configured scope is not every JavaScript file. |
 | `npm test` | Builds, checks test TypeScript, and runs Node regressions, including authored/server HTML validation. |
 | `npm run test:a11y` | Builds and runs the configured desktop and emulated-touch browser tests. Requires installed Playwright engines; see [test setup](../../README.md#accessibility-regression-checks). |

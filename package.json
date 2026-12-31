@@ -113,7 +113,8 @@
     "build:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby build --prefix-paths",
     "develop:studio": "node scripts/prepare-gatsby.js && cd studio && gatsby develop",
     "prepack": "npm run build",
-    "audit:tokens": "node scripts/token-audit.js"
+    "audit:tokens": "node scripts/token-audit.js",
+    "check:consumer": "node scripts/check-consumer.js"
   },
   "license": "MIT",
   "dependencies": {
@@ -154,6 +155,7 @@
     "dist/",
     "src/",
     "examples/media-evaluation/",
+    "examples/scenarios/",
     "examples/secure-form/",
     "docs/*.md",
     "docs/foundation/",
