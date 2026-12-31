@@ -335,6 +335,16 @@ test('Breadcrumbs wrap and remain usable with enlarged text on touch screens',as
   await noOverflow(page);await scan(page);
 });
 
+test('scenario fixture reflows and preserves usable choices on touch screens',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/scenarios`);
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await page.getByRole('radio',{name:'Grove'}).check();
+  await expect(page.getByRole('radio',{name:'Grove'})).toBeChecked();
+  await noOverflow(page);await scan(page);
+});
+
+
 test('Figure example reflows with enlarged text on touch screens',async({page})=>{
   await page.goto('/components/content-figure/');
   await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});

@@ -1459,6 +1459,35 @@ test.describe('Breadcrumbs without JavaScript',()=>{
   });
 });
 
+test('scenario fixture exposes independent synthetic states and selectable choice',async({page})=>{
+  const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+  await page.goto(`${base}/scenarios`);
+  for(const name of ['Loading','Empty','Error','Selected','Permission denied']) await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+  await expect(page.getByRole('status')).toHaveText('Loading example projects…');
+  await expect(page.getByRole('radio',{name:'Meadow'})).toBeChecked();
+  await page.getByRole('radio',{name:'Grove'}).check();
+  await expect(page.getByRole('radio',{name:'Grove'})).toBeChecked();
+  await page.getByRole('link',{name:'Permission denied',exact:true}).click();
+  await expect(page).toHaveURL(/#denied$/);
+  await reflow(page);await scan(page);
+});
+
+test.describe('scenario fixture without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('fragment navigation and radio selection work without scripts',async({page,browserName})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.goto(`${base}/scenarios`);
+    await page.keyboard.press(tabKey(browserName));
+    await expect(page.getByRole('link',{name:'Loading',exact:true})).toBeFocused();
+    await page.getByRole('link',{name:'Selected',exact:true}).click();
+    await expect(page).toHaveURL(/#selected$/);
+    await page.getByRole('radio',{name:'Grove'}).check();
+    await expect(page.getByRole('radio',{name:'Grove'})).toBeChecked();
+    await reflow(page);
+  });
+});
+
+
 test('Figure Studio example exposes its content, caption, and theme spacing',async({page})=>{
   await page.goto('/components/content-figure/');
   const figure=page.locator('figure.ad-figure');

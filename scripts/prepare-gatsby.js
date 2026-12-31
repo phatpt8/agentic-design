@@ -48,3 +48,7 @@ await mkdir(mediaDestination, {recursive:true});
 for (const file of mediaFixtures) {
   await copyFile(resolve(root, 'examples/media-evaluation', file), resolve(mediaDestination, file));
 }
+
+// The scenario guide links to this standalone, non-networked fixture.
+await mkdir(resolve(root, 'studio/static/examples/scenarios'), {recursive:true});
+await copyFile(resolve(root, 'examples/scenarios/index.html'), resolve(root, 'studio/static/examples/scenarios/index.html'));
