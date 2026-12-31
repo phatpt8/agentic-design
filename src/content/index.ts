@@ -102,6 +102,20 @@ export const Figure = forwardRef<HTMLElement, FigureProps>(function Figure({capt
     caption == null || typeof caption === 'boolean' ? null : createElement('figcaption', null, caption));
 });
 
+/** A named, noninteractive drawing surface; the caller provides an equivalent outside it. */
+export type CanvasProps = Omit<ComponentPropsWithoutRef<'canvas'>, 'aria-label' | 'aria-labelledby' | 'aria-hidden' | 'role' | 'dangerouslySetInnerHTML' | 'tabIndex'> & {
+  label: string;
+  'aria-label'?: never;
+  'aria-labelledby'?: never;
+  'aria-hidden'?: never;
+  role?: never;
+  tabIndex?: never;
+};
+export const Canvas = forwardRef<HTMLCanvasElement, CanvasProps>(function Canvas({label, className, ...props}, ref) {
+  if (typeof label !== 'string' || !label.trim()) throw new TypeError('Canvas requires a non-empty label');
+  return createElement('canvas', {...props, ref, role:'img', 'aria-label':label, className:['ad-canvas', className].filter(Boolean).join(' ')});
+});
+
 /** Native video playback; source, tracks, alternatives and content remain caller-owned. */
 export type VideoProps = Omit<ComponentPropsWithoutRef<'video'>, 'dangerouslySetInnerHTML' | 'role'> & {role?: never};
 export const Video = forwardRef<HTMLVideoElement, VideoProps>(function Video({controls = true, className, ...props}, ref) {

@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background, Figure, Video } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps, FigureProps, VideoProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background, Figure, Video, Canvas } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps, FigureProps, VideoProps, CanvasProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -179,3 +179,18 @@ const videoProps: VideoProps = {'aria-label':'Example',controls:true,preload:'me
 <Video role="button" />;
 // @ts-expect-error supply source and tracks as children
 <Video dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const canvasProps: CanvasProps = {label:'Example values',width:320,height:160,'aria-describedby':'chart-description'};
+<Canvas {...canvasProps} ref={createRef<HTMLCanvasElement>()}>Chart is described below.</Canvas>;
+// @ts-expect-error a name is required
+<Canvas width={320} />;
+// @ts-expect-error the ref targets HTMLCanvasElement
+<Canvas label="Example" ref={createRef<HTMLImageElement>()} />;
+// @ts-expect-error preserve the named image semantics
+<Canvas label="Example" role="button" />;
+// @ts-expect-error keep interaction outside the canvas
+<Canvas label="Example" tabIndex={0} />;
+// @ts-expect-error the label prop owns the accessible name
+<Canvas label="Example" aria-label="Other" />;
+// @ts-expect-error content must be supplied as children
+<Canvas label="Example" dangerouslySetInnerHTML={{__html:'unsafe'}} />;

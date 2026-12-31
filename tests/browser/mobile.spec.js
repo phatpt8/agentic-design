@@ -362,3 +362,11 @@ test('Video and annotations remain readable on touch screens with enlarged text'
   await expect(page.getByRole('heading',{name:'Annotations',exact:true})).toBeVisible();
   await noOverflow(page);await scan(page);
 });
+
+test('Canvas description reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/content-canvas/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(page.getByRole('img',{name:'Three example bars'})).toBeVisible();
+  await expect(page.getByText('Three bars increase from left to right: 20, 40 and 60 units.')).toBeVisible();
+  await noOverflow(page);await scan(page);
+});

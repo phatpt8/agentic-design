@@ -1563,3 +1563,33 @@ test.describe('video and annotations without JavaScript',()=>{
     await reflow(page);
   });
 });
+
+test('Canvas Studio example draws and exposes its equivalent description',async({page})=>{
+  await page.goto('/components/content-canvas/');
+  const canvas=page.getByRole('img',{name:'Three example bars'});
+  await expect(canvas).toBeVisible();
+  await expect(canvas).toHaveAccessibleDescription('Three bars increase from left to right: 20, 40 and 60 units.');
+  const color=await canvas.evaluate(element=>Array.from(element.getContext('2d').getImageData(45,130,1,1).data));
+  expect(color).toEqual([36,92,55,255]);
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/canvas.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Canvas without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered and Studio descriptions remain available while drawing is unavailable',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.setViewportSize({width:320,height:800});
+    await page.goto(`${base}/canvas-ssr`);
+    const canvas=page.getByRole('img',{name:'Example values'});
+    await expect(canvas).toHaveAccessibleDescription('Values increase from 20 to 40 to 60 units.');
+    await expect(page.getByText('Values increase from 20 to 40 to 60 units.')).toBeVisible();
+    expect(await canvas.evaluate(element=>element.getBoundingClientRect().width)).toBeLessThanOrEqual(320);
+    await reflow(page);
+    await page.goto('/components/content-canvas/');
+    await expect(page.getByText('Three bars increase from left to right: 20, 40 and 60 units.')).toBeVisible();
+    await expect(page.getByText('The canvas drawing needs JavaScript. The description remains available.')).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+    await reflow(page);
+  });
+});

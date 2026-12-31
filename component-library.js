@@ -9,6 +9,17 @@
       }
     }
   } catch { /* The documented default palette remains usable. */ }
+  const demo=document.querySelector('#canvas-demo');
+  if (demo) {
+    try {
+    const context=demo.getContext('2d');
+    if (context) {
+      context.fillStyle='#e7f2e9'; context.fillRect(0,0,320,160);
+      context.fillStyle='#245c37';
+      for (const [x,height] of [[35,40],[125,80],[215,120]]) context.fillRect(x,150-height,50,height);
+    }
+    } catch { /* The adjacent description remains available. */ }
+  }
   const form=document.querySelector('#component-picker');
   const choice=document.querySelector('#component-choice');
   choice.addEventListener('change',()=>{if(choice.value) window.location.assign(choice.value);});

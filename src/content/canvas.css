@@ -1,0 +1,6 @@
+/* Optional responsive visual sizing; the renderer owns the drawing buffer. */
+.ad-canvas {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}

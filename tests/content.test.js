@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HtmlValidate } from 'html-validate';
 import {readFile} from 'node:fs/promises';
 import {assertValidHtml} from './html-validation.js';
-import { Background, Card, Link, Text, Figure, Video } from '../dist/content/index.js';
+import { Background, Card, Link, Text, Figure, Video, Canvas } from '../dist/content/index.js';
 
 test('Text and Link render semantic elements and forward native attributes', async () => {
   const html = renderToStaticMarkup(React.createElement('main', null,
@@ -121,4 +121,14 @@ test('Video preserves native source and text tracks with controls enabled by def
   assert.doesNotMatch(html,/autoplay/i);
   const disabled=renderToStaticMarkup(React.createElement(Video,{controls:false,src:'/sample.webm'}));
   assert.doesNotMatch(disabled,/controls=/);
+});
+
+
+test('Canvas renders a named native drawing surface and preserves its external description',async()=>{
+  const html=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Example'),React.createElement(Canvas,{label:'Example values',width:320,height:160,'aria-describedby':'chart-description',className:'custom'},'The chart is described below.'),React.createElement('p',{id:'chart-description'},'Values increase from 20 to 40 to 60 units.')));
+  await assertValidHtml(html,'canvas.html');
+  assert.match(html,/<canvas[^>]*role="img"[^>]*aria-label="Example values"[^>]*class="ad-canvas custom"/);
+  assert.match(html,/aria-describedby="chart-description"/);
+  assert.match(html,/<p id="chart-description">Values increase/);
+  for(const label of ['', '  ', null]) assert.throws(()=>renderToStaticMarkup(React.createElement(Canvas,{label})),TypeError);
 });

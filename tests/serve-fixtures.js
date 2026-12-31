@@ -9,7 +9,7 @@ import {List,ListItem,Table} from '../dist/collections/index.js';
 import {Main, ContentSection, Aside} from '../dist/layout/index.js';
 import {Header, Footer, Navigation, Pagination, SkipLink, Breadcrumbs} from '../dist/navigation/index.js';
 import {VirtualList} from '../dist/virtualized/index.js';
-import {Section, Heading, Image, Figure, Video} from '../dist/content/index.js';
+import {Section, Heading, Image, Figure, Video, Canvas} from '../dist/content/index.js';
 import {Form, TextField, Button, Select} from '../dist/inputs/index.js';
 
 const bundle = await build({entryPoints:['tests/fixtures/layout.jsx'],bundle:true,format:'esm',write:false,define:{'process.env.NODE_ENV':'"development"'}});
@@ -51,6 +51,8 @@ function ssrEnhancedDocs() {
 }
 let blockedProbeHits=0;
 const routes = new Map([
+  ['/canvas-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Example chart'),React.createElement(Canvas,{label:'Example values',width:800,height:400,'aria-describedby':'chart-description'},'The chart is described below.'),React.createElement('p',{id:'chart-description'},'Values increase from 20 to 40 to 60 units.')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Canvas fixture</title><link rel="stylesheet" href="/src/content/canvas.css"></head><body>${content}</body></html>`;}],
+  ['/src/content/canvas.css',()=>readFile('src/content/canvas.css','utf8')],
   ['/video-ssr',()=>{const content=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Video fixture'),React.createElement(Video,{'aria-label':'Moving green square',width:320,height:180,preload:'metadata'},React.createElement('source',{src:'/media-annotation/sample.webm',type:'video/webm'}),'Playback unavailable.'),React.createElement('p',null,'A green square moves across a pale background; there is no sound.')));return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video fixture</title><link rel="stylesheet" href="/src/content/video.css"></head><body>${content}</body></html>`;}],
   ['/src/content/video.css',()=>readFile('src/content/video.css','utf8')],
   ['/media-annotation/',()=>readFile('examples/media-annotation/index.html','utf8')],
