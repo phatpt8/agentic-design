@@ -1,6 +1,6 @@
 import { createRef } from 'react';
-import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background } from 'agentic-design/content';
-import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps } from 'agentic-design/content';
+import { Avatar, Badge, Divider, Icon, Link, Text, Section, Heading, Image, Card, Background, Figure } from 'agentic-design/content';
+import type { AvatarProps, BadgeProps, DividerProps, IconProps, LinkProps, TextProps, SectionProps, HeadingProps, HeadingLevel, HeadingSize, ImageProps, CardProps, BackgroundProps, FigureProps } from 'agentic-design/content';
 
 const spanRef = createRef<HTMLSpanElement>();
 const paragraphRef = createRef<HTMLParagraphElement>();
@@ -161,3 +161,12 @@ const backgroundProps: BackgroundProps<'main'> = {as:'main', image:'linear-gradi
 <Background ref={anchorRef} />;
 // @ts-expect-error content must be supplied as children
 <Background dangerouslySetInnerHTML={{__html:'unsafe'}} />;
+
+const figureProps: FigureProps = {caption:'A park',id:'park'};
+<Figure {...figureProps} ref={createRef<HTMLElement>()}><img src="/park.jpg" alt="A path" /></Figure>;
+// @ts-expect-error a figure ref targets an HTMLElement
+<Figure ref={createRef<SVGSVGElement>()} />;
+// @ts-expect-error preserve the native figure semantics
+<Figure role="button" />;
+// @ts-expect-error content is supplied as children
+<Figure dangerouslySetInnerHTML={{__html:'unsafe'}} />;

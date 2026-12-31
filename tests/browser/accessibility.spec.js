@@ -1458,3 +1458,32 @@ test.describe('Breadcrumbs without JavaScript',()=>{
     await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
   });
 });
+
+test('Figure Studio example exposes its content, caption, and theme spacing',async({page})=>{
+  await page.goto('/components/content-figure/');
+  const figure=page.locator('figure.ad-figure');
+  await expect(figure.getByRole('img',{name:'Three bars increasing in height'})).toBeVisible();
+  await expect(figure.locator('figcaption')).toHaveText('Example: values rise from left to right.');
+  await page.evaluate(()=>document.documentElement.style.setProperty('--ad-space-8','20px'));
+  expect(await figure.locator('figcaption').evaluate(element=>getComputedStyle(element).marginBlockStart)).toBe('20px');
+  await expect(page.locator('#component-prompt')).toContainText('docs/components/content/figure.md');
+  await reflow(page);await scan(page);
+});
+
+test.describe('Figure without JavaScript',()=>{
+  test.use({javaScriptEnabled:false});
+  test('server-rendered figure preserves caption, alternative and responsive image',async({page})=>{
+    const base=`http://127.0.0.1:${process.env.A11Y_FIXTURE_PORT || 4382}`;
+    await page.setViewportSize({width:320,height:800});
+    await page.goto(`${base}/figure-ssr`);
+    const figure=page.locator('figure').first();
+    await expect(figure.getByRole('img',{name:'A green field'})).toBeVisible();
+    await expect(figure.locator('figcaption')).toHaveText('A community park');
+    await expect(page.locator('figure').nth(1).locator('figcaption')).toHaveCount(0);
+    expect(await figure.locator('img').evaluate(el=>el.getBoundingClientRect().width)).toBeLessThanOrEqual(320);
+    await reflow(page);
+    await page.goto('/components/content-figure/');
+    await expect(page.locator('figure.ad-figure figcaption')).toBeVisible();
+    await expect(page.getByRole('button',{name:'Copy AI prompt'})).toBeHidden();
+  });
+});

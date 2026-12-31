@@ -71,6 +71,7 @@
     "./docs.css": "./src/docs/docs.css",
     "./section.css": "./src/content/section.css",
     "./heading.css": "./src/content/heading.css",
+    "./figure.css": "./src/content/figure.css",
     "./navigation.css": "./src/navigation/navigation.css",
     "./breadcrumbs.css": "./src/navigation/breadcrumbs.css",
     "./skip-link.css": "./src/navigation/skip-link.css",

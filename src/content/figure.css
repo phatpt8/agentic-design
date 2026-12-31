@@ -1,0 +1,13 @@
+/* Optional spacing and responsive media for a native figure. */
+.ad-figure {
+  margin: 0;
+  min-inline-size: 0;
+}
+.ad-figure > img, .ad-figure > picture > img {
+  max-inline-size: 100%;
+  block-size: auto;
+}
+.ad-figure > figcaption:last-child:not(:first-child) {
+  margin-block-start: var(--ad-space-8, 8px);
+  overflow-wrap: anywhere;
+}

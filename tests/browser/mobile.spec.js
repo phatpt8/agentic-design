@@ -334,3 +334,10 @@ test('Breadcrumbs wrap and remain usable with enlarged text on touch screens',as
   await expect(page).toHaveURL(/#doc-anatomy$/);
   await noOverflow(page);await scan(page);
 });
+
+test('Figure example reflows with enlarged text on touch screens',async({page})=>{
+  await page.goto('/components/content-figure/');
+  await page.evaluate(()=>{document.documentElement.style.fontSize='32px';});
+  await expect(page.locator('figure.ad-figure figcaption')).toBeVisible();
+  await noOverflow(page);await scan(page);
+});

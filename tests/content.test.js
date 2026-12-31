@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { HtmlValidate } from 'html-validate';
 import {readFile} from 'node:fs/promises';
 import {assertValidHtml} from './html-validation.js';
-import { Background, Card, Link, Text } from '../dist/content/index.js';
+import { Background, Card, Link, Text, Figure } from '../dist/content/index.js';
 
 test('Text and Link render semantic elements and forward native attributes', async () => {
   const html = renderToStaticMarkup(React.createElement('main', null,
@@ -99,4 +99,13 @@ test('Background renders semantic content with native inline image and validated
   for(const props of [{as:'button'},{size:'stretch'},{repeat:'space'},{image:123}]) assert.throws(()=>renderToStaticMarkup(React.createElement(Background,props)));
   const override=renderToStaticMarkup(React.createElement(Background,{image:'none',style:{backgroundImage:'url(/other.jpg)'}}));
   assert.match(override,/background-image:none/);
+});
+
+
+test('Figure renders native content and an optional trailing caption',async()=>{
+  const html=renderToStaticMarkup(React.createElement('main',null,React.createElement('h1',null,'Park'),React.createElement(Figure,{caption:'Community park',className:'custom',id:'park'},React.createElement('img',{src:'/park.jpg',alt:'A winding path'})),React.createElement(Figure,null,React.createElement('p',null,'Uncaptioned content'))));
+  await assertValidHtml(html.replaceAll('/>', '>'),'figure.html');
+  assert.match(html,/<figure id="park" class="ad-figure custom">/);
+  assert.match(html,/<img[^>]*alt="A winding path"[^>]*\/?><figcaption>Community park<\/figcaption>/);
+  assert.equal((html.match(/<figcaption>/g)||[]).length,1);
 });

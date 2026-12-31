@@ -92,6 +92,16 @@ export const Divider = forwardRef<HTMLHRElement, DividerProps>(function Divider(
   return createElement('hr', { ...props, ref });
 });
 
+/** Self-contained content with an optional, caller-supplied caption. */
+export type FigureProps = Omit<ComponentPropsWithoutRef<'figure'>, 'dangerouslySetInnerHTML' | 'role'> & {
+  caption?: ReactNode;
+  role?: never;
+};
+export const Figure = forwardRef<HTMLElement, FigureProps>(function Figure({caption, children, className, ...props}, ref) {
+  return createElement('figure', {...props, ref, className:['ad-figure', className].filter(Boolean).join(' ')}, children,
+    caption == null || typeof caption === 'boolean' ? null : createElement('figcaption', null, caption));
+});
+
 /** A native image requires an explicit source and text alternative. */
 export type ImageProps = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt' | 'children' | 'dangerouslySetInnerHTML'> & {
   src: string;
